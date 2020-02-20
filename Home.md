@@ -11,8 +11,8 @@ _  __/ / /_/ /_(__  )/ /_ _  ____/_  /____/ /
 [fastPLI](https://jugit.fz-juelich.de/f.matuschke/fastpli)
 
 # Quick navigation
-| installation                                                    | examples       | physic |
-| --------------------------------------------------------------- | -------------- | ------ |
-| [installation](https://jugit.fz-juelich.de/f.matuschke/fastpli) | [modelling]()  |
-|                                                                 | [simulation]() |
-|                                                                 | [analysis]()   |
+| installation                                                    | examples                   | physic |
+| --------------------------------------------------------------- | -------------------------- | ------ |
+| [installation](https://jugit.fz-juelich.de/f.matuschke/fastpli) | [sandbox](./Sandbox)       |
+|                                                                 | [modelling](./Modelling)   |
+|                                                                 | [simulation](./Simulation) |
