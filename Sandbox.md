@@ -1,17 +1,11 @@
-# Objects:
-
-The Sandbox modules provides methods, to construct 3d paths of fibers or fiber bundles.
-
-All classes uses ```fiber_bundles``` as objects. These are structured in the following way:
-```python
-fiber = np.array([[x0, y0, z0, r0], [x1, y1, z1, r1], ...,])
-fiber_bundle = [fiber_0, fiber_1, ...]
-fiber_bundles = [fiber_bundle_0, fiber_bundle_1, ...]
-```
 # Creation of a fiber bundle
 
 ## seed points
-```seed_points``` are used for construction of ```fiber_bundle```. Depending on the resulting object, ```seed_points```  are used to be drag along a trajectory. Their individual path are then interpret as individual fibers inside a fiber bundle and returned as such. 
+`fastpli.model.sandbox.seeds`
+
+`seed_points` are used for construction of [`fiber_bundle`](./FiberBundles). Depending on the resulting object, `seed_points`  are used to be drag along a trajectory. Their individual path are then interpret as individual fibers inside a fiber bundle and returned as such. 
+
+
 
 ```python
 import numpy as np
@@ -23,9 +17,18 @@ seeds = sandbox.seeds.triangular_grid(a=42, b=42, spacing=4, center=True)
 # crop seed points into a circular shape
 circ_seeds = sandbox.seeds.crop_circle(radius=21, seeds=seeds)
 ```
-## build
+## configuration of fiber bundels
+`fastpli.model.sandbox.build`
+
+### bundle
 
 ```python
+# Fiber Structure:
+# fiber = [[x, y, z, r], [...]]
+# fiber_bundle = [fiber, ...]
+# fiber_bundles = [fiber_bundle, ...]
+
+
 # define a fiber bundle trajectory
 t = np.linspace(0, 2 * np.pi, 50, True)
 traj = np.array((20 * t, np.cos(t), np.zeros(t.size))).T
@@ -39,7 +42,7 @@ fiber_bundle = sandbox.build.bundle(traj=traj,
 ```
 ![](images/sandbox_1.png)
 
-## cylindric shapes
+### cylindric shapes
 ```python
 import numpy as np
 import fastpli.model.sandbox as sandbox
@@ -62,14 +65,16 @@ fiber_bundle = sandbox.build.cylinder(
 | ![](images/sandbox_2_1.png) | ![](images/sandbox_2_2.png) | ![](images/sandbox_2_3.png) |
 
 
-## cubic shapes
+### cubic shapes
 ```python
 import numpy as np
 import fastpli.model.sandbox as sandbox
 
-# create seed points which can fill an entire cube
+# define a cube by two 3d points p and q
 p = np.array([0, 80, 50])
 q = np.array([40, 180, 100])
+
+# create seed points which will fill the cube
 d = np.max(np.abs(p - q)) * np.sqrt(3)
 seeds = sandbox.seeds.triangular_grid(a=d, b=d, spacing=5, center=True)
 
