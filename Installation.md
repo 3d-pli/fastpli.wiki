@@ -21,4 +21,14 @@ mkdir build
 cd build
 cmake ..
 make
+pip3 install build/.
+```
+
+If you want a venv named *env*:
+```sh
+python3 -m venv env
+
+# after python setting up the venv you can use 
+env/bin/python3
+env/bin/pip3
 ```
