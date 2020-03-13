@@ -32,3 +32,8 @@ python3 -m venv env
 env/bin/python3
 env/bin/pip3
 ```
+
+## Running tests
+```sh
+make test
+```
