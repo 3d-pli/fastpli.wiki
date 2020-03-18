@@ -23,7 +23,7 @@ It is developed by the [Forschungszentrum Jülich, Institute of Neuroscience and
 
 # Structure
 
-- [Module and Functions](./Fastpli.md)
+- [Module and Functions](./Modules.md)
 - [Fiber Objects](./FiberBundles.md)
 - [MPI usage](./MPI.md)
 

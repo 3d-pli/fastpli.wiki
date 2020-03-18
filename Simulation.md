@@ -3,8 +3,8 @@
 
 ## Parameters:
 
-[](./Fastpli.md)
-[fastpli.simulation.simpli](./Fastpli/#fastpli.simulation.simpli)
+[](./Modules.md)
+[fastpli.simulation.simpli](./Modules/#fastpli.simulation.simpli)
 
 ## Example
 
