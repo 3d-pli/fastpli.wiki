@@ -11,17 +11,17 @@ make install
 if you want to compile only the code, and install the package by the created setup.py with `make build` and `pip3 install build/.`
 ```sh
 make build
-pip3 install build/.
+pip3 install .
 ```
 
 **OR** compile by hand
 ```sh
-git submodule update --init
 mkdir build
 cd build
 cmake ..
 make
-pip3 install build/.
+cd ..
+pip3 install .
 ```
 
 If you want a venv named *env*:
@@ -29,6 +29,8 @@ If you want a venv named *env*:
 python3 -m venv env
 
 # after python setting up the venv you can use 
+source env/bin/activate
+# or
 env/bin/python3
 env/bin/pip3
 ```

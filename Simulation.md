@@ -1,5 +1,13 @@
 
 # Simpli
+
+## Parameters:
+
+[](./Fastpli.md)
+[fastpli.simulation.simpli](./Fastpli/#fastpli.simulation.simpli)
+
+## Example
+
 #### 
 ```python
 import fastpli.simulation
@@ -14,12 +22,18 @@ simpli.set_voi([-100, -100, -25], [2350, 550, 25])  # in mu meter
 
 simpli.fiber_bundles = fastpli.io.fiber_bundles.load('fastpli.dat')
 simpli.fiber_bundles_properties = [[(1, -0.001, 10, 'p')]]
+# define layers (e.g. axon, myelin) inside fibers of each fiber_bundle fiber_bundle 
+# (_0, _1, _2, _3)
+# _0: layer_scale times radius
+# _1: strength of birefringence
+# _2: absorption coefficient I = I*exp(-mu*x)
+# _3: model: 'p'-parallel, 'r'-radial or 'b'-background
 
-# generate discretised tissue
+# generate discretized tissue
 label_field, vec_field, tissue_properties = simpli.generate_tissue()
 
 # Simulate PLI Measurement
-simpli.filter_rotations = np.deg2rad(np.linspace(0, 180, 18 * 1))
+simpli.filter_rotations = np.deg2rad(np.linspace(0, 180, 18 * 1)) # in deg
 simpli.light_intensity = 1  # a.u.
 simpli.interpolate = True
 simpli.wavelength = 525  # in nm
