@@ -21,8 +21,9 @@ simpli.voxel_size = 1  # in mu meter
 simpli.set_voi([-100, -100, -25], [2350, 550, 25])  # in mu meter
 
 simpli.fiber_bundles = fastpli.io.fiber_bundles.load('fastpli.dat')
-simpli.fiber_bundles_properties = [[(1, -0.001, 10, 'p')]]
+
 # define layers (e.g. axon, myelin) inside fibers of each fiber_bundle fiber_bundle 
+simpli.fiber_bundles_properties = [[(1, -0.001, 10, 'p')]]
 # (_0, _1, _2, _3)
 # _0: layer_scale times radius
 # _1: strength of birefringence
