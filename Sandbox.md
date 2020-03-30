@@ -1,11 +1,10 @@
 # Creation of a fiber bundle
 
 ## seed points
+
 `fastpli.model.sandbox.seeds`
 
 `seed_points` are used for construction of [`fiber_bundle`](./FiberBundles). Depending on the resulting object, `seed_points`  are used to be drag along a trajectory. Their individual path are then interpret as individual fibers inside a fiber bundle and returned as such. 
-
-
 
 ```python
 import numpy as np
@@ -17,6 +16,9 @@ seeds = sandbox.seeds.triangular_grid(a=42, b=42, spacing=4, center=True)
 # crop seed points into a circular shape
 circ_seeds = sandbox.seeds.crop_circle(radius=21, seeds=seeds)
 ```
+
+![](images/sandbox_0.png)
+
 ## configuration of fiber bundels
 `fastpli.model.sandbox.build`
 
