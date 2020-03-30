@@ -1,41 +1,53 @@
 # Installation:
-The Makefile contains the instruction to create a virtual Python environment `env`.
-All the following instructions and examples use this virtual environment.
+
+## Dependencies
+### Requirements:
+ - C++17
+ - Make
+ - CMake
+ - Python3
+ - MPI
+ - OpenGL
+
+### Submodules:
+ - pybind11
+
+### Operating systems
+
+#### Debian based
 
 ```sh
-# Compiling the source code, creating a venv and installing fastpli
-make install
+sudo apt install gcc g++ cmake make git 
+sudo apt install python3-dev python3-venv
+sudo apt install libopenmpi-dev freeglut3-dev
+```
+<!-- libhdf5-openmpi-dev -->
+
+#### macOS
+
+Tested by installing all nececarry requirements with `homebrew`
+
+#### Windows
+
+Testes inside Windows `WSL` (Windows Subsystem for Linux). Then use the Ubuntu instructions.
+
+## Install instructions
+
+### Clone repository
+
+```sh
+git clone <fastPLI-repository>
+cd fastpli
 ```
 
-**OR** 
-if you want to compile only the code, and install the package by the created setup.py with `make build` and `pip3 install build/.`
+### Compilation and Installation
+
 ```sh
-make build
+make fastpli
 pip3 install .
 ```
 
-**OR** compile by hand
+### Run Tests 
 ```sh
-mkdir build
-cd build
-cmake ..
-make
-cd ..
-pip3 install .
-```
-
-If you want a venv named *env*:
-```sh
-python3 -m venv env
-
-# after python setting up the venv you can use 
-source env/bin/activate
-# or
-env/bin/python3
-env/bin/pip3
-```
-
-## Running tests
-```sh
-make test
+python3 setup.py test
 ```
