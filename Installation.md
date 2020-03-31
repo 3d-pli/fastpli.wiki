@@ -1,6 +1,7 @@
 # Installation:
 
 ## Dependencies
+
 ### Requirements:
  - C++17
  - Make
@@ -10,6 +11,7 @@
  - OpenGL
 
 ### Submodules:
+
  - pybind11
 
 ### Operating systems
@@ -25,7 +27,7 @@ sudo apt install libopenmpi-dev freeglut3-dev
 
 #### macOS
 
-Tested by installing all nececarry requirements with `homebrew`
+Tested by installing all necessary requirements with `homebrew`
 
 #### Windows
 

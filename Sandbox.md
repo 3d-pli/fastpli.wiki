@@ -20,6 +20,7 @@ circ_seeds = sandbox.seeds.crop_circle(radius=21, seeds=seeds)
 ![](images/sandbox_0.png)
 
 ## configuration of fiber bundels
+
 `fastpli.model.sandbox.build`
 
 ### bundle
@@ -45,6 +46,7 @@ fiber_bundle = sandbox.build.bundle(traj=traj,
 ![](images/sandbox_1.png)
 
 ### cylindric shapes
+
 ```python
 import numpy as np
 import fastpli.model.sandbox as sandbox
@@ -68,6 +70,7 @@ fiber_bundle = sandbox.build.cylinder(
 
 
 ### cubic shapes
+
 ```python
 import numpy as np
 import fastpli.model.sandbox as sandbox

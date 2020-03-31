@@ -1,5 +1,7 @@
 # Folder/File Structure:
+
 ## PyPackage structure:
+
 ```sh
 `-- fastpli
     |-- analysis
@@ -14,7 +16,9 @@
 ```
 
 ## C++ structure:
+
 ### module represented in cpp:
+
 ```sh
 |-- module-name
 |   |-- CMakeLists.txt
@@ -26,6 +30,7 @@
 ```
 
 ## Tests:
+
 ```sh
 |-- tests
     `-- module-name
