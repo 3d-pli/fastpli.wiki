@@ -4,7 +4,7 @@
 
 `fastpli.model.sandbox.seeds`
 
-`seed_points` are used for construction of [`fiber_bundle`](./FiberBundles). Depending on the resulting object, `seed_points`  are used to be drag along a trajectory. Their individual path are then interpret as individual fibers inside a fiber bundle and returned as such. 
+`seed_points` are used for construction of [`fiber_bundle`](./FiberBundles). Depending on the resulting object, `seed_points`  are used to be drag along a trajectory. Their individual path are then interpret as individual fibers inside a fiber bundle and returned as such.
 
 ```python
 import numpy as np
@@ -17,7 +17,7 @@ seeds = sandbox.seeds.triangular_grid(a=42, b=42, spacing=4, center=True)
 circ_seeds = sandbox.seeds.crop_circle(radius=21, seeds=seeds)
 ```
 
-![](images/sandbox_0.png)
+![seed_point explanation](images/sandbox_0.png)
 
 ## configuration of fiber bundels
 
@@ -43,7 +43,8 @@ fiber_bundle = sandbox.build.bundle(traj=traj,
                                         0.5, 0.8, circ_seeds.shape[0]),
                                     scale=2 + 0.5 * np.sin(t))
 ```
-![](images/sandbox_1.png)
+
+![build.bundle](images/sandbox_1.png)
 
 ### cylindric shapes
 
@@ -64,10 +65,10 @@ fiber_bundle = sandbox.build.cylinder(
     mode='radial'  # 'circular', 'parallel'
 )
 ```
-| radial                      | circular                    | parallel                    |
-| --------------------------- | --------------------------- | --------------------------- |
-| ![](images/sandbox_2_1.png) | ![](images/sandbox_2_2.png) | ![](images/sandbox_2_3.png) |
 
+| radial                                           | circular                                           | parallel                                           |
+| ------------------------------------------------ | -------------------------------------------------- | -------------------------------------------------- |
+| ![build.cylinder.radial](images/sandbox_2_1.png) | ![build.cylinder.circular](images/sandbox_2_2.png) | ![build.cylinder.parallel](images/sandbox_2_3.png) |
 
 ### cubic shapes
 
@@ -91,4 +92,5 @@ fiber_bundle = sandbox.build.cuboid(p=p,
                                     seeds=seeds,
                                     radii=1)
 ```
-![](images/sandbox_3.png)
+
+![build.cuboid](images/sandbox_3.png)

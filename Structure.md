@@ -1,6 +1,6 @@
-# Folder/File Structure:
+# Folder/File Structure
 
-## PyPackage structure:
+## PyPackage structure
 
 ```sh
 `-- fastpli
@@ -15,9 +15,9 @@
         `-- h5io
 ```
 
-## C++ structure:
+## C++ structure
 
-### module represented in cpp:
+### module represented in cpp
 
 ```sh
 |-- module-name
@@ -29,7 +29,7 @@
 
 ```
 
-## Tests:
+## Tests
 
 ```sh
 |-- tests

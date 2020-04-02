@@ -1,25 +1,26 @@
-# Installation:
+# Installation
 
 ## Dependencies
 
-### Requirements:
- - C++17
- - Make
- - CMake
- - Python3
- - MPI
- - OpenGL
+### Requirements
 
-### Submodules:
+* C++17
+* Make
+* CMake
+* Python3
+* MPI
+* OpenGL
 
- - pybind11
+### Submodules
+
+* pybind11
 
 ### Operating systems
 
 #### Debian based
 
 ```sh
-sudo apt install gcc g++ cmake make git 
+sudo apt install gcc g++ cmake make git
 sudo apt install python3-dev python3-venv
 sudo apt install libopenmpi-dev freeglut3-dev
 ```
@@ -49,7 +50,8 @@ make fastpli
 pip3 install .
 ```
 
-### Run Tests 
+### Run Tests
+
 ```sh
 python3 setup.py test
 ```

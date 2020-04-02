@@ -1,4 +1,4 @@
-# Solver:
+# Solver
 
 The `Solver` class main purpase is to check a given fiber model for collisions and iteratively solving these collions by small displacements [^vcs].
 
@@ -10,9 +10,10 @@ To enable a collision search algorithm, the fibers have to split into segments. 
 
 ## Example
 
-#### curved
+### curved
 
 Solving collision of fibers inside a fiber bundle:
+
 ```python
 import fastpli.model.solver
 import fastpli.model.sandbox
@@ -26,10 +27,10 @@ fiber_radii = np.random.uniform(2.0, 10.0, population.shape[0])
 fiber_bundle = fastpli.model.sandbox.build.bundle(fiber_bundle_trj,
                                                 population, fiber_radii)
 
-solver = fastpli.model.solver.Solver()                                                    
+solver = fastpli.model.solver.Solver()
 solver.fiber_bundles = [fiber_bundle]
 
-# run solver 
+# run solver
 for i in range(1000):
     solved = solver.step()
     solver.draw_scene()
@@ -41,9 +42,9 @@ The `Solver()` class allows to render the current state with `solver.draw_scene(
 
 The result looks like:
 
-![](images/solver_0.gif)
+![solver curved example](images/solver_0.gif)
 
-#### crossing
+### crossing
 
 ```python
 import fastpli.model.solver
@@ -75,7 +76,7 @@ solver.obj_mean_length = 30
 # solver.obj_mean_length = 0
 # solver.omp_num_threads = 1
 
-# run solver 
+# run solver
 for i in range(1000):
     solved = solver.step()
     if i % 5 == 0:
@@ -87,7 +88,7 @@ fastpli.io.fiber_bundles.save('fastpli.example.solver.dat',
                               solver.fiber_bundles)
 ```
 
-![](images/solver_1.gif)
+![solver crossing example](images/solver_1.gif)
 
 ## Additional Parameters/Functions
 

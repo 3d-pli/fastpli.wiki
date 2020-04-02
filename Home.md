@@ -5,9 +5,10 @@ __  /_ _  __ `/_  ___/  __/_  /_/ /_  /  __  /
 _  __/ / /_/ /_(__  )/ /_ _  ____/_  /____/ /   
 /_/    \__,_/ /____/ \__/ /_/     /_____/___/    
 -->
-![](images/logo.png)
 
 # Fiber Architecture Simulation Toolbox for PLI
+
+![fastpli-logo](images/logo.svg)
 
 fastPLI is an open source toolbox for modeling nerve fibers, simulating them in a 3D PLI microscope and analyzation of the signals.
 
