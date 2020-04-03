@@ -10,7 +10,7 @@ _  __/ / /_/ /_(__  )/ /_ _  ____/_  /____/ /
 
 ![fastpli-logo](images/logo.svg)
 
-fastPLI is an open source toolbox for modeling nerve fibers, simulating them in a 3D PLI microscope and analyzation of the signals.
+fastPLI is an open source toolbox for modeling nerve fibers, simulating them in a 3D PLI microscope and the signal processing.
 
 It is developed by the [Forschungszentrum Jülich, Institute of Neuroscience and Medicine, INM-1](https://www.fz-juelich.de/inm/inm-1/EN/Forschung/Fibre%20Architecture/Fibre%20Architecture_node.html)
 
@@ -24,9 +24,9 @@ It is developed by the [Forschungszentrum Jülich, Institute of Neuroscience and
 
 # Structure
 
-- [Module and Functions](./Modules.md)
-- [Fiber Objects](./FiberBundles.md)
-- [MPI usage](./MPI.md)
+- [Module and Functions](./Modules)
+- [Fiber Objects](./FiberBundles)
+- [MPI usage](./MPI)
 
 # Additional Information
 

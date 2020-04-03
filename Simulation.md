@@ -228,5 +228,5 @@ img = fastpli.analysis.images.fom_hsv_black(rofl_direction, rofl_incl)
 
 ## Additional parameters
 
-[](./Modules.md)
+[](./Modules)
 [fastpli.simulation.simpli](./Modules/#fastpli.simulation.simpli)
