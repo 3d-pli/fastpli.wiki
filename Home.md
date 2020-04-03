@@ -22,12 +22,9 @@ It is developed by the [Forschungszentrum Jülich, Institute of Neuroscience and
 |                                | [collision solving](./Solver) | [collision control](https://arxiv.org/abs/1901.10284)               |
 |                                | [simulation](./Simulation)    | [matrix calculus](https://doi.org/10.1016/j.neuroimage.2015.02.020) |
 
-# Structure
-
-- [Module and Functions](./Modules)
-- [Fiber Objects](./FiberBundles)
-- [MPI usage](./MPI)
-
 # Additional Information
 
-[Code Structure](./Structure)
+- [List of all Modules](./Modules)
+- [Fiber Objects](./FiberBundles)
+- [MPI usage](./MPI)
+- [Code Structure](./Structure)
