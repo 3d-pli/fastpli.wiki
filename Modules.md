@@ -1236,10 +1236,6 @@ set cells_populations: [[(,4)-array]]
 set physical properties of fiber_bundles per fiber_bundle [(dn, mu)]:
 [(float, float)]
 
-##### Variable `debug` <a name="fastpli.simulation.simpli.Simpli.debug"></a>
-
-set debug print: bool
-
 ##### Variable `dim` <a name="fastpli.simulation.simpli.Simpli.dim"></a>
 
 dimension of volume in voxel: (3)-array
