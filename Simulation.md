@@ -1,11 +1,6 @@
 
 # Simpli
 
-## Parameters
-
-[](./Modules.md)
-[fastpli.simulation.simpli](./Modules/#fastpli.simulation.simpli)
-
 ## Definition of fiber layers
 
 Multiple layers can be defined per `fiber_bundle`.  Each `fiber_layer` gets the following arguments:
@@ -21,7 +16,154 @@ This is useful for e.g. multiple myelin layers.
 | -------------------------------------- | --------------------------------------- | -------------------------------------------- |
 | ![one layer](images/fiber_layer_0.svg) | ![two layers](images/fiber_layer_1.svg) | ![multiple layers](images/fiber_layer_2.svg) |
 
-## Example
+## Simpli - pipeline
+
+```python
+import numpy as np
+import h5py
+import os
+
+import imageio
+
+import fastpli.simulation
+import fastpli.io
+
+# Setup Simpli for Tissue Generation
+simpli = fastpli.simulation.Simpli()
+simpli.omp_num_threads = 2
+
+# define model
+simpli.voxel_size = 2.0  # in µm meter
+simpli.set_voi([-100, -100, -25], [2350, 550, 25])  # in µm meter
+simpli.fiber_bundles = fastpli.io.fiber_bundles.load(
+    os.path.join(FILE_PATH, 'fastpli.dat'))
+
+# define layers (e.g. axon, myelin) inside fibers of each fiber_bundle fiber_bundle
+simpli.fiber_bundles_properties = [[(1.0, -0.001, 10, 'p')]]
+# (_0, _1, _2, _3)
+# _0: layer_scale times radius
+# _1: strength of birefringence
+# _2: absorption coefficient I = I*exp(-mu*x)
+# _3: model: 'p'-parallel, 'r'-radial or 'b'-background
+
+# define pli setup
+simpli.filter_rotations = np.deg2rad([0, 30, 60, 90, 120, 150])  # in deg
+simpli.light_intensity = 26000  # a.u.
+simpli.interpolate = True
+simpli.wavelength = 525  # in nm
+simpli.resolution = 10  # in µm meter
+simpli.tilts = np.deg2rad(
+    np.array([(0, 0), (5.5, 0), (5.5, 90), (5.5, 180), (5.5, 270)]))  # in deg
+simpli.sensor_gain = 3
+simpli.optical_sigma = 0.71  # in voxel size
+simpli.verbose = True
+
+file_name = 'fastpli.example.' + FILE_BASE + '.h5'
+print(f"creating file: {file_name}")
+
+with h5py.File('data.h5', 'w') as h5f:
+    _, _, _, fom = simpli.run_pipeline(h5f=h5f,
+                                       save=["all"],
+                                       crop_tilt=True)
+
+imageio.imwrite('fom.png', np.swapaxes(fom, 0, 1))
+
+```
+
+## Output
+
+### Simulation of 3D-PLI measurement
+
+#### Intensity signal
+
+![simpli_intensities](images/simpli.gif)
+
+#### Modalities
+
+| transmittance                                            | direction                                        | retardation                                          |
+| -------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------- |
+| ![simpli_transmittance](images/simpli_transmittance.png) | ![simpli_direction](images/simpli_direction.png) | ![simpli_retardation](images/simpli_retardation.png) |
+
+#### Tilting analysis
+
+| rofl direction                                             | rofl inclination                                               | rofl trel                                        |
+| ---------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------ |
+| ![simpli_rofl_direction](images/simpli_rofl_direction.png) | ![simpli_rofl_inclination](images/simpli_rofl_inclination.png) | ![simpli_rofl_trel](images/simpli_rofl_trel.png) |
+
+#### Fiber orientation map
+
+![simpli_fom](images/simpli_fom.png)
+
+### Data structure
+
+All data are arrange in `x,y,z` order. This means for the discreticiesed `tissue` `x,y,z`, for it's `optical_axis` `x,y,z,t` with `t` from 0 to 2 for `x,y,z` component of the vector and for the simulation image stack `x,y,rho` with `rho` for the filter rotations.
+
+This order means, that most image fewer transpose the data, because they  expect image data in `y,x` order. Also most image viewer flip the y-axis because on the computer screen the coordinate system begins in the top left corner.
+
+The integrated hdf5 output have the following data structure:
+
+```sh
+h5dump -n fastpli.example.simulation_pipeline.py.h5
+
+HDF5 "fastpli.example.simulation_pipeline.py.h5" {
+FILE_CONTENTS {
+ group      /
+ group      /analysis
+group      /analysis/epa                       # contains std modalities
+ group      /analysis/epa/0
+ dataset    /analysis/epa/0/direction
+ dataset    /analysis/epa/0/retardation
+ dataset    /analysis/epa/0/transmittance
+ group      /analysis/epa/1
+ dataset    /analysis/epa/1/direction
+ dataset    /analysis/epa/1/retardation
+ dataset    /analysis/epa/1/transmittance
+ group      /analysis/epa/2
+ dataset    /analysis/epa/2/direction
+ dataset    /analysis/epa/2/retardation
+ dataset    /analysis/epa/2/transmittance
+ group      /analysis/epa/3
+ dataset    /analysis/epa/3/direction
+ dataset    /analysis/epa/3/retardation
+ dataset    /analysis/epa/3/transmittance
+ group      /analysis/epa/4
+ dataset    /analysis/epa/4/direction
+ dataset    /analysis/epa/4/retardation
+ dataset    /analysis/epa/4/transmittance
+ group      /analysis/rofl                      # tilting analysis 
+ dataset    /analysis/rofl/direction
+ dataset    /analysis/rofl/direction_conf
+ dataset    /analysis/rofl/func
+ dataset    /analysis/rofl/inclination
+ dataset    /analysis/rofl/inclination_conf
+ dataset    /analysis/rofl/n_iter
+ dataset    /analysis/rofl/t_rel
+ dataset    /analysis/rofl/t_rel_conf
+ group      /simulation
+ group      /simulation/data                    # contains raw data
+ dataset    /simulation/data/0
+ dataset    /simulation/data/1
+ dataset    /simulation/data/2
+ dataset    /simulation/data/3
+ dataset    /simulation/data/4
+ group      /simulation/optic                   # contains sensor images
+ dataset    /simulation/optic/0
+ dataset    /simulation/optic/1
+ dataset    /simulation/optic/2
+ dataset    /simulation/optic/3
+ dataset    /simulation/optic/4
+ dataset    /simulation/optic/mask
+ group      /tissue                             # discrete tissue volume
+ dataset    /tissue/optical_axis
+ dataset    /tissue/properties
+ dataset    /tissue/tissue
+ }
+}
+```
+
+## Simpli - step by step
+
+### Init
 
 ```python
 import fastpli.simulation
@@ -30,11 +172,16 @@ import numpy as np
 
 # Setup Simpli for Tissue Generation
 simpli = fastpli.simulation.Simpli()
-simpli.omp_num_threads = 2
-simpli.voxel_size = 1  # in mu meter
-simpli.set_voi([-100, -100, -25], [2350, 550, 25])  # in mu meter
+```
 
-simpli.fiber_bundles = fastpli.io.fiber_bundles.load('fastpli.dat')
+### Tissue generation
+
+```python
+simpli.omp_num_threads = 2 # number of cpu threads
+simpli.voxel_size = 1  # in µm meter, of volume voxels
+simpli.set_voi([-100, -100, -25], [2350, 550, 25])  # in mµ meter, from [x_min, y_min, z_min] to [x_max, y_max, z_max]
+
+simpli.fiber_bundles = fastpli.io.fiber_bundles.load('examples/fastpli.dat')
 
 # define layers (e.g. axon, myelin) inside fibers of each fiber_bundle fiber_bundle
 simpli.fiber_bundles_properties = [[(1, -0.001, 10, 'p')]]
@@ -46,27 +193,29 @@ simpli.fiber_bundles_properties = [[(1, -0.001, 10, 'p')]]
 
 # generate discrete tissue
 tissue, optical_axis, tissue_properties = simpli.generate_tissue()
+```
 
-# Simulate PLI Measurement
+### Simulation
+
+```python
 simpli.filter_rotations = np.deg2rad(np.linspace(0, 180, 18 * 1)) # in deg
 simpli.light_intensity = 1  # a.u.
 simpli.interpolate = True # between optical axis
 simpli.wavelength = 525  # in nm
-simpli.resolution = 10  # in mu meter
+simpli.resolution = 10  # in µm meter
 simpli.sensor_gain = 3 # gain value of ccd sensor, determents noise level
 simpli.optical_sigma = 0.71  # radial gaussian convolution in voxel size
 simpli.tilts = np.deg2rad([(0, 0), (5.5, 0), (5.5, 90), (5.5, 180),
                            (5.5, 270)]) # in deg
 
+# simulate tilt positions
 tilting_stack = [None] * 5
 for t, (theta, phi) in enumerate(simpli.tilts):
    images = simpli.run_simulation(tissue, optical_axis,
                                   tissue_properties, theta, phi)
-
    # apply optic to simulation
    images = simpli.apply_optic(images)
    tilting_stack[t] = images
-
    # calculate modalities
    transmittance, direction, retardation = simpli.apply_epa(images)
 
@@ -77,28 +226,7 @@ direction, incl, t_rel, _ = simpli.apply_rofl(tilting_stack)
 img = fastpli.analysis.images.fom_hsv_black(rofl_direction, rofl_incl)
 ```
 
-```sh
-hdf5 output structure
-```
+## Additional parameters
 
-### simulation of PLI measurement
-
-#### intensity signal
-
-![simpli_intensities](images/simpli.gif)
-
-#### modalities
-
-| transmittance                                            | direction                                        | retardation                                          |
-| -------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------- |
-| ![simpli_transmittance](images/simpli_transmittance.png) | ![simpli_direction](images/simpli_direction.png) | ![simpli_retardation](images/simpli_retardation.png) |
-
-#### tilting analysis
-
-| rofl direction                                             | rofl inclination                                               | rofl trel                                        |
-| ---------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------ |
-| ![simpli_rofl_direction](images/simpli_rofl_direction.png) | ![simpli_rofl_inclination](images/simpli_rofl_inclination.png) | ![simpli_rofl_trel](images/simpli_rofl_trel.png) |
-
-#### fiber orientation map
-
-![simpli_fom](images/simpli_fom.png)
+[](./Modules.md)
+[fastpli.simulation.simpli](./Modules/#fastpli.simulation.simpli)

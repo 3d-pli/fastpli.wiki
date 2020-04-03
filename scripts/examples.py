@@ -26,7 +26,7 @@ with h5py.File('/tmp/fastpli.example.' + FILE_BASE + '.h5', 'w') as h5f:
     # Setup Simpli for Tissue Generation
     simpli = fastpli.simulation.Simpli()
     simpli.omp_num_threads = 2
-    simpli.voxel_size = 1  # in mu meter
+    simpli.voxel_size = 2  # in mu meter
     simpli.set_voi([-100, -100, -25], [2350, 550, 25])  # in mu meter
 
     fiber_bundles = fastpli.io.fiber_bundles.load(
@@ -43,10 +43,10 @@ with h5py.File('/tmp/fastpli.example.' + FILE_BASE + '.h5', 'w') as h5f:
 
     # Generate Tissue
     print("Run Generation:")
-    label_field, vec_field, tissue_properties = simpli.generate_tissue()
+    tissue, optical_axis, tissue_properties = simpli.generate_tissue()
 
-    h5f['tissue/label_field'] = label_field.astype(np.uint16)
-    h5f['tissue/vectorfield'] = vec_field
+    h5f['tissue/tissue'] = tissue.astype(np.uint16)
+    h5f['tissue/optical_axis'] = optical_axis
     h5f['tissue/tissue_properties'] = tissue_properties
 
     # Simulate PLI Measurement
@@ -65,8 +65,8 @@ with h5py.File('/tmp/fastpli.example.' + FILE_BASE + '.h5', 'w') as h5f:
     print("Run Simulation:")
     for t, (theta, phi) in enumerate(simpli.tilts):
         print(round(np.rad2deg(theta), 1), round(np.rad2deg(phi), 1))
-        images = simpli.run_simulation(label_field, vec_field,
-                                       tissue_properties, theta, phi)
+        images = simpli.run_simulation(tissue, optical_axis, tissue_properties,
+                                       theta, phi)
 
         h5f['simulation/data/' + str(t)] = images
 
@@ -84,7 +84,7 @@ with h5py.File('/tmp/fastpli.example.' + FILE_BASE + '.h5', 'w') as h5f:
         tilting_stack[t] = images
 
     # save mask for analysis
-    mask = np.sum(label_field, 2) > 0
+    mask = np.sum(tissue, 2) > 0
     mask = simpli.apply_optic_resample(1.0 * mask) > 0.1
     h5f['simulation/optic/mask'] = np.uint8(mask)
     mask = None  # keep analysing all pixels
@@ -127,7 +127,6 @@ with h5py.File('/tmp/fastpli.example.' + FILE_BASE + '.h5', 'w') as h5f:
 
     import matplotlib
     import matplotlib.pyplot as plt
-
     import matplotlib.animation as animation
 
     fps = 10
@@ -162,7 +161,10 @@ with h5py.File('/tmp/fastpli.example.' + FILE_BASE + '.h5', 'w') as h5f:
         interval=1000 / fps  # in ms
     )
 
-    anim.save('docs/simpli.gif', writer='imagemagick', fps=fps, dpi=25)
+    anim.save(os.path.join(FILE_PATH, 'simpli.gif'),
+              writer='imagemagick',
+              fps=fps,
+              dpi=25)
 
     print('Done!')
 
