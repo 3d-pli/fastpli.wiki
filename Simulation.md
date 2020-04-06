@@ -3,7 +3,7 @@
 
 ## Definition of fiber layers
 
-Multiple layers can be defined per `fiber_bundle`.  Each `fiber_layer` gets the following arguments:
+Multiple layers can be defined per [`fiber_bundle`](./FiberBundles).  Each [`fiber_bundle`](./FiberBundles) gets the following arguments:
 
 1. layer_scale times radius
 2. strength of birefringence

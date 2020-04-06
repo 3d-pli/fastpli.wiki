@@ -1,6 +1,8 @@
-# Folder/File Structure
+# src structure
 
 ## PyPackage structure
+
+[Module Tree](./Modules)
 
 ```sh
 `-- fastpli
@@ -17,7 +19,7 @@
 
 ## C++ structure
 
-### module represented in cpp
+### Module represented in cpp
 
 ```sh
 |-- module-name

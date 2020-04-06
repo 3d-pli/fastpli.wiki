@@ -4,7 +4,7 @@ The `Solver` class main purpase is to check a given fiber model for collisions a
 
 [^vcs]: <https://arxiv.org/abs/1901.10284>
 
-The solver takes [`fiber_bundles`](./FiberBundles) as input (see [Objects](./FiberBundles)).
+The solver takes [`fiber_bundles`](./FiberBundles) as input.
 
 To enable a collision search algorithm, the fibers have to split into segments. These segments are geometrically modeled as cones. All cones can then be check for a collision with neighboring cones. The colliding segments will be coloured red.
 
