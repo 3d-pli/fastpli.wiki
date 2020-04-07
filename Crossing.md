@@ -100,7 +100,7 @@ with h5py.File('crossing.h5', 'w') as h5f:
         _, _, _, fom = simpli.run_pipeline(h5f=h5f,
                                            script=script.read(),
                                            save=["all"],
-               ****                            crop_tilt=True,
+                                           crop_tilt=True,
                                            mp_pool=pool)
 
     imageio.imwrite(
@@ -112,8 +112,13 @@ pool.close()
 
 ## Results
 
-
 ### Tissue sample
+
+#### Collision solving process
+
+![simpli_rofl_fom](images/crossing.gif)
+
+#### Tissue sample from simulation
 
 ![simpli_rofl_fom](images/crossing.py.h5.tissue.gif)
 

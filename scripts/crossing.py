@@ -54,17 +54,17 @@ solver.omp_num_threads = 4
 
 # run solver
 solver.draw_scene()
-for i in range(10000):
+for i in range(1000):
     solved = solver.step()
 
     # calculate current overlap ratio
     overlap = solver.overlap / solver.num_col_obj if solver.num_col_obj else 0
-    if i % 50 == 0:
+    if i % 10 == 0:
         print(
             f"step: {i}, {solver.num_obj}/{solver.num_col_obj} {round(overlap * 100)}%"
         )
         solver.draw_scene()
-        # solver.save_ppm(f'solver_{i:03}.ppm')  # save a ppm image
+        solver.save_ppm(f'solver_{i:03}.ppm')  # save a ppm image
 
     if i == 20:
         solver.draw_scene()
@@ -80,6 +80,8 @@ for i in range(10000):
         print(f"solved: {i}, {solver.num_obj}/{solver.num_col_obj}")
         solver.draw_scene()
         break
+
+sys.exit()
 
 fastpli.io.fiber_bundles.save(f'{FILE_BASE}.dat',
                               solver.fiber_bundles,
