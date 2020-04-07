@@ -12,15 +12,16 @@ _  __/ / /_/ /_(__  )/ /_ _  ____/_  /____/ /
 
 fastPLI is an open source toolbox for modeling nerve fibers, simulating them in a 3D PLI microscope and the signal processing.
 
-It is developed by the [Forschungszentrum Jülich, Institute of Neuroscience and Medicine, INM-1](https://www.fz-juelich.de/inm/inm-1/EN/Forschung/Fibre%20Architecture/Fibre%20Architecture_node.html)
+It is developed by the [Fiber Architecture Group, Institute of Neuroscience and Medicine, INM-1, Forschungszentrum Jülich](https://www.fz-juelich.de/inm/inm-1/EN/Forschung/Fibre%20Architecture/Fibre%20Architecture_node.html)
 
 # Quick navigation
 
-| installation                   | examples                      | physics                                                             |
-| ------------------------------ | ----------------------------- | ------------------------------------------------------------------- |
-| [installation](./Installation) | [sandbox](./Sandbox)          |
-|                                | [collision solving](./Solver) | [collision control](https://arxiv.org/abs/1901.10284)               |
-|                                | [simulation](./Simulation)    | [matrix calculus](https://doi.org/10.1016/j.neuroimage.2015.02.020) |
+| installation                   | examples                       | physics                                                             |
+| ------------------------------ | ------------------------------ | ------------------------------------------------------------------- |
+| [installation](./Installation) | [sandbox](./Sandbox)           |
+|                                | [collision solving](./Solver)  | [collision control](https://arxiv.org/abs/1901.10284)               |
+|                                | [simulation](./Simulation)     | [matrix calculus](https://doi.org/10.1016/j.neuroimage.2015.02.020) |
+|                                | [crossing bundles](./Crossing) |                                                                     |
 
 # Additional Information
 
