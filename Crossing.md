@@ -122,6 +122,10 @@ pool.close()
 
 ![simpli_rofl_fom](images/crossing.py.h5.tissue.gif)
 
+### Simulation Signal
+
+![simpli_rofl_fom](images/crossing.py.h5.0.gif)
+
 ### PLI modalities
 
 | transmittance                                                      | direction                                                  | retardation                                                    |

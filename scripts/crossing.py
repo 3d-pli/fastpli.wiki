@@ -64,7 +64,7 @@ for i in range(1000):
             f"step: {i}, {solver.num_obj}/{solver.num_col_obj} {round(overlap * 100)}%"
         )
         solver.draw_scene()
-        solver.save_ppm(f'solver_{i:03}.ppm')  # save a ppm image
+        # solver.save_ppm(f'solver_{i:03}.ppm')  # save a ppm image
 
     if i == 20:
         solver.draw_scene()
@@ -80,8 +80,6 @@ for i in range(1000):
         print(f"solved: {i}, {solver.num_obj}/{solver.num_col_obj}")
         solver.draw_scene()
         break
-
-sys.exit()
 
 fastpli.io.fiber_bundles.save(f'{FILE_BASE}.dat',
                               solver.fiber_bundles,
@@ -170,8 +168,8 @@ with h5py.File(file_name, 'w') as h5f:
         with imageio.get_writer(file_name + f'.{t}.gif', mode='I') as writer:
             for i in range(images.shape[-1]):
                 writer.append_data(
-                    (data2image(images[:, :, i]) / simpli.light_intensity * 4 *
-                     255).astype(np.uint8))
+                    (data2image(images[:, :, i] - np.amin(images)) /
+                     np.amax(images - np.amin(images)) * 255).astype(np.uint8))
 
         pygifsicle.optimize(file_name + f'.{t}.gif')
 
