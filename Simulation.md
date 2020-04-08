@@ -70,6 +70,24 @@ imageio.imwrite('fom.png', np.swapaxes(fom, 0, 1))
 
 ```
 
+## Parameter
+
+Please read the published literature to the PLI [setup](https://dx.doi.org/10.3389%2Ffninf.2011.00034), [simulation](https://doi.org/10.1016/j.neuroimage.2015.02.020) and [tilting analysis](https://doi.org/10.3389/fnana.2018.00075) first.
+
+| parameter        | explanation                                                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
+| voxel_size       | size of discrete voxel inside tissue [µm]                                                                |
+| voi              | volume of interest. Cube-sized volume aligned on the Cartesian axis to be considered for simulation [µm] |
+| filter_rotations | rotation angle positions of polarization filter [rad]                                                    |
+| light_intensity  | initial intensity value of light [a.u.]                                                                  |
+| interpolate      | trilinear interpolation of discrete tissue [bool]                                                        |
+| wavelength       | wavelength of light [nm]                                                                                 |
+| resolution       | resulting ccd-camera pixel size [µm]                                                                     |
+| tilts            | [(theta, phi)], list of tilting angles values to be simulated [rad]                                      |
+| sensor_gain      | sensor gain value [a.u.], determine noise value                                                          |
+| optical_sigma    | value of applied optical convolution [ccd pixels length]                                                 |
+| verbose          | verbose output                                                                                           |
+
 ## Output
 
 ### Simulation of 3D-PLI measurement
