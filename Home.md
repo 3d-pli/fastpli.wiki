@@ -32,7 +32,7 @@ It is developed by the [Fiber Architecture Group, Institute of Neuroscience and 
 
 # Additional Information
 
-* [List of all Modules](./Modules)
-* [Fiber Objects](./FiberBundles)
+* [List of all modules](./Modules)
+* [Fiber objects](./FiberBundles)
 * [MPI usage](./MPI)
-* [Code Structure](./Structure)
+* [Code structure](./Structure)
