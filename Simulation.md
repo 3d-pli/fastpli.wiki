@@ -1,7 +1,9 @@
 
 # Simpli
 
-## Definition of fiber layers
+<!-- sed 's/<img src="/![](/g; s/" *alt[^/]*>/)/g' Simulation.md > Simulation.md_ -->
+
+## Definition of fiber layers  <a name="fiberlayer"></a>
 
 Multiple layers can be defined per [`fiber_bundle`](./FiberBundles).  Each [`fiber_bundle`](./FiberBundles) gets the following arguments:
 
@@ -12,9 +14,34 @@ Multiple layers can be defined per [`fiber_bundle`](./FiberBundles).  Each [`fib
 
 This is useful for e.g. multiple myelin layers.
 
-| single layer $r_0$                     | two layers $r_0$ and $r_1$              | multiple layers $r_0$ to $r_5$               |
-| -------------------------------------- | --------------------------------------- | -------------------------------------------- |
-| ![one layer](images/fiber_layer_0.svg) | ![two layers](images/fiber_layer_1.svg) | ![multiple layers](images/fiber_layer_2.svg) |
+| single layer $r_0$                                                              | two layers $r_0$ and $r_1$                                                     | multiple layers $r_0$ to $r_5$                                                      |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| <img src="images/fiber_layer_0.svg" alt="outer layer" width="150" height="150"> | <img src="images/fiber_layer_1.svg" alt="two layers" width="150" height="150"> | <img src="images/fiber_layer_2.svg" alt="multiple layers" width="150" height="150"> |
+
+## 3D-PLI setup
+
+The [PLI setup](https://dx.doi.org/10.3389%2Ffninf.2011.00034) consist of a single wavelength LED panel, a polarizer and quarter wave plate, a tiltable specimen stage, a analysator and a ccd sensor. The two polarizer and quater wave plate rotate (`filter_rotations`) together.
+
+<img src="images/setup.svg" alt="pli setup" height="250">
+
+## Tissue generation
+
+To allow a fiber model to be simulated for 3D-PLI, a virtual discretized volume `tissue` and `optical_axis` has to be generated.
+
+The `tissue` is a 3d array, which consist of individual labels, pointing to the corresponding `tissue_properties`. Each `fiber_bundle` will be represented along the background (0) with a index (1, 2, ..., n) * `max_fiber_layer`. A fiber can consist out of multiple [layers](#fiberlayer), which gets their own indices.
+
+The `optical_axis` is a 4d array, representing the 3d optical axis of the birefringence inside each voxel. The optical axis can be generated as a negative parallel (macroscopic model) or positive axial (microscopic) model.
+
+![tissue discretization](images/discretization.svg)
+
+## Tilting view
+
+The specimen stage can be tilted. The tilting view can be defined with the tilting angle (theta, phi). They are the angles from the z-ais to the normal vector in the tilting specimen.
+
+| normal                                                                         | tilted                                                                        | top view                                                                                         |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| <img src="images/tilt_0.svg"  alt="normal side view" width="250" height="250"> | <img src="images/tilt_1.svg" alt="tilted side view" width="250" height="250"> | <img src="images/tilt_2.svg" alt="top view" width="250" height="250">                            |
+|                                                                                |                                                                               | dashed line represents the normal view, blue, green, red the bottom, middle and top tissue plane |
 
 ## Simpli - pipeline
 
