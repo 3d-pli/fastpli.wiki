@@ -1278,7 +1278,7 @@ get/set number of omp threads
 optical sigma for applying a gaussian convolution to the image
 after resizing in pixel_size: float
 
-##### Variable `resolution` <a name="fastpli.simulation.simpli.Simpli.resolution"></a>
+##### Variable `pixel_size` <a name="fastpli.simulation.simpli.Simpli.pixel_size"></a>
 
 pixelsize of resulting optical image in µm: float
 
@@ -1562,4 +1562,3 @@ return rotation matrix when rotating a on b: (3)-array, (3)-array -(3,3)-array
 float, float, float -(3,3)-array
 
 # Module `fastpli.version` <a name="fastpli.version"></a>
-

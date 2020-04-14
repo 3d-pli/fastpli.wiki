@@ -51,7 +51,7 @@ simpli.filter_rotations = np.deg2rad([0, 30, 60, 90, 120, 150])  # in deg
 simpli.light_intensity = 26000  # a.u.
 simpli.interpolate = True
 simpli.wavelength = 525  # in nm
-simpli.resolution = 10  # in µm meter
+simpli.pixel_size = 10  # in µm meter
 simpli.tilts = np.deg2rad(
     np.array([(0, 0), (5.5, 0), (5.5, 90), (5.5, 180), (5.5, 270)]))  # in deg
 simpli.sensor_gain = 3
@@ -74,19 +74,19 @@ imageio.imwrite('fom.png', np.swapaxes(fom, 0, 1))
 
 Please read the published literature to the PLI [setup](https://dx.doi.org/10.3389%2Ffninf.2011.00034), [simulation](https://doi.org/10.1016/j.neuroimage.2015.02.020) and [tilting analysis](https://doi.org/10.3389/fnana.2018.00075) first.
 
-| parameter        | explanation                                                                                              |
-| ---------------- | -------------------------------------------------------------------------------------------------------- |
-| voxel_size       | size of discrete voxel inside tissue [µm]                                                                |
-| voi              | volume of interest. Cube-sized volume aligned on the Cartesian axis to be considered for simulation [µm] |
-| filter_rotations | rotation angle positions of polarization filter [rad]                                                    |
-| light_intensity  | initial intensity value of light [a.u.]                                                                  |
-| interpolate      | trilinear interpolation of discrete tissue [bool]                                                        |
-| wavelength       | wavelength of light [nm]                                                                                 |
-| resolution       | resulting ccd-camera pixel size [µm]                                                                     |
-| tilts            | [(theta, phi)], list of tilting angles values to be simulated [rad]                                      |
-| sensor_gain      | sensor gain value [a.u.], determine noise value                                                          |
-| optical_sigma    | value of applied optical convolution [ccd pixels length]                                                 |
-| verbose          | verbose output                                                                                           |
+| parameter        | explanation                                                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| voxel_size       | size of discrete voxel inside tissue [µm]                                                                                      |
+| voi              | volume of interest. Cube-sized volume aligned on the Cartesian axis to be considered for simulation (p_min, p_max) [µm]        |
+| filter_rotations | rotation angle positions of polarization filter [rad]                                                                          |
+| light_intensity  | initial intensity value of light [a.u.]                                                                                        |
+| interpolate      | trilinear interpolation of discrete tissue [bool]                                                                              |
+| wavelength       | wavelength of light [nm]                                                                                                       |
+| pixel_size       | resulting ccd-camera pixel size [µm]                                                                                           |
+| tilts            | [(theta, phi)], list of tilting angles values to be simulated [rad]                                                            |
+| sensor_gain      | sensor gain value [a.u.], determine noise value: image[mask] = np.random.negative_binomial(image[mask] / (gain - 1), 1 / gain) |
+| optical_sigma    | value of applied optical convolution [ccd pixels length]                                                                       |
+| verbose          | verbose output                                                                                                                 |
 
 ## Output
 
@@ -148,7 +148,7 @@ group      /analysis/epa                       # contains std modalities
  dataset    /analysis/epa/4/direction
  dataset    /analysis/epa/4/retardation
  dataset    /analysis/epa/4/transmittance
- group      /analysis/rofl                      # tilting analysis 
+ group      /analysis/rofl                      # tilting analysis
  dataset    /analysis/rofl/direction
  dataset    /analysis/rofl/direction_conf
  dataset    /analysis/rofl/func
@@ -220,7 +220,7 @@ simpli.filter_rotations = np.deg2rad(np.linspace(0, 180, 18 * 1)) # in deg
 simpli.light_intensity = 1  # a.u.
 simpli.interpolate = True # between optical axis
 simpli.wavelength = 525  # in nm
-simpli.resolution = 10  # in µm meter
+simpli.pixel_size = 10  # in µm meter
 simpli.sensor_gain = 3 # gain value of ccd sensor, determents noise level
 simpli.optical_sigma = 0.71  # radial gaussian convolution in voxel size
 simpli.tilts = np.deg2rad([(0, 0), (5.5, 0), (5.5, 90), (5.5, 180),
