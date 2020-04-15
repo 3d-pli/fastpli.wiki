@@ -7,16 +7,24 @@
 
 Multiple layers can be defined per [`fiber_bundle`](./FiberBundles).  Each [`fiber_bundle`](./FiberBundles) gets the following arguments:
 
-1. layer_scale times radius
-2. strength of birefringence
-3. absorption coefficient $I = I \cdot \exp(-\mu \cdot x)$
-4. optical_axis model: 'p'-parallel, 'r'-radial or 'b'-background
+```python
+simpli.fiber_bundles_properties = [[(0.6, -0.004, 10, 'p'),(1.0, -0.004, 10, 'p')]] # one fiber bundles with two layers
+
+simpli.fiber_bundles_properties = [[(1.0, -0.004, 10, 'p')], [(1.0, -0.004, 10, 'p')]] # two fiber bundles with a single layer
+
+(_0, _1, _2, _3)
+_0: layer_scale times radius
+_1: strength of birefringence
+_2: absorption coefficient I = I*exp(-mu*x)
+_3: model: 'p'-parallel, 'r'-radial or 'b'-background
+```
 
 This is useful for e.g. multiple myelin layers.
 
 | single layer $r_0$                                                              | two layers $r_0$ and $r_1$                                                     | multiple layers $r_0$ to $r_5$                                                      |
 | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
 | <img src="images/fiber_layer_0.svg" alt="outer layer" width="150" height="150"> | <img src="images/fiber_layer_1.svg" alt="two layers" width="150" height="150"> | <img src="images/fiber_layer_2.svg" alt="multiple layers" width="150" height="150"> |
+| [[(1.0, _1, _2, _3)]]                                                           | [[(0.6, ...),(1.0, ...)]]                                                      | [[(0.6, ...),(0.7, ...),(0.8, ...),(0.85, ...),(0.95, ...),(1.0, ...)]]             |
 
 ## 3D-PLI setup
 
