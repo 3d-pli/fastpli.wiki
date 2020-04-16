@@ -8,9 +8,13 @@
 Multiple layers can be defined per [`fiber_bundle`](./FiberBundles).  Each [`fiber_bundle`](./FiberBundles) gets the following arguments:
 
 ```python
-simpli.fiber_bundles_properties = [[(0.6, -0.004, 10, 'p'),(1.0, -0.004, 10, 'p')]] # one fiber bundles with two layers
+simpli.fiber_bundles_properties = 
+    [[(0.6, -0.004, 10, 'p'),(1.0, -0.004, 10, 'p')]] 
+    # one fiber bundles with two layers
 
-simpli.fiber_bundles_properties = [[(1.0, -0.004, 10, 'p')], [(1.0, -0.004, 10, 'p')]] # two fiber bundles with a single layer
+simpli.fiber_bundles_properties = 
+    [[(1.0, -0.004, 10, 'p')], [(1.0, -0.004, 10, 'p')]]
+    # two fiber bundles with a single layer
 
 (_0, _1, _2, _3)
 _0: layer_scale times radius
@@ -24,7 +28,7 @@ This is useful for e.g. multiple myelin layers.
 | single layer $r_0$                                                              | two layers $r_0$ and $r_1$                                                     | multiple layers $r_0$ to $r_5$                                                      |
 | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
 | <img src="images/fiber_layer_0.svg" alt="outer layer" width="150" height="150"> | <img src="images/fiber_layer_1.svg" alt="two layers" width="150" height="150"> | <img src="images/fiber_layer_2.svg" alt="multiple layers" width="150" height="150"> |
-| [[(1.0, _1, _2, _3)]]                                                           | [[(0.6, ...),(1.0, ...)]]                                                      | [[(0.6, ...),(0.7, ...),(0.8, ...),(0.85, ...),(0.95, ...),(1.0, ...)]]             |
+| `[[(1.0, ...)]]`                                                                | `[[(0.6, ...),(1.0, ...)]]`                                                    | `[[(0.6, ...),(0.7, ...),(0.8, ...),(0.85, ...),(0.95, ...),(1.0, ...)]]`           |
 
 ## 3D-PLI setup
 
@@ -40,16 +44,15 @@ The `tissue` is a 3d array, which consist of individual labels, pointing to the 
 
 The `optical_axis` is a 4d array, representing the 3d optical axis of the birefringence inside each voxel. The optical axis can be generated as a negative parallel (macroscopic model) or positive axial (microscopic) model.
 
-![tissue discretization](images/discretization.svg)
+<img src="images/discretization.svg" alt="tissue discretization" width="300">
 
 ## Tilting view
 
-The specimen stage can be tilted. The tilting view can be defined with the tilting angle (theta, phi). They are the angles from the z-ais to the normal vector in the tilting specimen.
+The specimen stage can be tilted. The tilting view can be defined with the tilting angle $(\vartheta$, $\varphi)$. They are the angles from the z-ais to the normal vector in the tilting specimen.
 
-| normal                                                                         | tilted                                                                        | top view                                                                                         |
-| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| <img src="images/tilt_0.svg"  alt="normal side view" width="250" height="250"> | <img src="images/tilt_1.svg" alt="tilted side view" width="250" height="250"> | <img src="images/tilt_2.svg" alt="top view" width="250" height="250">                            |
-|                                                                                |                                                                               | dashed line represents the normal view, blue, green, red the bottom, middle and top tissue plane |
+| side view                                                  | perspective view                                                  |
+| ---------------------------------------------------------- | ----------------------------------------------------------------- |
+| <img src="images/tilt__0.svg" alt="side view" width="400"> | <img src="images/tilt__1.svg" alt="perspective view" width="400"> |
 
 ## Simpli - pipeline
 
@@ -232,7 +235,8 @@ simpli = fastpli.simulation.Simpli()
 ```python
 simpli.omp_num_threads = 2 # number of cpu threads
 simpli.voxel_size = 1  # in µm meter, of volume voxels
-simpli.set_voi([-100, -100, -25], [2350, 550, 25])  # in mµ meter, from [x_min, y_min, z_min] to [x_max, y_max, z_max]
+simpli.set_voi([-100, -100, -25], [2350, 550, 25]) 
+    # in mµ meter, from [x_min, y_min, z_min] to [x_max, y_max, z_max]
 
 simpli.fiber_bundles = fastpli.io.fiber_bundles.load('examples/fastpli.dat')
 
