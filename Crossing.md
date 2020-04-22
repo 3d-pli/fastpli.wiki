@@ -97,11 +97,17 @@ simpli.verbose = True
 
 with h5py.File('crossing.h5', 'w') as h5f:
     with open(os.path.abspath(__file__), 'r') as script:
-        _, _, _, fom = simpli.run_pipeline(h5f=h5f,
+        tissue_data, simulation, anaylsis, fom = simpli.run_pipeline(
+                                           h5f=h5f,
                                            script=script.read(),
                                            save=["all"],
                                            crop_tilt=True,
                                            mp_pool=pool)
+
+    # tissue_data = (tissue, optical_axis, tissue_properties)
+    # simulation = tilting_stack -> (n_tils, x, y, filter_rotation)
+    # anaylsis = (rofl_direction, rofl_incl, rofl_t_rel)
+    # fom = Fiber Orientation Map
 
     imageio.imwrite(
         os.path.join(FILE_PATH, 'crossing.fom.png'),

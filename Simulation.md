@@ -156,7 +156,7 @@ All data are arrange in `x,y,z` order. This means for the discreticiesed `tissue
 
 This order means, that most image fewer transpose the data, because they  expect image data in `y,x` order. Also most image viewer flip the y-axis because on the computer screen the coordinate system begins in the top left corner.
 
-The integrated hdf5 output have the following data structure:
+The [hdf5](https://www.h5py.org/) output file contains all simulated generated data as Numpy-Array. This data can be visualized e.g. with [fiji](https://imagej.net/Welcome) and the [hdf5-plugin](https://imagej.net/HDF5_Vibez). The internal data structure looks like:
 
 ```sh
 h5dump -n fastpli.example.simulation_pipeline.py.h5
