@@ -42,7 +42,7 @@ with h5py.File('/tmp/fastpli.example.' + FILE_BASE + '.h5', 'w') as h5f:
     print('Memory:', str(round(simpli.memory_usage('MB'), 2)) + ' MB')
 
     # Generate Tissue
-    print("Run Generation:")
+    print('Run Generation:')
     tissue, optical_axis, tissue_properties = simpli.generate_tissue()
 
     h5f['tissue/tissue'] = tissue.astype(np.uint16)
@@ -62,7 +62,7 @@ with h5py.File('/tmp/fastpli.example.' + FILE_BASE + '.h5', 'w') as h5f:
                                (5.5, 270)])
 
     tilting_stack = [None] * 5
-    print("Run Simulation:")
+    print('Run Simulation:')
     for t, (theta, phi) in enumerate(simpli.tilts):
         print(round(np.rad2deg(theta), 1), round(np.rad2deg(phi), 1))
         images = simpli.run_simulation(tissue, optical_axis, tissue_properties,
@@ -89,7 +89,7 @@ with h5py.File('/tmp/fastpli.example.' + FILE_BASE + '.h5', 'w') as h5f:
     h5f['simulation/optic/mask'] = np.uint8(mask)
     mask = None  # keep analysing all pixels
 
-    # print("Run ROFL analysis:")
+    # print('Run ROFL analysis:')
     rofl_direction, rofl_incl, rofl_t_rel, _ = simpli.apply_rofl(tilting_stack,
                                                                  mask=mask)
 

@@ -61,7 +61,7 @@ for i in range(1000):
     overlap = solver.overlap / solver.num_col_obj if solver.num_col_obj else 0
     if i % 10 == 0:
         print(
-            f"step: {i}, {solver.num_obj}/{solver.num_col_obj} {round(overlap * 100)}%"
+            f'step: {i}, {solver.num_obj}/{solver.num_col_obj} {round(overlap * 100)}%'
         )
         solver.draw_scene()
         # solver.save_ppm(f'solver_{i:03}.ppm')  # save a ppm image
@@ -77,7 +77,7 @@ for i in range(1000):
         solver.draw_scene()
 
     if solved:
-        print(f"solved: {i}, {solver.num_obj}/{solver.num_col_obj}")
+        print(f'solved: {i}, {solver.num_obj}/{solver.num_col_obj}')
         solver.draw_scene()
         break
 
@@ -88,7 +88,7 @@ fastpli.io.fiber_bundles.save(f'{FILE_BASE}.dat',
 #%%
 
 file_name = f'{FILE_BASE}.h5'
-print(f"creating file: {file_name}")
+print(f'creating file: {file_name}')
 
 with h5py.File(file_name, 'w') as h5f:
     # save script
@@ -118,7 +118,7 @@ with h5py.File(file_name, 'w') as h5f:
     print('Memory:', str(round(simpli.memory_usage('MB'), 2)) + ' MB')
 
     # Generate Tissue
-    print("Run Generation:")
+    print('Run Generation:')
     tissue, optical_axis, tissue_properties = simpli.generate_tissue()
 
     h5f['tissue/tissue'] = tissue.astype(np.uint16)
@@ -152,7 +152,7 @@ with h5py.File(file_name, 'w') as h5f:
                                (5.5, 270)])
 
     tilting_stack = [None] * 5
-    print("Run Simulation:")
+    print('Run Simulation:')
     for t, (theta, phi) in enumerate(simpli.tilts):
         print(round(np.rad2deg(theta), 1), round(np.rad2deg(phi), 1))
         images = simpli.run_simulation(tissue, optical_axis, tissue_properties,
@@ -192,7 +192,7 @@ with h5py.File(file_name, 'w') as h5f:
     h5f['simulation/optic/mask'] = np.uint8(mask)
     mask = None  # keep analysing all pixels
 
-    print("Run ROFL analysis:")
+    print('Run ROFL analysis:')
     rofl_direction, rofl_incl, rofl_t_rel, _ = simpli.apply_rofl(tilting_stack,
                                                                  mask=mask,
                                                                  mp_pool=pool)
@@ -205,12 +205,12 @@ with h5py.File(file_name, 'w') as h5f:
     imageio.imwrite(file_name + f'.r.inclination.png', data2image(rofl_incl))
     imageio.imwrite(file_name + f'.r.trel.png', data2image(rofl_t_rel))
 
-    print(f"creating Fiber Orientation Map: {file_name + '.png'}")
+    print(f'creating Fiber Orientation Map: {file_name + '.png'}')
 
     imageio.imwrite(
         file_name + '.fom.png',
         data2image(
             fastpli.analysis.images.fom_hsv_black(rofl_direction, rofl_incl)))
 
-print("Done")
-print("You can look at the data e.g with Fiji and the hdf5 plugin")
+print('Done')
+print('You can look at the data e.g with Fiji and the hdf5 plugin')

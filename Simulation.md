@@ -97,11 +97,11 @@ simpli.optical_sigma = 0.71  # in voxel size
 simpli.verbose = True
 
 file_name = 'fastpli.example.' + FILE_BASE + '.h5'
-print(f"creating file: {file_name}")
+print(f'creating file: {file_name}')
 
 with h5py.File('data.h5', 'w') as h5f:
     _, _, _, fom = simpli.run_pipeline(h5f=h5f,
-                                       save=["all"],
+                                       save=['all'],
                                        crop_tilt=True)
 
 imageio.imwrite('fom.png', np.swapaxes(fom, 0, 1))
@@ -161,7 +161,7 @@ The [hdf5](https://www.h5py.org/) output file contains all simulated generated d
 ```sh
 h5dump -n fastpli.example.simulation_pipeline.py.h5
 
-HDF5 "fastpli.example.simulation_pipeline.py.h5" {
+HDF5 'fastpli.example.simulation_pipeline.py.h5' {
 FILE_CONTENTS {
  group      /
  group      /analysis
@@ -235,7 +235,7 @@ simpli = fastpli.simulation.Simpli()
 ```python
 simpli.omp_num_threads = 2 # number of cpu threads
 simpli.voxel_size = 1  # in µm meter, of volume voxels
-simpli.set_voi([-100, -100, -25], [2350, 550, 25]) 
+simpli.set_voi([-100, -100, -25], [2350, 550, 25])
     # in mµ meter, from [x_min, y_min, z_min] to [x_max, y_max, z_max]
 
 simpli.fiber_bundles = fastpli.io.fiber_bundles.load('examples/fastpli.dat')

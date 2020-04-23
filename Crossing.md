@@ -39,7 +39,7 @@ for i in range(10000):
     overlap = solver.overlap / solver.num_col_obj if solver.num_col_obj else 0
     if i % 50 == 0:
         print(
-            f"step: {i}, {solver.num_obj}/{solver.num_col_obj} {round(overlap * 100)}%"
+            f'step: {i}, {solver.num_obj}/{solver.num_col_obj} {round(overlap * 100)}%'
         )
         solver.draw_scene()
 
@@ -53,7 +53,7 @@ for i in range(10000):
             solver.fiber_bundles, fun)
 
     if solved:
-        print(f"solved: {i}, {solver.num_obj}/{solver.num_col_obj}")
+        print(f'solved: {i}, {solver.num_obj}/{solver.num_col_obj}')
         solver.draw_scene()
         break
 
@@ -69,7 +69,7 @@ simpli = fastpli.simulation.Simpli()
 simpli.omp_num_threads = 2
 
 # define model
-simpli.voxel_size = 2  # in µm meter
+simpli.voxel_size = 5  # in µm meter
 simpli.set_voi([-2000, -2000, -30], [2000, 2000, 30])  # in µm meter
 simpli.fiber_bundles = fastpli.io.fiber_bundles.load(
     os.path.join(FILE_PATH, 'crossing.dat'))
@@ -100,7 +100,7 @@ with h5py.File('crossing.h5', 'w') as h5f:
         tissue_data, simulation, anaylsis, fom = simpli.run_pipeline(
                                            h5f=h5f,
                                            script=script.read(),
-                                           save=["all"],
+                                           save=['all'],
                                            crop_tilt=True,
                                            mp_pool=pool)
 
