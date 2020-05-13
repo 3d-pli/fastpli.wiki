@@ -8,28 +8,27 @@ import fastpli.io
 
 import numpy as np
 import h5py
-import sys
 import os
 
 import multiprocessing as mp
-pool = mp.Pool(4)
+pool = mp.Pool(2)
 
 import imageio
-import pygifsicle
+import matplotlib.pyplot as plt
 
 np.random.seed(42)
 
 FILE_NAME = os.path.abspath(__file__)
 FILE_PATH = os.path.dirname(FILE_NAME)
 FILE_BASE = os.path.basename(FILE_NAME)
+FILE_OUT = os.path.join(FILE_PATH, FILE_BASE)
 
 
 def data2image(data):
     return np.swapaxes(np.flip(data, 1), 0, 1)
 
 
-#%%
-
+#%% Solver
 fiber_bundle_trj_0 = [[-2000, 0, 0], [2000, 0, 0]]
 fiber_bundle_trj_1 = [[0, -2000, 0], [0, 2000, 0]]
 
@@ -50,9 +49,10 @@ solver = fastpli.model.solver.Solver()
 solver.fiber_bundles = [fiber_bundle_0, fiber_bundle_1]
 solver.obj_min_radius = 8 * 20
 solver.obj_mean_length = 4 * 20
-solver.omp_num_threads = 4
+solver.omp_num_threads = 2
 
 # run solver
+print(f'Begin solving process:')
 solver.draw_scene()
 for i in range(1000):
     solved = solver.step()
@@ -81,16 +81,13 @@ for i in range(1000):
         solver.draw_scene()
         break
 
-fastpli.io.fiber_bundles.save(f'{FILE_BASE}.dat',
-                              solver.fiber_bundles,
-                              mode='w')
+fastpli.io.fiber_bundles.save(f'{FILE_OUT}.dat', solver.fiber_bundles, mode='w')
+solver.close_scene()
 
-#%%
+#%% Simulation
 
-file_name = f'{FILE_BASE}.h5'
-print(f'creating file: {file_name}')
-
-with h5py.File(file_name, 'w') as h5f:
+print(f'creating file: {FILE_OUT}.h5')
+with h5py.File(f'{FILE_OUT}.h5', 'w') as h5f:
     # save script
     h5f['version'] = fastpli.__version__
     with open(os.path.abspath(__file__), 'r') as f:
@@ -102,8 +99,7 @@ with h5py.File(file_name, 'w') as h5f:
     simpli.omp_num_threads = 2
     simpli.voxel_size = 2  # in µm meter
     simpli.set_voi([-2000, -2000, -30], [2000, 2000, 30])  # in µm meter
-    simpli.fiber_bundles = fastpli.io.fiber_bundles.load(
-        os.path.join(FILE_PATH, f'{FILE_BASE}.dat'))
+    simpli.fiber_bundles = fastpli.io.fiber_bundles.load(f'{FILE_OUT}.dat')
 
     # define layers (e.g. axon, myelin) inside fibers of each fiber_bundle fiber_bundle
     simpli.fiber_bundles_properties = [[(1.0, -0.004, 10, 'p')]] * len(
@@ -122,26 +118,17 @@ with h5py.File(file_name, 'w') as h5f:
     tissue, optical_axis, tissue_properties = simpli.generate_tissue()
 
     h5f['tissue/tissue'] = tissue.astype(np.uint16)
-    h5f['tissue/vectorfield'] = optical_axis
+    h5f['tissue/optical_axis'] = optical_axis
     h5f['tissue/tissue_properties'] = tissue_properties
 
-    # for x, xyz in enumerate(['x', 'y', 'z']):
-    #     with imageio.get_writer(file_name + f'.optical_axis.{xyz}.gif',
-    #                             mode='I') as writer:
-    #         for i in range(optical_axis.shape[2]):
-    #             writer.append_data(data2image(optical_axis[:, :, i, x]))
-
-    with imageio.get_writer(file_name + f'.tissue.gif', mode='I') as writer:
+    with imageio.get_writer(f'{FILE_OUT}.tissue.gif', mode='I') as writer:
         m = np.amax(tissue)
         for i in range(tissue.shape[2]):
             writer.append_data(
                 data2image(tissue[:, :, i] / m * 255).astype(np.uint8))
 
-    pygifsicle.optimize(file_name + f'.tissue.gif')
-
     # Simulate PLI Measurement
-    simpli.filter_rotations = np.deg2rad(np.linspace(0, 180, 18,
-                                                     endpoint=False))
+    simpli.filter_rotations = np.deg2rad(np.linspace(0, 180, 9, endpoint=False))
     simpli.light_intensity = 26000  # a.u.
     simpli.interpolate = True
     simpli.wavelength = 525  # in nm
@@ -161,28 +148,24 @@ with h5py.File(file_name, 'w') as h5f:
         h5f['simulation/data/' + str(t)] = images
 
         # apply optic to simulation
-        print(images.shape)
         images = simpli.apply_optic(images)
         h5f['simulation/optic/' + str(t)] = images
 
-        with imageio.get_writer(file_name + f'.{t}.gif', mode='I') as writer:
+        with imageio.get_writer(f'{FILE_OUT}.{t}.gif', mode='I') as writer:
             for i in range(images.shape[-1]):
                 writer.append_data(
                     (data2image(images[:, :, i] - np.amin(images)) /
                      np.amax(images - np.amin(images)) * 255).astype(np.uint8))
 
-        pygifsicle.optimize(file_name + f'.{t}.gif')
-
         # calculate modalities
         epa = simpli.apply_epa(images)
-        h5f['analysis/epa/' + str(t) + '/transmittance'] = epa[0]
-        h5f['analysis/epa/' + str(t) + '/direction'] = np.rad2deg(epa[1])
-        h5f['analysis/epa/' + str(t) + '/retardation'] = epa[2]
+        h5f[f'analysis/epa/{t}/transmittance'] = epa[0]
+        h5f[f'analysis/epa/{t}/direction'] = np.rad2deg(epa[1])
+        h5f[f'analysis/epa/{t}/retardation'] = epa[2]
 
-        imageio.imwrite(file_name + f'.{t}.transmittance.png',
-                        data2image(epa[0]))
-        imageio.imwrite(file_name + f'.{t}.direction.png', data2image(epa[1]))
-        imageio.imwrite(file_name + f'.{t}.retardation.png', data2image(epa[2]))
+        imageio.imwrite(f'{FILE_OUT}.{t}.transmittance.png', data2image(epa[0]))
+        imageio.imwrite(f'{FILE_OUT}.{t}.direction.png', data2image(epa[1]))
+        imageio.imwrite(f'{FILE_OUT}.{t}.retardation.png', data2image(epa[2]))
 
         tilting_stack[t] = images
 
@@ -201,16 +184,43 @@ with h5py.File(file_name, 'w') as h5f:
     h5f['analysis/rofl/inclination'] = np.rad2deg(rofl_incl)
     h5f['analysis/rofl/trel'] = rofl_t_rel
 
-    imageio.imwrite(file_name + f'.r.direction.png', data2image(rofl_direction))
-    imageio.imwrite(file_name + f'.r.inclination.png', data2image(rofl_incl))
-    imageio.imwrite(file_name + f'.r.trel.png', data2image(rofl_t_rel))
+    imageio.imwrite(f'{FILE_OUT}.r.direction.png', data2image(rofl_direction))
+    imageio.imwrite(f'{FILE_OUT}.r.inclination.png', data2image(rofl_incl))
+    imageio.imwrite(f'{FILE_OUT}.r.trel.png', data2image(rofl_t_rel))
 
-    print(f'creating Fiber Orientation Map: {file_name + '.png'}')
+    print(f'creating Fiber Orientation Map: {FILE_OUT}.png')
 
     imageio.imwrite(
-        file_name + '.fom.png',
+        f'{FILE_OUT}.fom.png',
         data2image(
             fastpli.analysis.images.fom_hsv_black(rofl_direction, rofl_incl)))
 
-print('Done')
-print('You can look at the data e.g with Fiji and the hdf5 plugin')
+print('simulation Done')
+print('You can look at the data e.g. with Fiji and the hdf5 plugin')
+
+#%%
+print('Plotting input and output orientations')
+fig, axs = plt.subplots(1, 2, subplot_kw=dict(projection="polar"))
+fbs_phi, fbs_theta = fastpli.analysis.orientation.fiber_bundles(
+    solver.fiber_bundles)
+
+pc = fastpli.analysis.orientation.histogram(fbs_phi,
+                                            fbs_theta,
+                                            axs[0],
+                                            fun=lambda x: np.log(x + 1))
+plt.colorbar(pc, ax=axs[0])
+
+pc = fastpli.analysis.orientation.histogram(rofl_direction,
+                                            np.pi / 2 - rofl_incl,
+                                            axs[1],
+                                            fun=lambda x: np.log(x + 1))
+plt.colorbar(pc, ax=axs[1])
+
+for ax in axs:
+    ax.set_rmax(90)
+    ax.set_rticks(range(0, 90, 10))
+    ax.set_rlabel_position(22.5)
+    ax.set_yticklabels([])
+    ax.grid(True)
+plt.savefig()
+# plt.show()

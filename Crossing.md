@@ -62,6 +62,8 @@ fastpli.io.fiber_bundles.save('crossing.dat',
                               mode='w')
 ```
 
+![simpli_rofl_fom](images/crossing.gif)
+
 ## Simulation - Pipeline
 
 ```python
@@ -116,15 +118,7 @@ with h5py.File('crossing.h5', 'w') as h5f:
 pool.close()
 ```
 
-## Results
-
-### Tissue sample
-
-#### Collision solving process
-
-![simpli_rofl_fom](images/crossing.gif)
-
-#### Tissue sample from simulation
+### Tissue sample from simulation
 
 ![simpli_rofl_fom](images/crossing.py.h5.tissue.gif)
 
@@ -138,8 +132,40 @@ pool.close()
 | ------------------------------------------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------- |
 | ![simpli_transmittance](images/crossing.py.h5.0.transmittance.png) | ![simpli_direction](images/crossing.py.h5.0.direction.png) | ![simpli_retardation](images/crossing.py.h5.0.retardation.png) |
 
-#### Tilting analysis
+### Tilting analysis
 
 | rofl direction                                                  | rofl inclination                                                    | rofl trel                                             | rofl fom                                          |
 | --------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------- |
 | ![simpli_rofl_direction](images/crossing.py.h5.r.direction.png) | ![simpli_rofl_inclination](images/crossing.py.h5.r.inclination.png) | ![simpli_rofl_trel](images/crossing.py.h5.r.trel.png) | ![simpli_rofl_fom](images/crossing.py.h5.fom.png) |
+
+## Plot input/output orientations
+
+```python
+fig, axs = plt.subplots(1, 2, subplot_kw=dict(projection="polar"))
+fbs_phi, fbs_theta = fastpli.analysis.orientation.fiber_bundles(
+    solver.fiber_bundles)
+
+pc = fastpli.analysis.orientation.histogram(fbs_phi,
+                                            fbs_theta,
+                                            axs[0],
+                                            fun=lambda x: np.log(x + 1))
+plt.colorbar(pc, ax=axs[0])
+
+pc = fastpli.analysis.orientation.histogram(rofl_direction,
+                                            np.pi / 2 - rofl_incl,
+                                            axs[1],
+                                            fun=lambda x: np.log(x + 1))
+plt.colorbar(pc, ax=axs[1])
+
+for ax in axs:
+    ax.set_rmax(90)
+    ax.set_rticks(range(0, 90, 10))
+    ax.set_rlabel_position(22.5)
+    ax.set_yticklabels([])
+    ax.grid(True)
+plt.show()
+```
+
+### Orientation plots
+
+![orientation_plot](images/orientation_plot.png)
