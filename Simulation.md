@@ -32,7 +32,7 @@ This is useful for e.g. multiple myelin layers.
 
 ## 3D-PLI setup
 
-The [PLI setup](https://dx.doi.org/10.3389%2Ffninf.2011.00034) consist of a single wavelength LED panel, a polarizer and quarter wave plate, a tiltable specimen stage, a analysator and a ccd sensor. The two polarizer and quater wave plate rotate (`filter_rotations`) together.
+The [PLI setup](https://dx.doi.org/10.3389%2Ffninf.2011.00034) consist of a single wavelength LED panel, a polarizer and quarter wave plate, a tiltable specimen stage, a analyser and a ccd sensor. The two polarizer and quarter wave plate rotate (`filter_rotations`) together.
 
 <img src="images/setup.svg" alt="pli setup" height="250">
 

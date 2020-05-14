@@ -1,12 +1,12 @@
 # Solver
 
-The `Solver` class main purpase is to check a given fiber model for collisions and iteratively solving these collions by small displacements [^vcs].
+The `Solver` class main purpose is to check a given fiber model for collisions and iteratively solving these collisions by small displacements [^vcs].
 
 [^vcs]: <https://arxiv.org/abs/1901.10284>
 
 The solver takes [`fiber_bundles`](./FiberBundles) as input.
 
-To enable a collision search algorithm, the fibers have to split into segments. These segments are geometrically modeled as cones. All cones can then be check for a collision with neighboring cones. The colliding segments will be coloured red.
+To enable a collision search algorithm, the fibers have to split into segments. These segments are geometrically modeled as cones. All cones can then be check for a collision with neighboring cones. The colliding segments will be colored red.
 
 ## Example
 

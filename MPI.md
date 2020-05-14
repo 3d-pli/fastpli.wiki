@@ -5,15 +5,15 @@ The PLI simulation library simPLI supports mpi.
 
 ## Volume generation
 
-The generated volume will be split corresponding to the mpi processes. Each mpi process calculates the label_field and vector_field volume seperatly.
+The generated volume will be split corresponding to the mpi processes. Each mpi process calculates the label_field and vector_field volume separately.
 
 ## PLI simulation
 
-Each mpi process simulates the light-tissue interaction on its volume. When a light beam needs to change to a neighboured volume, it is transmitted via mpi communication.
+Each mpi process simulates the light-tissue interaction on its volume. When a light beam needs to change to a neighbored volume, it is transmitted via mpi communication.
 
 ## Parallel HDF5io
 
-To be able to save the seperated data into a single hdf5 file, a paralel implementation of h5py is needed. However, a parallel installation of h5py is required. However, h5py can only be installed either serially or in parallel:
+To be able to save the separated data into a single hdf5 file, a parallel implementation of h5py is needed. However, a parallel installation of h5py is required. However, h5py can only be installed either serially or in parallel:
 
 ```sh
 # dependencies
@@ -34,5 +34,6 @@ make h5py-clean
 
 ```sh
 # simpli supports mpi
-mpiexec -n 2 python3 examples/simpli_mpi.py
+mpirun -n 2 python3 -m mpi4py examples/simpli_mpi.py
+# however simpli.apply_optics can currently only run on 1 rank. Use mp_pool for speedup (see example/simpli.py)
 ```
