@@ -53,5 +53,5 @@ pip3 install .
 ### Run Tests
 
 ```sh
-python3 setup.py test
+python3 tests/test.py
 ```
