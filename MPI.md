@@ -34,6 +34,7 @@ make h5py-clean
 
 ```sh
 # simpli supports mpi
+pip3 install mpi4py
 mpirun -n 2 python3 -m mpi4py examples/simpli_mpi.py
 # however simpli.apply_optics can currently only run on 1 rank. Use mp_pool for speedup (see example/simpli.py)
 ```
