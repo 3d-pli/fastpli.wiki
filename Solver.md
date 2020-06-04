@@ -99,6 +99,6 @@ fastpli.io.fiber_bundles.save('fastpli.example.solver.dat',
 | `Solver.omp_num_threads` | Number of maximal threads:                                               | 1, 2, or 8                                                                          |
 | `Solver.drag`            | drag value. The speed of each point is multiplied by it after each step. | 0                                                                                   |
 | `Solver.col_voi`         | collision volume, in which the collision should be checked               | be careful, not fully optimized and tested yet                                      |
-| `Solver.step_num`        | number of current steps                                                  | you can set the value, if you wish to continue from a previous partial solved state |
+| `Solver.num_steps`       | number of current steps                                                  | you can set the value, if you wish to continue from a previous partial solved state |
 | `Solver.draw_scene()`    | renders scene steps                                                      |                                                                                     |
 | `Solver.save_ppm()`      | saves scene as ppm file                                                  |                                                                                     |

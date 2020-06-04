@@ -768,7 +768,7 @@ get/set minimal circular radius allowed for fiber
 
 get/set number of omp threads
 
-##### Variable `step_num` <a name="fastpli.model.solver.solver.Solver.step_num"></a>
+##### Variable `num_steps` <a name="fastpli.model.solver.solver.Solver.num_steps"></a>
 
 drag value applied in each step, optional
 
