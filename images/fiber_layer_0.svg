@@ -25,17 +25,18 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="0.35"
-     inkscape:cx="-40.451128"
-     inkscape:cy="-540.94019"
+     inkscape:zoom="2.8"
+     inkscape:cx="212.39435"
+     inkscape:cy="196.46905"
      inkscape:document-units="mm"
      inkscape:current-layer="layer1"
      showgrid="false"
-     inkscape:window-width="1920"
-     inkscape:window-height="1043"
+     inkscape:window-width="960"
+     inkscape:window-height="1172"
      inkscape:window-x="0"
      inkscape:window-y="0"
-     inkscape:window-maximized="1" />
+     inkscape:window-maximized="0"
+     inkscape:snap-text-baseline="false" />
   <metadata
      id="metadata28099">
     <rdf:RDF>
@@ -44,7 +45,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -67,18 +68,16 @@
        inkscape:connector-curvature="0" />
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;direction:rtl;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="28.465546"
-       y="-57.110039"
-       id="text27829"><tspan
+       style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:125%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="19.537888"
+       y="-60.20002"
+       id="text846"><tspan
          sodipodi:role="line"
-         id="tspan27827"
-         x="26.465546"
-         y="-57.110039"
-         style="writing-mode:lr-tb;direction:rtl;stroke-width:0.26458332"
-         dy="-2"
-         dx="-1">r<tspan
-   style="font-size:6.87916613px;baseline-shift:sub;stroke-width:0.26458332"
-   id="tspan27831">0</tspan></tspan></text>
+         id="tspan844"
+         x="19.537888"
+         y="-60.20002"
+         style="stroke-width:0.26458332px">r<tspan
+   style="font-size:64.99999762%;baseline-shift:sub"
+   id="tspan848">0</tspan></tspan></text>
   </g>
 </svg>

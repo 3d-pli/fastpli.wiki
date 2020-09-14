@@ -18,7 +18,6 @@ simpli.fiber_bundles_properties =
 
 (_0, _1, _2, _3)
 _0: layer_scale times radius
-_1: strength of birefringence
 _2: absorption coefficient I = I*exp(-mu*x)
 _3: model: 'p'-parallel, 'r'-radial or 'b'-background
 ```
