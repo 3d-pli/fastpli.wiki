@@ -52,7 +52,7 @@ with h5py.File('/tmp/fastpli.example.' + FILE_BASE + '.h5', 'w') as h5f:
     # Simulate PLI Measurement
     simpli.filter_rotations = np.deg2rad(np.linspace(0, 180, 18 * 1))
     simpli.light_intensity = 26000  # a.u.
-    simpli.interpolate = True
+    simpli.interpolate = "Slerp"
     simpli.wavelength = 525  # in nm
     simpli.pixel_size = 10  # in mu meter
     simpli.sensor_gain = 3
