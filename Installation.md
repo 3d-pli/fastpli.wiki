@@ -39,7 +39,7 @@ Testes inside Windows `WSL` (Windows Subsystem for Linux). Then use the Ubuntu i
 ### Clone repository
 
 ```sh
-git clone <fastPLI-repository>
+git clone https://github.com/3d-pli/fastpli.git
 cd fastpli
 ```
 
@@ -54,4 +54,30 @@ pip3 install .
 
 ```sh
 python3 tests/test.py
+```
+
+## Tests
+
+```sh
+python3 setup.py test
+```
+
+## Examples
+
+```sh
+# install required modules for examples
+pip3 install -r examples/requirements.txt
+
+# run examples
+python3 examples/sandbox.py
+python3 examples/solver.py
+python3 examples/simpli.py
+python3 examples/simulation_pipeline.py
+```
+
+## Docs
+
+```sh
+make docs
+open docs/build/html/index.html
 ```

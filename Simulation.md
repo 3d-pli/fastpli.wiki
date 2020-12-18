@@ -254,12 +254,13 @@ tissue, optical_axis, tissue_properties = simpli.generate_tissue()
 ### Simulation
 
 ```python
-simpli.filter_rotations = np.deg2rad(np.linspace(0, 180, 18 * 1)) # in deg
+simpli.filter_rotations = np.deg2rad(np.linspace(0, 180, 9)) # in deg
 simpli.light_intensity = 1  # a.u.
 simpli.interpolate = True # between optical axis
 simpli.wavelength = 525  # in nm
 simpli.pixel_size = 10  # in µm meter
-simpli.sensor_gain = 3 # gain value of ccd sensor, determents noise level
+simpli.noise_model = lambda x: np.random.negative_binomial(
+        x / (3 - 1), 1 / 3) # noise model applied after image resampling
 simpli.optical_sigma = 0.71  # radial gaussian convolution in voxel size
 simpli.tilts = np.deg2rad([(0, 0), (5.5, 0), (5.5, 90), (5.5, 180),
                            (5.5, 270)]) # in deg
@@ -267,22 +268,22 @@ simpli.tilts = np.deg2rad([(0, 0), (5.5, 0), (5.5, 90), (5.5, 180),
 # simulate tilt positions
 tilting_stack = [None] * 5
 for t, (theta, phi) in enumerate(simpli.tilts):
-   images = simpli.run_simulation(tissue, optical_axis,
-                                  tissue_properties, theta, phi)
-   # apply optic to simulation
-   images = simpli.apply_optic(images)
-   tilting_stack[t] = images
-   # calculate modalities
-   transmittance, direction, retardation = simpli.apply_epa(images)
+    print(f"step: {t}")
+    images = simpli.run_simulation(tissue, optical_axis,
+                                    tissue_properties, theta, phi)
+    # apply optic to simulation
+    images = simpli.apply_optic(images)
+    tilting_stack[t] = images
+    # calculate modalities
+    transmittance, direction, retardation = simpli.apply_epa(images)
 
 # analyse tilting measurements
 direction, incl, t_rel, _ = simpli.apply_rofl(tilting_stack)
 
 # generate FOM
-img = fastpli.analysis.images.fom_hsv_black(rofl_direction, rofl_incl)
+img = fastpli.analysis.images.fom_hsv_black(direction, incl)
 ```
 
 ## Additional parameters
 
-[](./Modules)
 [fastpli.simulation.simpli](./Modules/#fastpli.simulation.simpli)

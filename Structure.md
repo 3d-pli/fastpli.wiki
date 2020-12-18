@@ -2,8 +2,6 @@
 
 ## PyPackage structure
 
-[Module Tree](./Modules)
-
 ```sh
 `-- fastpli
     |-- analysis

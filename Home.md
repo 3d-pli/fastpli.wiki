@@ -23,6 +23,10 @@ It is developed by the [Fiber Architecture Group, Institute of Neuroscience and 
 |                                | [simulation](./Simulation)     | [matrix calculus](https://doi.org/10.1016/j.neuroimage.2015.02.020) |
 |                                | [crossing bundles](./Crossing) |                                                                     |
 
+# Documentation
+
+Further information about each module and function are available in the documentation build (see [installation](./Installation))
+
 # Literature
 
 * [PLI setup](https://dx.doi.org/10.3389%2Ffninf.2011.00034)
@@ -32,7 +36,6 @@ It is developed by the [Fiber Architecture Group, Institute of Neuroscience and 
 
 # Additional Information
 
-* [List of all modules](./Modules)
 * [Fiber objects](./FiberBundles)
 * [MPI usage](./MPI)
 * [Code structure](./Structure)

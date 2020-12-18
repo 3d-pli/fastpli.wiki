@@ -4,6 +4,9 @@
 ## Sandbox - Building fiber bundles
 
 ```python
+import numpy as np
+import fastpli.model.sandbox
+
 fiber_bundle_trj_0 = [[-2000, 0, 0], [2000, 0, 0]]
 fiber_bundle_trj_1 = [[0, -2000, 0], [0, 2000, 0]]
 
@@ -24,6 +27,8 @@ fiber_bundle_1 = fastpli.model.sandbox.build.bundle(fiber_bundle_trj_1,
 ## Solver - Remove colliding parts
 
 ```python
+import fastpli.model.solver
+
 solver = fastpli.model.solver.Solver()
 solver.fiber_bundles = [fiber_bundle_0, fiber_bundle_1]
 solver.obj_min_radius = 8 * 20
@@ -145,13 +150,13 @@ fig, axs = plt.subplots(1, 2, subplot_kw=dict(projection="polar"))
 fbs_phi, fbs_theta = fastpli.analysis.orientation.fiber_bundles(
     solver.fiber_bundles)
 
-pc = fastpli.analysis.orientation.histogram(fbs_phi,
+_, _, _, pc = fastpli.analysis.orientation.histogram(fbs_phi,
                                             fbs_theta,
                                             axs[0],
                                             fun=lambda x: np.log(x + 1))
 plt.colorbar(pc, ax=axs[0])
 
-pc = fastpli.analysis.orientation.histogram(rofl_direction,
+_, _, _, pc = fastpli.analysis.orientation.histogram(rofl_direction,
                                             np.pi / 2 - rofl_incl,
                                             axs[1],
                                             fun=lambda x: np.log(x + 1))
