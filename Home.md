@@ -10,32 +10,33 @@ _  __/ / /_/ /_(__  )/ /_ _  ____/_  /____/ /
 
 ![fastpli-logo](images/logo.svg)
 
-fastPLI is an open source toolbox for modeling nerve fibers, simulating them in a 3D PLI microscope and the signal processing.
+- [Introduction](./Introduction)
+  - [3D-PLI](./introduction/#3d-pli)
+  - [Literature](./Introduction/#literature)
+- [fastPLI](./Fastpli)
+  - [Nerve fiber models](./FiberModel)
+  - [Sandbox](./Sandbox)
+  - [Solver](./Solver)
+  - [Simulation](./Simulation)
+- [Installation](./Installation)
+- [Tutorial](./Tutorial)
+- [Example](./Crossing)
+- [Parallel Excecution](./MPI)
 
-It is developed by the [Fiber Architecture Group, Institute of Neuroscience and Medicine, INM-1, Forschungszentrum Jülich](https://www.fz-juelich.de/inm/inm-1/EN/Forschung/Fibre%20Architecture/Fibre%20Architecture_node.html)
+## References
 
-# Quick navigation
+<!-- It is developed by the [Fiber Architecture Group, Institute of Neuroscience and Medicine, INM-1, Forschungszentrum Jülich](https://www.fz-juelich.de/inm/inm-1/EN/Forschung/Fibre%20Architecture/Fibre%20Architecture_node.html) -->
 
-| installation                   | examples                       | physics                                                             |
-| ------------------------------ | ------------------------------ | ------------------------------------------------------------------- |
-| [installation](./Installation) | [sandbox](./Sandbox)           |
-|                                | [collision solving](./Solver)  | [collision control](https://arxiv.org/abs/1901.10284)               |
-|                                | [simulation](./Simulation)     | [matrix calculus](https://doi.org/10.1016/j.neuroimage.2015.02.020) |
-|                                | [crossing bundles](./Crossing) |                                                                     |
+|                                                                                                                                                                                  |                                                                                                                                                              |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|                  [![Forschungszentrum Jülich](https://www.fz-juelich.de/SharedDocs/Bilder/INM/INM-1/EN/FZj_Logo.jpg?__blob=normal)](https://www.fz-juelich.de)                   | [Forschungszentrum Jülich](https://www.fz-juelich.de)                                                                                                        |
+| [![FA-INM-1](https://avatars2.githubusercontent.com/u/51479655?s=200&v=4)](https://www.fz-juelich.de/inm/inm-1/EN/Forschung/Fibre%20Architecture/Fibre%20Architecture_node.html) | [Fiber Architecture - INM1 - Forschungszentrum Jülich](https://www.fz-juelich.de/inm/inm-1/EN/Forschung/Fibre%20Architecture/Fibre%20Architecture_node.html) |
+|                                 [![HBP](https://sos-ch-dk-2.exo.io/public-website-production/img/HBP.png)](https://www.humanbrainproject.eu/en/)                                 | [Human Brain Project](https://www.humanbrainproject.eu/en/)                                                                                                  |
 
-# Documentation
+## Authors
 
-Further information about each module and function are available in the documentation build (see [installation](./Installation))
+- **Felix Matuschke**
 
-# Literature
+## License
 
-* [PLI setup](https://dx.doi.org/10.3389%2Ffninf.2011.00034)
-* [dense fiber modeling](https://arxiv.org/abs/1901.10284) and [MEDUSA](https://doi.org/10.1016/j.neuroimage.2019.02.055)
-* [simulation](https://doi.org/10.1016/j.neuroimage.2015.02.020)
-* [tilting analysis](https://doi.org/10.3389/fnana.2018.00075)
-
-# Additional Information
-
-* [Fiber objects](./FiberBundles)
-* [MPI usage](./MPI)
-* [Code structure](./Structure)
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details

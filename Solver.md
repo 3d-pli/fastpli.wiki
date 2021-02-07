@@ -1,8 +1,8 @@
 # Solver
 
-The `Solver` class main purpose is to check a given fiber model for collisions and iteratively solving these collisions by small displacements [^vcs].
+The `Solver` class main purpose is to check a given fiber model for collisions and iteratively solving these collisions by small displacements.
 
-[^vcs]: <https://arxiv.org/abs/1901.10284>
+[Dense fiber modelling](https://arxiv.org/abs/1901.10284)
 
 The solver takes [`fiber_bundles`](./FiberBundles) as input.
 
