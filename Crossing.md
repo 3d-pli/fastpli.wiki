@@ -1,4 +1,3 @@
-
 # Fiber Crossing
 
 ## Sandbox - Building fiber bundles

@@ -118,7 +118,7 @@ The radii `[:,3]` can change along the fiber trajectories `[:,0:3]` allowiing fo
 Now we have everything we need to build a fiber bundle from the desined trajectory and seed points.
 The function `bundle` provides this funcionallity.
 Additionally to the `traj` and `seeds` parameter the `radii` can be a single number if all fibers should have the same radii, or a list of numbers, if each fiber shell have a different radii.
-An additional `scale` parameter allows to scale the seed points along the trajectory e. g. allowing for a fanning. 
+An additional `scale` parameter allows to scale the seed points along the trajectory e. g. allowing for a fanning.
 
 ```python
 # populating fiber bundle
@@ -150,7 +150,8 @@ Radial shaped patterns can be quickly build with the following `cylinder` method
 A hollow cylinder is defined by a inner and outer radii `r_in` and `r_out`, along two points `p` and `q`.
 Additionally the cylinder can be also only partial along its radius by defining two angles `alpha` and `beta`.
 Again as for the `bundle` method, one needs seed points to defining a pattern.
-Filling this cylindrig shape can be performed by three differet `mode`s: 
+Filling this cylindrig shape can be performed by three differet `mode`s:
+
 - radial
 - circular
 - parallel
@@ -188,7 +189,7 @@ for mode in ['radial', 'circular', 'parallel']:
 The next method allows placing fibers inside a cube with a use definde direction.
 The cube is definded by two 3d points `p` and `q`.
 The direction of the fibers inside the cube is defined by spherical angels `phi` and `theta`.
-Seed points again describe the pattern of fibers inside the cube. 
+Seed points again describe the pattern of fibers inside the cube.
 The seed points (rotated its xy-plane according to `phi` and `theta`) are places at point `q` and `q`.
 From the corresponding seed points are the starting and end point for each fiber.
 
@@ -218,7 +219,7 @@ for fiber in fiber_bundle:
     ax.plot(fiber[:, 0], fiber[:, 1], fiber[:, 2])
 plt.title('cubic shape')
 set_3d_axes_equal(ax)
-plt.show()                              
+plt.show()
 ```
 
 ![build.bundle](images/sandbox_6.png)

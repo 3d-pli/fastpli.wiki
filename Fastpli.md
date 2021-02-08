@@ -1,4 +1,6 @@
-# Content
+# fastPLI
+
+The [Fiber Architecture Simulation Toolbox for 3D-PLI (fastPLI)](https://github.com/3d-pli/fastpli) is an open source toolbox for modeling nerve fibers, simulating them in a 3D-PLI microscope and the signal processing developed by the fiber architecture group at the Forschungszentrum Jülich - INM1.
 
 | module                  | information                                                   |
 | ----------------------- | ------------------------------------------------------------- |
@@ -10,4 +12,6 @@
 | `fastpli.tools`         | mathematical tools and helper function                        |
 | `fastpli.simulation`    | simulation of fiber models inside a virtual 3D-PLI microscope |
 
-Module documentation: https://3d-pli.github.io/fastpli/
+- Examples and Jupyter notebooks: [./examples/](https://github.com/3d-pli/fastpli/tree/master/examples).
+- Module documentation: <https://3d-pli.github.io/fastpli/>
+  Definition of fiber layers

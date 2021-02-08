@@ -1,39 +1,40 @@
 # Installation
 
+Note: The current version of `fastpli` can only be executed under Linux as operating system because of dependencies.
+If you want to use `fastpli` under Windows, please use the Windows Subsystem for Linux.
+To allow for graphical output you have to install a X server.
+Additional information can be found at <https://wiki.ubuntu.com/WSL>.
+
+Support for macOS is planned for the future.
+
 ## Dependencies
 
 ### Requirements
 
-* C++17
-* Make
-* CMake
-* Python3.6 >
-* MPI
-* OpenGL
+- C++17
+- Make
+- CMake
+- Python3
+- MPI
+- OpenGL (optional, recommended)
 
 ### Submodules
 
-* pybind11
+- pybind11
 
-### Operating systems
+## Install instructions
 
-#### Debian based
+### Packages
+
+Install all necessary packages.
+
+Example using Ubuntu or Debian:
 
 ```sh
 sudo apt install gcc g++ cmake make git
 sudo apt install python3-dev python3-venv
 sudo apt install libopenmpi-dev freeglut3-dev
 ```
-
-#### macOS
-
-Future implementation.
-
-#### Windows
-
-Testes inside Windows `WSL` (Windows Subsystem for Linux). Then use the Ubuntu instructions.
-
-## Install instructions
 
 ### Clone repository
 
@@ -42,23 +43,9 @@ git clone https://github.com/3d-pli/fastpli.git
 cd fastpli
 ```
 
-### Compilation and Installation
-
-Activate your favorite environment.
+### Compilation
 
 ```sh
 make fastpli
 pip3 install .
-```
-
-### Run Tests
-
-```sh
-python3 tests/test.py
-```
-
-## Tests
-
-```sh
-python3 setup.py test
 ```

@@ -1,18 +1,17 @@
-
 # Simpli
 
 <!-- sed 's/<img src="/![](/g; s/" *alt[^/]*>/)/g' Simulation.md > Simulation.md_ -->
 
-## Definition of fiber layers  <a name="fiberlayer"></a>
+## Definition of fiber layers
 
-Multiple layers can be defined per [`fiber_bundle`](./FiberBundles).  Each [`fiber_bundle`](./FiberBundles) gets the following arguments:
+Multiple layers can be defined per [`fiber_bundle`](./FiberBundles). Each [`fiber_bundle`](./FiberBundles) gets the following arguments:
 
 ```python
-simpli.fiber_bundles_properties = 
-    [[(0.6, -0.004, 10, 'p'),(1.0, -0.004, 10, 'p')]] 
+simpli.fiber_bundles_properties =
+    [[(0.6, -0.004, 10, 'p'),(1.0, -0.004, 10, 'p')]]
     # one fiber bundles with two layers
 
-simpli.fiber_bundles_properties = 
+simpli.fiber_bundles_properties =
     [[(1.0, -0.004, 10, 'p')], [(1.0, -0.004, 10, 'p')]]
     # two fiber bundles with a single layer
 
@@ -39,7 +38,7 @@ The [PLI setup](https://dx.doi.org/10.3389%2Ffninf.2011.00034) consist of a sing
 
 To allow a fiber model to be simulated for 3D-PLI, a virtual discretized volume `tissue` and `optical_axis` has to be generated.
 
-The `tissue` is a 3d array, which consist of individual labels, pointing to the corresponding `tissue_properties`. Each `fiber_bundle` will be represented along the background (0) with a index (1, 2, ..., n) * `max_fiber_layer`. A fiber can consist out of multiple [layers](#fiberlayer), which gets their own indices.
+The `tissue` is a 3d array, which consist of individual labels, pointing to the corresponding `tissue_properties`. Each `fiber_bundle` will be represented along the background (0) with a index (1, 2, ..., n) \* `max_fiber_layer`. A fiber can consist out of multiple [layers](./Simulation/#definition-of-fiber-layers), which gets their own indices.
 
 The `optical_axis` is a 4d array, representing the 3d optical axis of the birefringence inside each voxel. The optical axis can be generated as a negative parallel (macroscopic model) or positive axial (microscopic) model.
 
@@ -153,7 +152,7 @@ Please read the published literature to the PLI [setup](https://dx.doi.org/10.33
 
 All data are arrange in `x,y,z` order. This means for the discreticiesed `tissue` `x,y,z`, for it's `optical_axis` `x,y,z,t` with `t` from 0 to 2 for `x,y,z` component of the vector and for the simulation image stack `x,y,rho` with `rho` for the filter rotations.
 
-This order means, that most image fewer transpose the data, because they  expect image data in `y,x` order. Also most image viewer flip the y-axis because on the computer screen the coordinate system begins in the top left corner.
+This order means, that most image fewer transpose the data, because they expect image data in `y,x` order. Also most image viewer flip the y-axis because on the computer screen the coordinate system begins in the top left corner.
 
 The [hdf5](https://www.h5py.org/) output file contains all simulated generated data as Numpy-Array. This data can be visualized e.g. with [fiji](https://imagej.net/Welcome) and the [hdf5-plugin](https://imagej.net/HDF5_Vibez). The internal data structure looks like:
 
