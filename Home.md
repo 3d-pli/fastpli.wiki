@@ -24,7 +24,6 @@ In addition, other modules exist to support io and analysis.
 
 - [Introduction](./Introduction)
   - [3D-PLI](./introduction/#3d-pli)
-  - [Literature](./Introduction/#literature)
 - [Installation](./Installation)
 - [fastPLI](./Fastpli)
   - [Nerve fiber models](./FiberModel)
