@@ -30,7 +30,7 @@ All operations are available for `fiber`, `fiber_bundle` and `fiber_bundles` str
 ### scaling
 
 ```python
-scaled_fiber_bundles = fastpli.objects.fiber_bundles.rescale(fiber_bundles, scale, mode='all')
+scaled_fiber_bundles = fastpli.objects.fiber_bundles.scale(fiber_bundles, scale, mode='all')
 ```
 
 The `scale` value defines the factor by which the fiber_bundles will be scaled.

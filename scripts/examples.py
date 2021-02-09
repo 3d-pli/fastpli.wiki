@@ -31,7 +31,7 @@ with h5py.File('/tmp/fastpli.example.' + FILE_BASE + '.h5', 'w') as h5f:
 
     fiber_bundles = fastpli.io.fiber_bundles.load(
         os.path.join(FILE_PATH, 'fastpli.dat'))
-    # fiber_bundles = fastpli.objects.fiber_bundles.Rescale(fiber_bundles, 0.1)
+    # fiber_bundles = fastpli.objects.fiber_bundles.scale(fiber_bundles, 0.1)
     simpli.fiber_bundles = fiber_bundles
 
     # (layer_scale, dn, mu, optical-axis)
