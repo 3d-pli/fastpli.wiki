@@ -1,7 +1,5 @@
 # Simpli
 
-<!-- sed 's/<img src="/![](/g; s/" *alt[^/]*>/)/g' Simulation.md > Simulation.md_ -->
-
 ## Definition of fiber layers
 
 Multiple layers can be defined per [`fiber_bundle`](./FiberBundles). Each [`fiber_bundle`](./FiberBundles) gets the following arguments:
@@ -15,10 +13,10 @@ simpli.fiber_bundles_properties =
     [[(1.0, -0.004, 10, 'p')], [(1.0, -0.004, 10, 'p')]]
     # two fiber bundles with a single layer
 
-(_0, _1, _2, _3)
-_0: layer_scale times radius
-_2: absorption coefficient I = I*exp(-mu*x)
-_3: model: 'p'-parallel, 'r'-radial or 'b'-background
+# (_0, _1, _2, _3)
+# _0: layer_scale times radius
+# _2: absorption coefficient I = I*exp(-mu*x)
+# _3: model: 'p'-parallel, 'r'-radial or 'b'-background
 ```
 
 This is useful for e.g. multiple myelin layers.
@@ -30,7 +28,7 @@ This is useful for e.g. multiple myelin layers.
 
 ## 3D-PLI setup
 
-The [PLI setup](https://dx.doi.org/10.3389%2Ffninf.2011.00034) consist of a single wavelength LED panel, a polarizer and quarter wave plate, a tiltable specimen stage, a analyser and a ccd sensor. The two polarizer and quarter wave plate rotate (`filter_rotations`) together.
+The [PLI setup](./Introduction) consist of a single wavelength LED panel, a polarizer and quarter wave plate, a tiltable specimen stage, a analyser and a ccd sensor. The two polarizer and quarter wave plate rotate (`filter_rotations`) together.
 
 <img src="images/setup.svg" alt="pli setup" height="250">
 
