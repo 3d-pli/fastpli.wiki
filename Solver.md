@@ -1,18 +1,32 @@
 # Solver
 
-The `Solver` class main purpose is to check a given fiber model for collisions and iteratively solving these collisions by small displacements.
+## Non colliding fiber models
 
-[Dense fiber modelling](https://arxiv.org/abs/1901.10284)
+An important component of nerve fibers is that they are 3d objects.
+Therefore, they should not overlap each other.
+To achieve this, an [algorithm](https://arxiv.org/abs/1901.10284) was developed based on collision checking of conical objects, i.e. two contiguous points of a fiber.
 
-The solver takes [`fiber_bundles`](./FiberBundles) as input.
+The class `solver` checks a given fiber model for collisions and resolves these collisions iteratively by small displacements.
 
-To enable a collision search algorithm, the fibers have to split into segments. These segments are geometrically modeled as cones. All cones can then be check for a collision with neighboring cones. The colliding segments will be colored red.
+To account for the flexibility of fibers, they are continuously divided into segments. These segments are modeled geometrically as cones.
 
-## Example
+A parallel implementation of an octree is used to run the collision detection algorithm between these cones.
 
-### curved
+# Examples
 
-Solving collision of fibers inside a fiber bundle:
+## Curved bundle
+
+Preparing Models and defining bounding conditions
+The fiber bundles are prepared as shown in the [sandbox](./Sandbox) explained. Additionally each fiber will get a random radius.
+
+The solver algorithm splits each fiber into almost equal fiber segments allowing to separate the model more naturally.
+The mean length of this segments is controlled via `solver.obj_mean_length`.
+Since the fiber segments will move in each step of the algorithm, the curvature of the fibers can increase quite fast.
+To limit this a maximal curvature radii of the fibers can be set via solver.obj_min_radius.
+This means that a "circle" of point `p_i-1`, `p_i` and `p_i+1` is limited by a lower value.
+Is the value exceeded, the involved fiber segments are corrected slightly.
+
+If all conditions are fulfilled, the output is marked as solved and the model can be used for further processing.
 
 ```python
 import fastpli.model.solver
@@ -36,15 +50,24 @@ for i in range(1000):
     solver.draw_scene()
     if solved:
         break
+
+solver.close_scene()
 ```
 
-The `Solver()` class allows to render the current state with `solver.draw_scene()`. Any fiber segment will be coloured in gray. Collidinig segemts are highlighted in red.
+The `Solver` class allows to render the current state with `solver.draw_scene()`. Any fiber segment will be coloured in gray. Colliding fiber segments are highlighted in red.
 
 The result looks like:
 
-![solver curved example](images/solver_0.gif)
+![solver curved example](images/solver_0_cropped.gif)
 
-### crossing
+The resulting configuration can be save in a .dat file or .h5 (HDF5) file wich is supported via this toolbox.
+
+```python
+fastpli.io.fiber_bundles.save('curved.dat',
+                              solver.fiber_bundles)
+```
+
+## Crossing Bundle
 
 ```python
 import fastpli.model.solver
@@ -66,15 +89,10 @@ fiber_bundle_1 = fastpli.model.sandbox.build.bundle(
     fiber_bundle_trj_1, population, fiber_radii)
 
 solver = fastpli.model.solver.Solver()
+solver.omp_num_threads = 2
 solver.fiber_bundles = [fiber_bundle_0, fiber_bundle_1]
 solver.obj_min_radius = 10
 solver.obj_mean_length = 30
-
-# additional parameter, 0 means disabled
-# solver.drag = 0
-# solver.obj_min_radius = 0
-# solver.obj_mean_length = 0
-# solver.omp_num_threads = 1
 
 # run solver
 for i in range(1000):
@@ -84,21 +102,23 @@ for i in range(1000):
     if solved:
         break
 
-fastpli.io.fiber_bundles.save('fastpli.example.solver.dat',
+solver.close_scene()
+
+fastpli.io.fiber_bundles.save('crossing.dat',
                               solver.fiber_bundles)
 ```
 
-![solver crossing example](images/solver_1.gif)
+![solver crossing example](images/solver_1_cropped.gif)
 
 ## Additional Parameters/Functions
 
-| parameter                | meaning                                                                  | recommendation                                                                      |
-| ------------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| `Solver.obj_min_radius`  | minimal bending radius between two segments                              | ~ 8 * fiber radius                                                                  |
-| `Solver.obj_mean_length` | mean segment length of fibers                                            | ~ 4 * fiber radius                                                                  |
-| `Solver.omp_num_threads` | Number of maximal threads:                                               | 1, 2, or 8                                                                          |
-| `Solver.drag`            | drag value. The speed of each point is multiplied by it after each step. | 0                                                                                   |
-| `Solver.col_voi`         | collision volume, in which the collision should be checked               | be careful, not fully optimized and tested yet                                      |
-| `Solver.num_steps`       | number of current steps                                                  | you can set the value, if you wish to continue from a previous partial solved state |
-| `Solver.draw_scene()`    | renders scene steps                                                      |                                                                                     |
-| `Solver.save_ppm()`      | saves scene as ppm file                                                  |                                                                                     |
+| parameter                | meaning                                                               | recommendation                                                                      |
+| ------------------------ | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `Solver.obj_min_radius`  | minimal bending radius between two segments                           | ~ 8 \* fiber radius                                                                 |
+| `Solver.obj_mean_length` | mean segment length of fibers                                         | ~ 4 \* fiber radius                                                                 |
+| `Solver.omp_num_threads` | Number of maximal threads:                                            | 1, 2, or 8                                                                          |
+| `Solver.drag`            | drag value. The speed of each point is multiplied by after each step. | 0                                                                                   |
+| `Solver.col_voi`         | collision volume, in which the collision should be checked            | be careful, not fully optimized and tested yet                                      |
+| `Solver.num_steps`       | number of current steps                                               | you can set the value, if you wish to continue from a previous partial solved state |
+| `Solver.draw_scene()`    | renders scene steps                                                   |                                                                                     |
+| `Solver.save_ppm()`      | saves scene as ppm file                                               |                                                                                     |
