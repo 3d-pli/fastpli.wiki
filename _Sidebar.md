@@ -2,7 +2,6 @@
   - [3D-PLI](./introduction/#3d-pli)
 - [Installation](./Installation)
 - [fastPLI](./Fastpli)
-  - [Nerve fiber models](./FiberModel)
   - [Sandbox](./Sandbox)
   - [Solver](./Solver)
   - [Simulation](./Simulation)
