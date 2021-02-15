@@ -6,26 +6,42 @@ They consist of an axon that is normally surrounded by myelin, a lipid insulatin
 To model these _tubic_ structures, fastPLI uses a `(n,4)-np.array`.
 The first three components correspond to a point in 3d space.
 The last component corresponds to the radius at that point.
+This structure is embedded in its own class `fastpli.objects.Fiber`.
 
-- `fiber = np.array([[x0, y0, z0, r0], [x1, y1, z1, r1], ...,])`
+- `fiber = fastpli.objects.Fiber([[x0, y0, z0, r0], [x1, y1, z1, r1], ...,]))`
 
 ![fiber representation](images/fiber.png)
 
-A `fiber bundle` consisting of multiple nerve fibers moving side by side is constructed as a `list` of `fibers`:
+A `fiber bundle` consisting of multiple nerve fibers moving side by side is constructed as a `list` of `fibers` embedded inside the class `fastpli.objects.FiberBundle`:
 
-- `fiber_bundle = [fiber_0, fiber_1, ...]`
+- `fiber_bundle = fastpli.objects.FiberBundle([fiber_0, fiber_1, ...])`
 
-The complete model for the [Solve](./Solver) and [Simulation](./Simulation) part consists of a `list` of `fiber bundles`:
+The lost structure on top of this is the complete model, i. e. FiberBundles, which is again a list of `FiberBundle`:
 
-- `fiber_bundles = [fiber_bundle_0, fiber_bundle_1, ...]`
+- `fiber_bundles = fastpli.objects.FiberBundle([fiber_bundle_0, fiber_bundle_1, ...])`
 
-In the [simulation](./simulation) part, each fiber bundle can be assigned different types of physical properties.
-In addition, the myelin layer can be divided into different layers, each with specific properties, such as lipid and intracellular fluid.
+This structure is used for the [Solver](./Solver) and [Simulation](./Simulation).
+
+For the [simulation](./Simulation), each fiber bundle can be assigned different types of physical properties.
 
 ## Operations
 
-three different kinds of operations are available to allow for easy manipulations.
-All operations are available for `fiber`, `fiber_bundle` and `fiber_bundles` structures
+Different kinds of operations are available to allow for easy manipulations.
+All operations are available for `fiber`, `fiber_bundle` and `fiber_bundles` structures.
+
+All member functions are listed in the [Module documentation](https://3d-pli.github.io/fastpli/).
+
+### indexing
+
+Each class object allows to be indexed down to the numpy array:
+
+```python
+type(fiber_bundles[0][0][:])
+#                        ^fiber array
+#                     ^fiber
+#                  ^fiber_bundle
+>>> "numpy.ndarray"
+```
 
 ### scaling
 

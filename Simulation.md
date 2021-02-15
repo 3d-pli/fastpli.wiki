@@ -2,7 +2,7 @@
 
 ## Definition of fiber layers
 
-Multiple layers can be defined per [`fiber_bundle`](./FiberBundles). Each [`fiber_bundle`](./FiberBundles) gets the following arguments:
+Multiple layers can be defined per [`fiber_bundle`](./FiberModel). Each [`fiber_bundle`](./FiberModel) gets the following arguments:
 
 ```python
 simpli.fiber_bundles_properties =
@@ -132,15 +132,15 @@ Please read the published literature to the PLI [setup](https://dx.doi.org/10.33
 
 #### Modalities
 
-| transmittance                                            | direction                                        | retardation                                          |
-| -------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------- |
-| ![simpli_transmittance](images/simpli_transmittance.png) | ![simpli_direction](images/simpli_direction.png) | ![simpli_retardation](images/simpli_retardation.png) |
+| transmittance                                                              | direction                                                          | retardation                                                            |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| <img src="../_images/simpli_transmittance.png" alt="simpli_transmittance"> | <img src="../_images/simpli_direction.png" alt="simpli_direction"> | <img src="../_images/simpli_retardation.png" alt="simpli_retardation"> |
 
 #### Tilting analysis
 
-| rofl direction                                             | rofl inclination                                               | rofl trel                                        |
-| ---------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------ |
-| ![simpli_rofl_direction](images/simpli_rofl_direction.png) | ![simpli_rofl_inclination](images/simpli_rofl_inclination.png) | ![simpli_rofl_trel](images/simpli_rofl_trel.png) |
+| rofl direction                                                               | rofl inclination                                                                 | rofl t_rel                                                         |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| <img src="../_images/simpli_rofl_direction.png" alt="simpli_rofl_direction"> | <img src="../_images/simpli_rofl_inclination.png" alt="simpli_rofl_inclination"> | <img src="../_images/simpli_rofl_trel.png" alt="simpli_rofl_trel"> |
 
 #### Fiber orientation map
 

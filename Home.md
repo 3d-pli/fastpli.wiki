@@ -20,21 +20,29 @@ It consists of three consecutive parts:
 
 In addition, other modules exist to support io and analysis.
 
+| module                  | information                                                   |
+| ----------------------- | ------------------------------------------------------------- |
+| `fastpli.analysis`      | analysis of 3D-PLI results                                    |
+| `fastpli.io`            | input/output functions, e.g. to read/save fiber_bundles data  |
+| `fastpli.model.sandbox` | building of simple 3d nerve fiber models                      |
+| `fastpli.model.solver`  | generation of non intersection nerve fiber models             |
+| `fastpli.objects`       | manipulation of fastpli objects (e.g. rotation)               |
+| `fastpli.tools`         | mathematical tools and helper function                        |
+| `fastpli.simulation`    | simulation of fiber models inside a virtual 3D-PLI microscope |
+
 # Overview
 
-- [Introduction](./Introduction)
-  - [3D-PLI](./introduction/#3d-pli)
-- [Installation](./Installation)
-- [fastPLI](./Fastpli)
-  - [Nerve fiber models](./FiberModel)
-  - [Sandbox](./Sandbox)
-  - [Solver](./Solver)
-  - [Simulation](./Simulation)
-- [Crossing bundle example](./Crossing)
-- [Module documentation](https://3d-pli.github.io/fastpli/)
-- [Parallel Excecution](./MPI)
+- [Introduction](./wiki/Introduction)
+- [Installation](./wiki/Installation)
+- [Nerve fiber models](./wiki/FiberModel)
+- [Sandbox](./wiki/Sandbox)
+- [Solver](./wiki/Solver)
+- [Simulation](./wiki/Simulation)
+- [Crossing bundle example](./wiki/Crossing)
+- [Parallel Excecution](./wiki/MPI)
+- [API](https://3d-pli.github.io/fastpli/)
 
-#
+---
 
 ## Authors
 
@@ -50,4 +58,4 @@ In addition, other modules exist to support io and analysis.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details
+This project is licensed under the MIT License - see the [LICENSE](https://github.com/3d-pli/fastpli/blob/master/LICENSE) file for details

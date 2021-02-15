@@ -12,9 +12,9 @@ To account for the flexibility of fibers, they are continuously divided into seg
 
 A parallel implementation of an octree is used to run the collision detection algorithm between these cones.
 
-# Examples
+## Examples
 
-## Curved bundle
+### Curved bundle
 
 Preparing Models and defining bounding conditions
 The fiber bundles are prepared as shown in the [sandbox](./Sandbox) explained. Additionally each fiber will get a random radius.
@@ -67,7 +67,7 @@ fastpli.io.fiber_bundles.save('curved.dat',
                               solver.fiber_bundles)
 ```
 
-## Crossing Bundle
+### Crossing Bundle
 
 ```python
 import fastpli.model.solver
