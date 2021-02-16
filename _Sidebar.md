@@ -4,6 +4,8 @@
 - [Sandbox](./Sandbox)
 - [Solver](./Solver)
 - [Simulation](./Simulation)
-- [Crossing bundle example](./Crossing)
+- Examples
+  - [Crossing bundle](./Crossing)
+  - [Optic Chiasm](./notebooks/optic_chiasm)
 - [Parallel Excecution](./MPI)
 - [API](https://3d-pli.github.io/fastpli/)
