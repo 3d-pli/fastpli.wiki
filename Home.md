@@ -20,31 +20,22 @@ It consists of three consecutive parts:
 
 In addition, other modules exist to support io and analysis.
 
-| module                  | information                                                   |
-| ----------------------- | ------------------------------------------------------------- |
-| `fastpli.analysis`      | analysis of 3D-PLI results                                    |
-| `fastpli.io`            | input/output functions, e.g. to read/save fiber_bundles data  |
-| `fastpli.model.sandbox` | building of simple 3d nerve fiber models                      |
-| `fastpli.model.solver`  | generation of non intersection nerve fiber models             |
-| `fastpli.objects`       | manipulation of fastpli objects (e.g. rotation)               |
-| `fastpli.tools`         | mathematical tools and helper function                        |
-| `fastpli.simulation`    | simulation of fiber models inside a virtual 3D-PLI microscope |
+| module                                                                                               | information                                                   |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| [`fastpli.analysis` ](https://3d-pli.github.io/fastpli/_autosummary/fastpli.analysis.html)           | analysis of 3D-PLI results                                    |
+| [`fastpli.io` ](https://3d-pli.github.io/fastpli/_autosummary/fastpli.io.html)                       | input/output functions, e.g. to read/save fiber_bundles data  |
+| [`fastpli.model.sandbox` ](https://3d-pli.github.io/fastpli/_autosummary/fastpli.model.sandbox.html) | building of simple 3d nerve fiber models                      |
+| [`fastpli.model.solver` ](https://3d-pli.github.io/fastpli/_autosummary/fastpli.model.solver.html)   | generation of non intersection nerve fiber models             |
+| [`fastpli.objects` ](https://3d-pli.github.io/fastpli/_autosummary/fastpli.objects.html)             | manipulation of fastpli objects (e.g. rotation)               |
+| [`fastpli.tools` ](https://3d-pli.github.io/fastpli/_autosummary/fastpli.tools.html)                 | mathematical tools and helper function                        |
+| [`fastpli.simulation` ](https://3d-pli.github.io/fastpli/_autosummary/fastpli.simulation.html)       | simulation of fiber models inside a virtual 3D-PLI microscope |
 
-# Overview
+## Tutorials
 
-- [Introduction](./Introduction)
-- [Installation](./Installation)
-- [Nerve fiber models](./FiberModel)
-- [Sandbox](./Sandbox)
-- [Solver](./Solver)
-- [Simulation](./Simulation)
-- Tutorials:
-  - [Sandbox](./notebooks/sandbox)
-  - [Solver](./notebooks/solver)
-  - [Simulation](./notebooks/simulation)
-  - [Crossing bundle example](./Crossing)
-- [Parallel Excecution](./MPI)
-- [API](https://3d-pli.github.io/fastpli/)
+- [Sandbox](./notebooks/sandbox)
+- [Solver](./notebooks/solver)
+- [Simulation](./notebooks/simulation)
+- [Optic Chiasm](./notebooks/optic_chiasm)
 
 ---
 

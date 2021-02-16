@@ -1,36 +1,19 @@
 # Simpli
 
-## Definition of fiber layers
+## Tutorial
 
-Multiple layers can be defined per [`fiber_bundle`](./FiberModel). Each [`fiber_bundle`](./FiberModel) gets the following arguments:
+- [Solver](./notebooks/simulation)
+- [Jupyter notebook](https://github.com/3d-pli/fastpli/blob/master/examples/simulation.ipynb)
 
-```python
-simpli.fiber_bundles.layers =
-    [[(0.6, -0.004, 10, 'p'),(1.0, -0.004, 10, 'p')]]
-    # one fiber bundles with two layers
+## Introduction
 
-simpli.fiber_bundles.layers =
-    [[(1.0, -0.004, 10, 'p')], [(1.0, -0.004, 10, 'p')]]
-    # two fiber bundles with a single layer
+[Simpli](https://doi.org/10.1016/j.neuroimage.2015.02.020) is an algorithm developed by our institute allowing simulations of PLI measurments.
+This toolbox developed the algorithm further to be more efficient, scalable and parallel.
 
-# (_0, _1, _2, _3)
-# _0: layer_scale times radius
-# _2: absorption coefficient I = I*exp(-mu*x)
-# _3: model: 'p'-parallel, 'r'-radial or 'b'-background
-```
+Simpli is split in two consecutive parts. The first part generates a discretised representation of the fiber model inside the to be analysed tissue section. The second parts uses this dataset to calculate the light tissue interaction and therefore the resulting images.
 
-This is useful for e.g. multiple myelin layers.
-
-| single layer $r_0$                                                              | two layers $r_0$ and $r_1$                                                     | multiple layers $r_0$ to $r_5$                                                      |
-| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| <img src="images/fiber_layer_0.svg" alt="outer layer" width="150" height="150"> | <img src="images/fiber_layer_1.svg" alt="two layers" width="150" height="150"> | <img src="images/fiber_layer_2.svg" alt="multiple layers" width="150" height="150"> |
-| `[[(1.0, ...)]]`                                                                | `[[(0.6, ...),(1.0, ...)]]`                                                    | `[[(0.6, ...),(0.7, ...),(0.8, ...),(0.85, ...),(0.95, ...),(1.0, ...)]]`           |
-
-## 3D-PLI setup
-
-The [PLI setup](./Introduction) consist of a single wavelength LED panel, a polarizer and quarter wave plate, a tiltable specimen stage, a analyser and a ccd sensor. The two polarizer and quarter wave plate rotate (`filter_rotations`) together.
-
-<img src="images/setup.svg" alt="pli setup" height="250">
+[![Simulation Methods](https://www.fz-juelich.de/SharedDocs/Bilder/INM/INM-1/EN/Faserbahnarchitektur/Fig1.png?__blob=poster)](https://www.fz-juelich.de/inm/inm-1/DE/Forschung/Faserbahnarchitektur/Theorie%20und%20Simulation/Theorie%20&%20Simulation_node.html)
+_Copyright: Adapted from Menzel et al., Lecture Notes in Computer Science 10087, 73-85 (2016).\_left: modelling. center: discreticed 3d grid of tissue model. right: electrodynamic simulation (not included in fastpli, see [here](https://www.fz-juelich.de/inm/inm-1/DE/Forschung/Faserbahnarchitektur/Theorie%20und%20Simulation/Theorie%20&%20Simulation_node.html))_
 
 ## Tissue generation
 
@@ -40,24 +23,30 @@ The `tissue` is a 3d array, which consist of individual labels, pointing to the 
 
 The `optical_axis` is a 4d array, representing the 3d optical axis of the birefringence inside each voxel. The optical axis can be generated as a negative parallel (macroscopic model) or positive axial (microscopic) model.
 
-<img src="images/discretization.svg" alt="tissue discretization" width="300">
+## Simulation
 
-## Tilting view
+The simulation is run on the discreticed tissue grid.
+Each voxel at the bottom of the tissue (for a non tilting view) emmits a light ray.
+Each light ray interactes with the tissue with respect to the birefringece model.
+The interaction is calculated after the model of linear optics and the Müller-Matrix-Calculus.
+Finally the image is save inside an image array.
 
-The specimen stage can be tilted. The tilting view can be defined with the tilting angle $(\vartheta$, $\varphi)$. They are the angles from the z-ais to the normal vector in the tilting specimen.
+This image array however has as many entries as the voxel size defines.
+To .. to a simulated measurements, the optical resampling process of the CDD-pixel and the noise has to be modeled.
 
-| side view                                                  | perspective view                                                  |
-| ---------------------------------------------------------- | ----------------------------------------------------------------- |
-| <img src="images/tilt__0.svg" alt="side view" width="400"> | <img src="images/tilt__1.svg" alt="perspective view" width="400"> |
+Tilting views can be defined by an tilting angle theta and phi.
+
+This simulated measurements can finally be analysed for the resulting so called direction, inclination and t_rel values.
 
 ## Simpli - pipeline
+
+Everything above mentioned is built into a pipeline. Only the parameters has to be handlet.
+One could also use the different methods seperatly allowing for more control.
+See tutorial for further informations.
 
 ```python
 import numpy as np
 import h5py
-import os
-
-import imageio
 
 import fastpli.simulation
 import fastpli.io
@@ -69,16 +58,8 @@ simpli.omp_num_threads = 2
 # define model
 simpli.voxel_size = 2.0  # in µm meter
 simpli.set_voi([-100, -100, -25], [2350, 550, 25])  # in µm meter
-simpli.fiber_bundles = fastpli.io.fiber_bundles.load(
-    os.path.join(FILE_PATH, 'fastpli.dat'))
-
-# define layers (e.g. axon, myelin) inside fibers of each fiber_bundle fiber_bundle
-simpli.fiber_bundles_properties = [[(1.0, -0.001, 10, 'p')]]
-# (_0, _1, _2, _3)
-# _0: layer_scale times radius
-# _1: strength of birefringence
-# _2: absorption coefficient I = I*exp(-mu*x)
-# _3: model: 'p'-parallel, 'r'-radial or 'b'-background
+simpli.fiber_bundles = fastpli.io.fiber_bundles.load('fastpli.dat'))
+simpli.fiber_bundles.layers = [[(1.0, -0.001, 10, 'p')]]
 
 # define pli setup
 simpli.filter_rotations = np.deg2rad([0, 30, 60, 90, 120, 150])  # in deg
@@ -87,21 +68,15 @@ simpli.interpolate = True
 simpli.wavelength = 525  # in nm
 simpli.pixel_size = 10  # in µm meter
 simpli.tilts = np.deg2rad(
-    np.array([(0, 0), (5.5, 0), (5.5, 90), (5.5, 180), (5.5, 270)]))  # in deg
-simpli.sensor_gain = 3
+    np.array([(0, 0), (5.5, 0), (5.5, 90), (5.5, 180), (5.5, 270)]))
+simpli.noise_model = lambda x: np.random.negative_binomial(
+        x / (3 - 1), 1 / 3) # applied after image resampling
 simpli.optical_sigma = 0.71  # in voxel size
-simpli.verbose = True
 
-file_name = 'fastpli.example.' + FILE_BASE + '.h5'
-print(f'creating file: {file_name}')
-
-with h5py.File('data.h5', 'w') as h5f:
+with h5py.File('fastpli.example.h5', 'w') as h5f:
     _, _, _, fom = simpli.run_pipeline(h5f=h5f,
                                        save=['all'],
                                        crop_tilt=True)
-
-imageio.imwrite('fom.png', np.swapaxes(fom, 0, 1))
-
 ```
 
 ## Parameter
@@ -237,7 +212,7 @@ simpli.set_voi([-100, -100, -25], [2350, 550, 25])
 simpli.fiber_bundles = fastpli.io.fiber_bundles.load('examples/fastpli.dat')
 
 # define layers (e.g. axon, myelin) inside fibers of each fiber_bundle fiber_bundle
-simpli.fiber_bundles_properties = [[(1, -0.001, 10, 'p')]]
+simpli.fiber_bundles.layers = [[(1, -0.001, 10, 'p')]]
 # (_0, _1, _2, _3) per layer per fiber_bundle
 # _0: layer_scale times radius
 # _1: strength of birefringence
@@ -269,18 +244,11 @@ for t, (theta, phi) in enumerate(simpli.tilts):
     images = simpli.run_simulation(tissue, optical_axis,
                                     tissue_properties, theta, phi)
     # apply optic to simulation
-    images = simpli.apply_optic(images)
+    _, images = simpli.apply_optic(images)
     tilting_stack[t] = images
-    # calculate modalities
-    transmittance, direction, retardation = simpli.apply_epa(images)
 
-# analyse tilting measurements
+# analyse
+transmittance, direction, retardation = simpli.apply_epa(tilting_stack[0])
 direction, incl, t_rel, _ = simpli.apply_rofl(tilting_stack)
-
-# generate FOM
 img = fastpli.analysis.images.fom_hsv_black(direction, incl)
 ```
-
-## Additional parameters
-
-[fastpli.simulation.simpli](./Modules/#fastpli.simulation.simpli)

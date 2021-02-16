@@ -22,9 +22,48 @@ The lost structure on top of this is the complete model, i. e. FiberBundles, whi
 
 This structure is used for the [Solver](./Solver) and [Simulation](./Simulation).
 
-For the [simulation](./Simulation), each fiber bundle can be assigned different types of physical properties.
+## Fiber layers and properties
 
-## Operations
+For the [simulation](./Simulation), each fiber bundle can be assigned different types of physical properties to a layer.
+
+A layer is defined by its `scale` property.
+It describes the factor, by which the radii is multiplied.
+Therefore the layer changes along the fiber with its radii times the scale factor.
+
+The second paramerter desribes the birefingence strength.
+
+The third parameter describes the absorption coefficient.
+
+The last parameter describes the optical axis model, either '`b`' for background, '`p`' for parallel or '`r`' for radial to the fiber. Background means, there is no birefringence.
+
+```python
+fiber_bundles.layers =
+    [[(1.0, -0.004, 10, 'p')]]
+    # one fiber bundles with two layers
+
+fiber_bundles.layers =
+    [[(0.6, -0.004, 10, 'b'),(1.0, -0.004, 10, 'p')]]
+    # one fiber bundles with two layers
+
+fiber_bundles.layers =
+    [[(0.6, -0.004, 10, 'b'),(1.0, -0.004, 10, 'p')], [(1.0, -0.004, 10, 'p')]]
+    # two fiber bundles, the first contains two layers, the second only one
+
+# (_0, _1, _2, _3)
+# _0: layer_scale times radius
+# _1: birefringence strength
+# _2: absorption coefficient I = I*exp(-mu*x)
+# _3: model: 'p'-parallel, 'r'-radial or 'b'-background
+```
+
+This is useful for e.g. multiple myelin layers.
+
+| single layer $r_0$                                                              | two layers $r_0$ and $r_1$                                                     | multiple layers $r_0$ to $r_5$                                                      |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| <img src="images/fiber_layer_0.svg" alt="outer layer" width="150" height="150"> | <img src="images/fiber_layer_1.svg" alt="two layers" width="150" height="150"> | <img src="images/fiber_layer_2.svg" alt="multiple layers" width="150" height="150"> |
+| `[[(1.0, ...)]]`                                                                | `[[(0.6, ...),(1.0, ...)]]`                                                    | `[[(0.6, ...),(0.7, ...),(0.8, ...),(0.85, ...),(0.95, ...),(1.0, ...)]]`           |
+
+## Class operations
 
 Different kinds of operations are available to allow for easy manipulations.
 All operations are available for `fiber`, `fiber_bundle` and `fiber_bundles` structures.
@@ -54,7 +93,7 @@ The mode defines which if the `points`, the `radii` or `all` parameters will be 
 ### rotation
 
 ```python
-rotated_fiber_bundles = fastpli.objects.fiber_bundles.rotate(fiber_bundles, rot, offset=None)
+rotated_fiber_bundles = fastpli.objects.fiber_bundles.rotate(fiber_bundles, rot, offset)
 ```
 
 The `rot` argument i a `(3,3)np.array` describing the rotation matrix.

@@ -1,75 +1,18 @@
 # Sandbox
 
-[jupyter notebook version](https://github.com/3d-pli/fastpli/blob/master/examples/sandbox.ipynb)
+The `sandbox` sub-packages provides different methods to build fiber bundle.
 
-## Building a fiber bundle
+It is designed into two consecutive parts: - seeding - building
 
-A [fiber bundle](https://github.com/3d-pli/fastpli/wiki/FiberBundles) consit out of multiple individual nerve fibers.
-A fiber bundle is a list of fibers, where fibers are represented as `(n,4)-np.array`.
+The first build allows to define seed points onto a 2d plane which is the used inside the building process.
+The building process allows to either design a fiber trajectory and "fill" it with individual fibers with the help of the seed points, or to build fiber geometries inside cubic or cylindric shapes.
 
-This makes desining individually fiber of any shape possible.
-However since nerve fibers are often in nerve fiber bundles, this toolbox allows to fill fiber_bundles from a pattern of fibers.
+## Tutorial
 
-Additionally this toolbox also allows to build parallell cubic shapes as well as different kinds of cylindric shapes to allow a faster building experience.
+- [Sandbox](./notebooks/sandbox)
+- [Jupyter notebook](https://github.com/3d-pli/fastpli/blob/master/examples/sandbox.ipynb)
 
-## General imports
-
-First, we prepair all necesarry modules and defining a function to euqalice all three axis of an 3d plot.
-
-You can change the `magic ipython` line from `inline` to `qt`.
-This generate seperate windows allowing us also to rotate the resulting plots and therfore to investigate the 3d models from different views.
-Make sure you have `PyQt5` installed if you use it.
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-import fastpli.model.sandbox as sandbox
-
-
-def set_3d_axes_equal(ax):
-    x_limits = ax.get_xlim3d()
-    y_limits = ax.get_ylim3d()
-    z_limits = ax.get_zlim3d()
-
-    x_range = abs(x_limits[1] - x_limits[0])
-    x_middle = np.mean(x_limits)
-    y_range = abs(y_limits[1] - y_limits[0])
-    y_middle = np.mean(y_limits)
-    z_range = abs(z_limits[1] - z_limits[0])
-    z_middle = np.mean(z_limits)
-
-    plot_radius = 0.5 * max([x_range, y_range, z_range])
-
-    ax.set_xlim3d([x_middle - plot_radius, x_middle + plot_radius])
-    ax.set_ylim3d([y_middle - plot_radius, y_middle + plot_radius])
-    ax.set_zlim3d([z_middle - plot_radius, z_middle + plot_radius])
-```
-
-## Designing a fiber bundle
-
-The idea is to build design first a macroscopic struces, i. e. nerve fiber bundles, which can then at a later step be filled with individual nerve fibers.
-
-We start by defining a fiber bundle as a trajectory of points (similar to fibers).
-As an example we start with use a helical form.
-
-```python
-t = np.linspace(0, 4 * np.pi, 50, True)
-traj = np.array((10 * np.cos(t), 10 * np.sin(t), 10 * t)).T
-
-fig = plt.figure()
-ax = fig.add_subplot(1, 1, 1, projection='3d')
-ax.plot(
-    traj[:, 0],
-    traj[:, 1],
-    traj[:, 2],
-)
-plt.title("fb trajectory")
-```
-
-![build.bundle](images/sandbox_0.png)
-
-### seed points
+## Seed
 
 seed points are used to initialize the populating process of individual fibers inside the fiber bundle.
 
@@ -88,61 +31,37 @@ seeds = sandbox.seeds.triangular_grid(width=42,
                                       height=42,
                                       spacing=6,
                                       center=True)
-radius = 21
-circ_seeds = sandbox.seeds.crop_circle(radius=radius, seeds=seeds)
-fig, ax = plt.subplots(1, 1)
-plt.title("seed points")
-plt.scatter(seeds[:, 0], seeds[:, 1])
-plt.scatter(circ_seeds[:, 0], circ_seeds[:, 1])
-ax.set_aspect('equal', 'box')
-
-# plot circle margin
-t = np.linspace(0, 2 * np.pi, 42)
-x = radius * np.cos(t)
-y = radius * np.sin(t)
-plt.plot(x, y)
-plt.show()
+circ_seeds = sandbox.seeds.crop_circle(radius=21, seeds=seeds)
 ```
 
-![build.bundle](images/sandbox_1.png)
+![sandbox seed points](./notebooks/sandbox_files/sandbox_7_0.png)
 
-### Generating a fiber bundle from seed points
+## Build
 
-The next step is to build a fiber bundle from the desined trajectory and seed points.
+## Building a fiber bundle
 
-However one additional step is necesarry.
-Since nerve fibers are not a line, but a 3d object, they need also a volume for the later `solving` and `simulation` steps of this toolbox.
-This toolbox describes nerve fibers as tubes, which are defined by a list of points and radii, i. e. (n,4)-np.array).
-The radii `[:,3]` can change along the fiber trajectories `[:,0:3]` allowiing for a change of thickness.
+A [fiber bundle](./FiberModel) consist out of multiple individual nerve fibers.
+A fiber bundle is a list of fibers, where fibers are represented as `(n,4)-np.array` inside the [`Fiber`](https://3d-pli.github.io/fastpli/_autosummary/fastpli.objects.fibers.Fiber.html#fastpli.objects.fibers.Fiber) class.
 
-Now we have everything we need to build a fiber bundle from the desined trajectory and seed points.
-The function `bundle` provides this funcionallity.
-Additionally to the `traj` and `seeds` parameter the `radii` can be a single number if all fibers should have the same radii, or a list of numbers, if each fiber shell have a different radii.
-An additional `scale` parameter allows to scale the seed points along the trajectory e. g. allowing for a fanning.
+This makes designing individually fiber of any shape possible.
+However since nerve fibers are often in nerve fiber bundles, this toolbox allows to fill fiber_bundles from a pattern of fibers.
 
 ```python
-# populating fiber bundle
+t = np.linspace(0, 4 * np.pi, 50, True)
+traj = np.array((10 * np.cos(t), 10 * np.sin(t), 10 * t)).T
+
 fiber_bundle = sandbox.build.bundle(
     traj=traj,
     seeds=circ_seeds,
     radii=np.random.uniform(0.5, 0.8, circ_seeds.shape[0]),
     scale=0.25 + 0.5 * np.linspace(0, 1, traj.shape[0]))
-
-# plotting
-fig = plt.figure()
-ax = fig.add_subplot(1, 1, 1, projection='3d')
-for fiber in fiber_bundle:
-    ax.plot(fiber[:, 0], fiber[:, 1], fiber[:, 2])
-plt.title("helical thinning out fiber bundle")
-plt.show()
 ```
 
-![build.bundle](images/sandbox_2.png)
+![sandbox bundle](./notebooks/sandbox_files/sandbox_9_0.png)
 
 ## Additional macroscopic structures
 
-In the development and using of this toolbox, it was found that it is usefull to have other patterns than filled fiber bundles to build macroscopic structures.
-Depending on a brain sections, where the nerve fiber orientation is measured with the 3D-PLI technique, nerve fibers can be visibale as type of patterns.
+This toolbox also allows to build parallel cubic shapes as well as different kinds of cylindrical shapes to allow a faster building experience.
 
 ### Cylindrical shapes
 
@@ -150,11 +69,11 @@ Radial shaped patterns can be quickly build with the following `cylinder` method
 A hollow cylinder is defined by a inner and outer radii `r_in` and `r_out`, along two points `p` and `q`.
 Additionally the cylinder can be also only partial along its radius by defining two angles `alpha` and `beta`.
 Again as for the `bundle` method, one needs seed points to defining a pattern.
-Filling this cylindrig shape can be performed by three differet `mode`s:
+Filling this cylindrical shape can be performed by three different `mode`s:
 
-- radial
-- circular
-- parallel
+- '`radial`'
+- '`circular`'
+- '`parallel`'
 
 ```python
 # plotting
@@ -162,39 +81,29 @@ seeds = sandbox.seeds.triangular_grid(width=200,
                                       height=200,
                                       spacing=5,
                                       center=True)
-for mode in ['radial', 'circular', 'parallel']:
-    fig = plt.figure()
-    ax = fig.add_subplot(1, 1, 1, projection='3d')
-    fiber_bundle = sandbox.build.cylinder(p=(0, 80, 50),
-                                          q=(40, 80, 100),
-                                          r_in=20,
-                                          r_out=40,
-                                          seeds=seeds,
-                                          radii=1,
-                                          alpha=np.deg2rad(20),
-                                          beta=np.deg2rad(160),
-                                          mode=mode)
-    for fiber in fiber_bundle:
-        ax.plot(fiber[:, 0], fiber[:, 1], fiber[:, 2])
-    plt.title(f'{mode}')
-    plt.show()
+fiber_bundle = sandbox.build.cylinder(p=(0, 80, 50),
+                                        q=(40, 80, 100),
+                                        r_in=20,
+                                        r_out=40,
+                                        seeds=seeds,
+                                        radii=1,
+                                        alpha=np.deg2rad(20),
+                                        beta=np.deg2rad(160),
+                                        mode='radial')
 ```
 
-![build.bundle](images/sandbox_3.png)
-![build.bundle](images/sandbox_4.png)
-![build.bundle](images/sandbox_5.png)
+![sandbox cylinder](./notebooks/sandbox_files/sandbox_12_0.png)
 
 ### Cubic shapes
 
-The next method allows placing fibers inside a cube with a use definde direction.
-The cube is definded by two 3d points `p` and `q`.
+A cube is defined by two 3d points `p` and `q`.
 The direction of the fibers inside the cube is defined by spherical angels `phi` and `theta`.
 Seed points again describe the pattern of fibers inside the cube.
 The seed points (rotated its xy-plane according to `phi` and `theta`) are places at point `q` and `q`.
 From the corresponding seed points are the starting and end point for each fiber.
 
 ```python
-# define cub corner points
+# define cube by opposite corners
 p = np.array([0, 80, 50])
 q = np.array([40, 180, 100])
 
@@ -212,18 +121,6 @@ fiber_bundle = sandbox.build.cuboid(p=p,
                                     theta=np.deg2rad(90),
                                     seeds=seeds,
                                     radii=1)
-
-fig = plt.figure()
-ax = fig.add_subplot(1, 1, 1, projection='3d')
-for fiber in fiber_bundle:
-    ax.plot(fiber[:, 0], fiber[:, 1], fiber[:, 2])
-plt.title('cubic shape')
-set_3d_axes_equal(ax)
-plt.show()
 ```
 
-![build.bundle](images/sandbox_6.png)
-
-## next
-
-from here further anatomical more interesting examples are presented in the solver tutorial and `examples/crossing.py` example.
+![sandbox cube](./notebooks/sandbox_files/sandbox_14_0.png)

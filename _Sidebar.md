@@ -1,11 +1,14 @@
 - [Introduction](./Introduction)
 - [Installation](./Installation)
-- [Nerve fiber models](./FiberModel)
-- [Sandbox](./Sandbox)
-- [Solver](./Solver)
-- [Simulation](./Simulation)
-- Examples
-  - [Crossing bundle](./Crossing)
+- Structure
+  - [Nerve fiber models](./FiberModel)
+  - [Sandbox](./Sandbox)
+  - [Solver](./Solver)
+  - [Simulation](./Simulation)
+- Tutorials
+  - [Sandbox](./notebooks/sandbox)
+  - [Solver](./notebooks/solver)
+  - [Simuation](./notebooks/simulation)
   - [Optic Chiasm](./notebooks/optic_chiasm)
 - [Parallel Excecution](./MPI)
 - [API](https://3d-pli.github.io/fastpli/)

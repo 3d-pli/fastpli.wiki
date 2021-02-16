@@ -1,5 +1,10 @@
 # Solver
 
+## Tutorial
+
+- [Solver](./notebooks/solver)
+- [Jupyter notebook](https://github.com/3d-pli/fastpli/blob/master/examples/solver.ipynb)
+
 ## Non colliding fiber models
 
 An important component of nerve fibers is that they are 3d objects.
