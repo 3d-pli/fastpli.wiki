@@ -36,11 +36,10 @@ All member functions are listed in the [Module documentation](https://3d-pli.git
 Each class object allows to be indexed down to the numpy array:
 
 ```python
-type(fiber_bundles[0][0][:])
-#                        ^fiber array
-#                     ^fiber
-#                  ^fiber_bundle
->>> "numpy.ndarray"
+fiber_bundles[0][0][:]
+#                   ^fiber array
+#                ^fiber
+#             ^fiber_bundle
 ```
 
 ### scaling

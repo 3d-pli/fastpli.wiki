@@ -5,11 +5,11 @@
 Multiple layers can be defined per [`fiber_bundle`](./FiberModel). Each [`fiber_bundle`](./FiberModel) gets the following arguments:
 
 ```python
-simpli.fiber_bundles_properties =
+simpli.fiber_bundles.layers =
     [[(0.6, -0.004, 10, 'p'),(1.0, -0.004, 10, 'p')]]
     # one fiber bundles with two layers
 
-simpli.fiber_bundles_properties =
+simpli.fiber_bundles.layers =
     [[(1.0, -0.004, 10, 'p')], [(1.0, -0.004, 10, 'p')]]
     # two fiber bundles with a single layer
 
@@ -50,6 +50,7 @@ The specimen stage can be tilted. The tilting view can be defined with the tilti
 | ---------------------------------------------------------- | ----------------------------------------------------------------- |
 | <img src="images/tilt__0.svg" alt="side view" width="400"> | <img src="images/tilt__1.svg" alt="perspective view" width="400"> |
 
+<!--
 ## Simpli - pipeline
 
 ```python
@@ -283,4 +284,4 @@ img = fastpli.analysis.images.fom_hsv_black(direction, incl)
 
 ## Additional parameters
 
-[fastpli.simulation.simpli](./Modules/#fastpli.simulation.simpli)
+[fastpli.simulation.simpli](./Modules/#fastpli.simulation.simpli) -->

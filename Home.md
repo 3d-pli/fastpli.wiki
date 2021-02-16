@@ -32,14 +32,18 @@ In addition, other modules exist to support io and analysis.
 
 # Overview
 
-- [Introduction](./wiki/Introduction)
-- [Installation](./wiki/Installation)
-- [Nerve fiber models](./wiki/FiberModel)
-- [Sandbox](./wiki/Sandbox)
-- [Solver](./wiki/Solver)
-- [Simulation](./wiki/Simulation)
-- [Crossing bundle example](./wiki/Crossing)
-- [Parallel Excecution](./wiki/MPI)
+- [Introduction](./Introduction)
+- [Installation](./Installation)
+- [Nerve fiber models](./FiberModel)
+- [Sandbox](./Sandbox)
+- [Solver](./Solver)
+- [Simulation](./Simulation)
+- Tutorials:
+  - [Sandbox](./notebooks/sandbox)
+  - [Solver](./notebooks/solver)
+  - [Simulation](./notebooks/simulation)
+  - [Crossing bundle example](./Crossing)
+- [Parallel Excecution](./MPI)
 - [API](https://3d-pli.github.io/fastpli/)
 
 ---
