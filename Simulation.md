@@ -50,7 +50,6 @@ The specimen stage can be tilted. The tilting view can be defined with the tilti
 | ---------------------------------------------------------- | ----------------------------------------------------------------- |
 | <img src="images/tilt__0.svg" alt="side view" width="400"> | <img src="images/tilt__1.svg" alt="perspective view" width="400"> |
 
-<!--
 ## Simpli - pipeline
 
 ```python
@@ -284,4 +283,4 @@ img = fastpli.analysis.images.fom_hsv_black(direction, incl)
 
 ## Additional parameters
 
-[fastpli.simulation.simpli](./Modules/#fastpli.simulation.simpli) -->
+[fastpli.simulation.simpli](./Modules/#fastpli.simulation.simpli)
