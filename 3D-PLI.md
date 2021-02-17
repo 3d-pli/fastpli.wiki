@@ -1,6 +1,4 @@
-# Introduction
-
-## 3D-PLI
+## Introduction
 
 [3D Polarized Light Imaging (3D-PLI)](https://dx.doi.org/10.3389%2Ffninf.2011.00034) is a microscopic technic allowing to analyse the 3d orientation of nerve fibers inside a thin (~60µm) brain section.
 
@@ -12,7 +10,7 @@ This propertie changes the polarization state of light passing through it.
 
 _Copyright: INM-1, Forschungszentrum Jülich GmbH. Left: Schematic PLI-setup with rotating filters. Middle: Varying signal during PLI measurement. Right: Color-coded map of determined fiber orientations._
 
-## Setup
+## Optical setup
 
 ![3D-PLI-setup](./images/setup.svg)
 

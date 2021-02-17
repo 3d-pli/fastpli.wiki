@@ -10,7 +10,7 @@ This structure is embedded in its own class `fastpli.objects.Fiber`.
 
 - `fiber = fastpli.objects.Fiber([[x0, y0, z0, r0], [x1, y1, z1, r1], ...,]))`
 
-![fiber representation](images/fiber.png)
+<img src="images/fiber.png" alt="fiber" width="420">
 
 A `fiber bundle` consisting of multiple nerve fibers moving side by side is constructed as a `list` of `fibers` embedded inside the class `fastpli.objects.FiberBundle`:
 
@@ -62,6 +62,9 @@ This is useful for e.g. multiple myelin layers.
 | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
 | <img src="images/fiber_layer_0.svg" alt="outer layer" width="150" height="150"> | <img src="images/fiber_layer_1.svg" alt="two layers" width="150" height="150"> | <img src="images/fiber_layer_2.svg" alt="multiple layers" width="150" height="150"> |
 | `[[(1.0, ...)]]`                                                                | `[[(0.6, ...),(1.0, ...)]]`                                                    | `[[(0.6, ...),(0.7, ...),(0.8, ...),(0.85, ...),(0.95, ...),(1.0, ...)]]`           |
+
+<img src="images/fiber_layer_tissue.png" alt="multiple layers" width="300" height="300">
+<!-- ![](images/fiber_layer_tissue.png) -->
 
 ## Class operations
 
