@@ -10,15 +10,45 @@ _  __/ / /_/ /_(__  )/ /_ _  ____/_  /____/ /
 
 ![fastpli-logo](images/logo.svg)
 
-[fastPLI](https://github.com/3d-pli/fastpli) is an open source toolbox for modeling nerve fibers, simulating them in a [3D-PLI](https://dx.doi.org/10.3389%2Ffninf.2011.00034) microscope and the signal processing developed by the [fiber architecture group](https://www.fz-juelich.de/inm/inm-1/EN/Forschung/Fibre%20Architecture/Fibre%20Architecture_node.html) at the [Forschungszentrum Jülich](https://www.fz-juelich.de) - [INM1](https://www.fz-juelich.de/inm/inm-1/EN/Home/home_node.html).
+The [Fiber Architecture Simulation Toolbox for PLI (fastpli)](https://github.com/3d-pli/fastpli) is a toolbox for [polarized light imaging (PLI)](https://www.fz-juelich.de/inm/inm-1/EN/Forschung/Fibre%20Architecture/Fibre%20Architecture_node.html) with three main purposes:
 
-It consists of three consecutive parts:
+- [`Sandbox` - designing of nerve fiber models](./Sandbox):
+  The first module allow the user two build different type of nerve fiber bundles, and additionally allows them to will them with individual nerve fibers.
 
-- [Sandbox](./Sandbox): building nerve fiber models.
-- [Solver](./Solver): solve collisions of nerve fiber models
-- [Simulation](./Simulation): 3D-PLI simulations of nerve fiber models
+  - [Additional information](./Sandbox)
+  - [Tutorial](./notebooks/sandbox)
 
-In addition, other modules exist to support io and analysis.
+- [`Solver` - generating collision free models](./Solver):
+  The second module takes as input a configuration of nerve fibers and checks them for spatial collisions.
+  Since nerve fiber cannot overlap in reality, one has to ensure that the models follow the same rules.
+  The solver module implements a simple algorithm, which checks for collision and if it finds any, the colliding segments of the fibers are pushed slightly apart.
+  This is repeated as long as all collisions are solved for.
+
+  - [Additional information](./Solver)
+  - [Tutorial](./notebooks/solver)
+
+- [`Simulation` - simulation of 3D-Polarized Light Imaging](./Simulation):
+  The simulation module allows to simulate 3D-Polarized Light Imaging (3D-PLI).
+  It is a microscopic technique to allow to measure the polarisation change of light traveling through a brain section.
+  Because of the birefringence property of the myelin sorounding the nerve fibers, the polarization state changes.
+  This change allows to calculate the 3d orientation of the nerve fibers inside the brain section.
+  - [Additional information](./Simulation)
+  - [Tutorial](./notebooks/simulation)
+
+## Example
+
+As an example a model of the optic chiasm is presented.
+This structure in the brain allows nerve fibers from the eyes to cross each other allowing them to connect to the opposit side of the brain.
+Additionally a certain fraction stays on the same brain hamisphere.
+
+- [The optic chiasm](./notebooks/optic_chiasm)
+
+![png](notebooks/optic_chiasm_files/optic_chiasm_17_1.png)
+![png](notebooks/optic_chiasm_files/optic_chiasm_18_0.png)
+
+## Module lists
+
+[API documentation](https://3d-pli.github.io/fastpli/)
 
 | module                                                                                               | information                                                   |
 | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
@@ -30,13 +60,6 @@ In addition, other modules exist to support io and analysis.
 | [`fastpli.tools` ](https://3d-pli.github.io/fastpli/_autosummary/fastpli.tools.html)                 | mathematical tools and helper function                        |
 | [`fastpli.simulation` ](https://3d-pli.github.io/fastpli/_autosummary/fastpli.simulation.html)       | simulation of fiber models inside a virtual 3D-PLI microscope |
 
-## Tutorials
-
-- [Sandbox](./notebooks/sandbox)
-- [Solver](./notebooks/solver)
-- [Simulation](./notebooks/simulation)
-- [Optic Chiasm](./notebooks/optic_chiasm)
-
 ---
 
 ## Authors
@@ -44,6 +67,8 @@ In addition, other modules exist to support io and analysis.
 - **Felix Matuschke**
 
 ## References
+
+[fastPLI](https://github.com/3d-pli/fastpli) is an open source toolbox for modeling nerve fibers, simulating them in a [3D-PLI](https://dx.doi.org/10.3389%2Ffninf.2011.00034) microscope and the signal processing developed by the [fiber architecture group](https://www.fz-juelich.de/inm/inm-1/EN/Forschung/Fibre%20Architecture/Fibre%20Architecture_node.html) at the [Forschungszentrum Jülich](https://www.fz-juelich.de) - [INM1](https://www.fz-juelich.de/inm/inm-1/EN/Home/home_node.html).
 
 |                                                                                                                                                                                  |                                                                                                                                                              |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
