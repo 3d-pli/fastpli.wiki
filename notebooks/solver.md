@@ -16,10 +16,6 @@ A parallel implementation of an octree is used to run the collision detection al
 
 First, we prepair all necesarry modules and defining a function to euqalice all three axis of an 3d plot.
 
-You can change the `magic ipython` line from `inline` to `qt`.
-This generate seperate windows allowing us also to rotate the resulting plots and therfore to investigate the 3d models from different views.
-Make sure you have `PyQt5` installed if you use it.
-
 
 ```python
 import fastpli.model.solver
@@ -30,9 +26,6 @@ import os
 
 import numpy as np
 import matplotlib.pyplot as plt
-
-%matplotlib inline
-# %matplotlib qt
 
 np.random.seed(42)
 
@@ -210,6 +203,50 @@ plt.show()
 
     
 ![png](solver_files/solver_10_3.png)
+    
+
+
+## Orientation histogram
+
+
+```python
+import fastpli.analysis
+
+_, axs = plt.subplots(1,2, subplot_kw=dict(projection='polar'), figsize=(10,5))
+
+
+pcs=[None, None]
+phi, theta = fastpli.analysis.orientation.fiber_bundles(fiber_bundles)
+_, _, _, pcs[0] = fastpli.analysis.orientation.histogram(phi,
+                                                     theta,
+                                                     ax=axs[0],
+                                                     n_phi=60,
+                                                     n_theta=30,
+                                                     weight_area=False)
+
+phi, theta = fastpli.analysis.orientation.fiber_bundles(solver.fiber_bundles)
+_, _, _, pcs[1] = fastpli.analysis.orientation.histogram(phi,
+                                                     theta,
+                                                     ax=axs[1],
+                                                     n_phi=60,
+                                                     n_theta=30,
+                                                     weight_area=False)                                                     
+
+for ax, pc in zip(axs, pcs):
+    cbar = plt.colorbar(pc, ax=ax)
+    cbar.ax.set_title('#')
+    ax.set_rmax(90)
+    ax.set_rticks(range(0, 90, 10))
+    ax.set_rlabel_position(22.5)
+    ax.set_yticklabels([])
+    ax.grid(True)
+
+plt.show()
+```
+
+
+    
+![png](solver_files/solver_12_0.png)
     
 
 

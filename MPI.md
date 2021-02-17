@@ -1,8 +1,10 @@
 # MPI execution
 
-The PLI simulation library simPLI supports mpi.
+Curently only the simulation class `Simpli` supports MPI.
 
-note: the mpi pipeline is currently only recommended for multi node systems like on the infrustruce on supercomputers.
+### Note
+
+The mpi pipeline is currently only recommended for multi node systems like on the infrustruce on supercomputers.
 it is currently in an experimental stage.
 The parallel algorithms of this toolbox were developed on the Jülich supercomputer [JURECA](https://www.fz-juelich.de/ias/jsc/EN/Expertise/Supercomputers/JURECA/JURECA_node.html).
 
@@ -16,11 +18,12 @@ Each mpi process simulates the light-tissue interaction on its volume. When a li
 
 ## Parallel HDF5io
 
-To be able to save the separated data into a single hdf5 file, a parallel implementation of h5py is needed. However, a parallel installation of h5py is required. However, h5py can only be installed either serially or in parallel:
+To be able to save the separated data into a single hdf5 file, a parallel implementation of h5py is needed. BUT h5py can only be installed either serially or in parallel. For more information see <https://docs.h5py.org/en/stable/mpi.html>:
 
 ```sh
 # dependencies
 sudo apt install libhdf5-openmpi-dev
+pip3 install mpi4py
 ```
 
 ```sh
@@ -28,7 +31,7 @@ sudo apt install libhdf5-openmpi-dev
 make h5py-serial
 
 # parallel:
-# Ubuntu: export HDF5_DIR=/usr/lib/x86_64-linux-gnu/hdf5/openmpi
+# export HDF5_DIR=/usr/lib/x86_64-linux-gnu/hdf5/openmpi
 make h5py-mpi
 
 # clean:
@@ -36,8 +39,5 @@ make h5py-clean
 ```
 
 ```sh
-# simpli supports mpi
-pip3 install mpi4py
 mpirun -n 2 python3 -m mpi4py examples/simpli_mpi.py
-# however simpli.apply_optics can currently only run on 1 rank. Use mp_pool for speedup (see example/simpli.py)
 ```

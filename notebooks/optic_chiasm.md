@@ -1,6 +1,14 @@
-### Note
+# Optic Chiasm - Tutorial
 
-To all neuroscientistts out there, this is an visual example, not an extual realistic model of an optic chiasm.
+The [optic chiasm](https://en.wikipedia.org/wiki/Optic_chiasm) is a structure in the brain, where the two nerve fiber bundles from the eyes cross each other.
+However not all of the fiber cross the structure.
+Depending on the species, a fraction of the nerve fibers stay on the same hemisphere.
+
+## Note
+
+The here choosen fibers radii and their layer parameters are not realistic. They are just for a fast computation.
+
+## General imports
 
 ```python
 import fastpli.model.sandbox
@@ -19,6 +27,13 @@ import scipy.interpolate as si
 pool = mp.Pool(2)
 np.random.seed(42)
 ```
+
+Here we just do a simple representation to get an idea of how we can build such a structure.
+
+We start of defining the main fiber bundle geometries, which we will later fill with individual fibers.
+
+We need two crossing trajectories `fb_0` and `fb_1` as well as two kissing trajectories `fb_left` and `fb_right`.
+To help for a smoother curve, we use the scipy interpolation function.
 
 ```python
 
@@ -44,12 +59,15 @@ plt.plot(fb_1[:,0], fb_1[:,1])
 plt.plot(fb_left[:,0], fb_left[:,1])
 plt.plot(fb_right[:,0], fb_right[:,1])
 ax.axis('equal')
+plt.show()
 
 ```
 
-    (-2200.0, 2200.0, -2200.0, 2200.0)
+![png](optic_chiasm_files/optic_chiasm_4_0.png)
 
-![png](optic_chiasm_files/optic_chiasm_2_1.png)
+Now we can fill the bundles with fibers.
+To account for additional varirity we use a random sampling of radii.
+The `sandbox.build.bundle` methods helps us to generate the filled fiber bundles `ffb_*`
 
 ```python
 population = fastpli.model.sandbox.seeds.triangular_circle(800, 200)
@@ -61,8 +79,21 @@ population = fastpli.model.sandbox.seeds.triangular_circle(400, 200)
 fiber_radii = np.random.uniform(50.0, 100.0, population.shape[0])
 ffb_left = fastpli.model.sandbox.build.bundle(fb_left, population, fiber_radii)
 ffb_right = fastpli.model.sandbox.build.bundle(fb_right, population, fiber_radii)
-
 ```
+
+Now we have our initial structure.
+However the individual fiber most certanly collide with each other.
+Therefore we use the `Solver` to help us.
+
+### Note
+
+The `Solver` class provides a `Solver.draw_scene()` method.
+However you should not use this in a jupyter notebook, since its current design does not allow a second initialization of the underlying _OpenGL_ structure.
+See `examples/optic_chiasm.py` for this.
+To have a animated view, we use IPython's display function
+
+Also be carefull with the number of fibers and fiber segments (i. e. obj_mean_length).
+Depending on the configurations, the computational complexity can increase by `O(n_segments^2)`
 
 ```python
 from IPython import display
@@ -79,6 +110,7 @@ for i in range(1000):
     if i % 42 == 0:
         for fb in solver.fiber_bundles:
             for f in fb:
+                # show only the middle section of fibers
                 if np.any(f[:,2] > 50) or np.any(f[:,2] < -50):
                     plt.plot(f[:,0], f[:,1])
         ax.axis('equal')
@@ -89,7 +121,15 @@ for i in range(1000):
         break
 ```
 
-![png](optic_chiasm_files/optic_chiasm_4_0.png)
+![png](optic_chiasm_files/optic_chiasm_8_0.png)
+
+Now that we have our model we want to simulate it inside a virtual 3D-PLI microscope.
+We cut out a brain section of 4000x4000x100 µm^3.
+
+### Note
+
+The simulation takes quite a lot of memory. It's size increases with `O(n_x*n_y*n_z)`.
+The `Simpli.memory_usage()` method gives you a hint how much memory is needed.
 
 ```python
 simpli = fastpli.simulation.Simpli()
@@ -104,9 +144,13 @@ print('Memory:', str(round(simpli.memory_usage('MB'), 2)) + ' MB')
 
     Memory: 244.14 MB
 
+Next we generate the discreticed volume
+
 ```python
 tissue, optical_axis, tissue_properties = simpli.generate_tissue()
 ```
+
+and after defining the microscopic parameters
 
 ```python
 simpli.filter_rotations = np.deg2rad([0, 30, 60, 90, 120, 150])
@@ -119,6 +163,8 @@ simpli.noise_model = lambda x: np.random.negative_binomial(
 simpli.tilts = np.deg2rad([(0, 0), (5.5, 0), (5.5, 90),
                             (5.5, 180), (5.5, 270)])
 ```
+
+we can simulate and analyse our measurement
 
 ```python
 tilting_stack = []
@@ -149,10 +195,11 @@ axs[1].imshow(direction.T, origin='lower', interpolation='nearest')
 axs[1].set_title('direction')
 axs[2].imshow(retardation.T, origin='lower', interpolation='nearest')
 axs[2].set_title('retardation')
-plt.show()
 ```
 
-![png](optic_chiasm_files/optic_chiasm_9_0.png)
+    Text(0.5, 1.0, 'retardation')
+
+![png](optic_chiasm_files/optic_chiasm_17_1.png)
 
 ```python
 fig, axs = plt.subplots(1,4, sharey=True, figsize=(20,5))
@@ -169,9 +216,10 @@ plt.show()
 fig, axs = plt.subplots(1,1, figsize=(1,1))
 plt.imshow(np.swapaxes(fastpli.analysis.images.hsv_black_sphere(), 0, 1))
 plt.axis('off')
-plt.show()
 ```
 
-![png](optic_chiasm_files/optic_chiasm_10_0.png)
+![png](optic_chiasm_files/optic_chiasm_18_0.png)
 
-![png](optic_chiasm_files/optic_chiasm_10_1.png)
+    (-0.5, 127.5, 127.5, -0.5)
+
+![png](optic_chiasm_files/optic_chiasm_18_2.png)

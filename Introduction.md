@@ -10,6 +10,8 @@ This propertie changes the polarization state of light passing through it.
 
 [![3D-PLI](https://www.fz-juelich.de/SharedDocs/Bilder/INM/INM-1/EN/Faserbahnarchitektur/PolarimeterFOV.gif?__blob=normal)](https://www.fz-juelich.de/inm/inm-1/EN/Forschung/Fibre%20Architecture/Microscopy/Microscopy_node.html)
 
+_Copyright: INM-1, Forschungszentrum Jülich GmbH. Left: Schematic PLI-setup with rotating filters. Middle: Varying signal during PLI measurement. Right: Color-coded map of determined fiber orientations._
+
 ## Setup
 
 ![3D-PLI-setup](./images/setup.svg)
