@@ -16,3 +16,4 @@
   - [Example: optic chiasm](./notebooks/optic_chiasm)
 - [Parallel Excecution with MPI](./ParallelExecution)
 - [API documentation](https://3d-pli.github.io/fastpli/)
+- [Additional notes](./Additional)
