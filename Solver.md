@@ -1,78 +1,30 @@
-# Solver
+# Collision free nerve fiber models
 
-## Tutorial
+## Introduction
 
-- [Solver](./notebooks/solver)
-- [Jupyter notebook](https://github.com/3d-pli/fastpli/blob/master/examples/solver.ipynb)
-
-## Non colliding fiber models
+<img align="right" src="images/solver_0_cropped.gif" alt="fiber" width="250">
 
 An important component of nerve fibers is that they are 3d objects.
 Therefore, they should not overlap each other.
 To achieve this, an [algorithm](https://arxiv.org/abs/1901.10284) was developed based on collision checking of conical objects, i.e. two contiguous points of a fiber.
 
-The class `solver` checks a given fiber model for collisions and resolves these collisions iteratively by small displacements.
-
+The class `fastpli.model.Solver` checks a given fiber model for collisions and resolves these collisions iteratively by small displacements.
 To account for the flexibility of fibers, they are continuously divided into segments. These segments are modeled geometrically as cones.
-
-A parallel implementation of an octree is used to run the collision detection algorithm between these cones.
-
-## Examples
-
-### Curved bundle
-
-Preparing Models and defining bounding conditions
-The fiber bundles are prepared as shown in the [sandbox](./Sandbox) explained. Additionally each fiber will get a random radius.
-
-The solver algorithm splits each fiber into almost equal fiber segments allowing to separate the model more naturally.
 The mean length of this segments is controlled via `solver.obj_mean_length`.
 Since the fiber segments will move in each step of the algorithm, the curvature of the fibers can increase quite fast.
 To limit this a maximal curvature radii of the fibers can be set via solver.obj_min_radius.
 This means that a "circle" of point `p_i-1`, `p_i` and `p_i+1` is limited by a lower value.
 Is the value exceeded, the involved fiber segments are corrected slightly.
-
 If all conditions are fulfilled, the output is marked as solved and the model can be used for further processing.
 
-```python
-import fastpli.model.solver
-import fastpli.model.sandbox
-import fastpli.io
-import numpy as np
+A parallel CPU implementation of an octree is used to run the collision detection algorithm between these cones.
 
-phi = np.linspace(0, 1 / 2 * np.pi, 16)
-fiber_bundle_trj = 200 * np.array([np.cos(phi), np.sin(phi), 0 * phi]).T
-population = fastpli.model.sandbox.seeds.triangular_circle(20, 5)
-fiber_radii = np.random.uniform(2.0, 10.0, population.shape[0])
-fiber_bundle = fastpli.model.sandbox.build.bundle(fiber_bundle_trj,
-                                                population, fiber_radii)
+## Visualization
 
-solver = fastpli.model.solver.Solver()
-solver.fiber_bundles = [fiber_bundle]
+This module provides a method to allow for simplistic 3d rendering.
+It is written in C++ and OpenGL 2.
 
-# run solver
-for i in range(1000):
-    solved = solver.step()
-    solver.draw_scene()
-    if solved:
-        break
-
-solver.close_scene()
-```
-
-The `Solver` class allows to render the current state with `solver.draw_scene()`. Any fiber segment will be coloured in gray. Colliding fiber segments are highlighted in red.
-
-The result looks like:
-
-![solver curved example](images/solver_0_cropped.gif)
-
-The resulting configuration can be save in a .dat file or .h5 (HDF5) file wich is supported via this toolbox.
-
-```python
-fastpli.io.fiber_bundles.save('curved.dat',
-                              solver.fiber_bundles)
-```
-
-### Crossing Bundle
+As an example we will look at the followiing code, which provides two perpenticular crossing fiber bundle
 
 ```python
 import fastpli.model.solver
@@ -115,7 +67,7 @@ fastpli.io.fiber_bundles.save('crossing.dat',
 
 ![solver crossing example](images/solver_1_cropped.gif)
 
-## Additional Parameters/Functions
+## Parameters
 
 | parameter                | meaning                                                               | recommendation                                                                      |
 | ------------------------ | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
