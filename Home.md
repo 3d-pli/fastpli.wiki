@@ -12,11 +12,15 @@ _  __/ / /_/ /_(__  )/ /_ _  ____/_  /____/ /
 
 The [Fiber Architecture Simulation Toolbox for PLI (fastpli)](https://github.com/3d-pli/fastpli) is a toolbox for [polarized light imaging (PLI)](https://www.fz-juelich.de/inm/inm-1/EN/Forschung/Fibre%20Architecture/Fibre%20Architecture_node.html) with three main purposes:
 
+<img align="right" src="images/fiber.png" alt="fiber" width="125">
+
 - [`Sandbox` - designing of nerve fiber models](./Sandbox):
   The first module allow the user two build different type of nerve fiber bundles, and additionally allows them to will them with individual nerve fibers.
 
-  - [Additional information](./Sandbox)
+  - [Details](./Sandbox)
   - [Tutorial](./notebooks/sandbox)
+
+<img align="right" src="images/solver_1_cropped.gif" alt="fiber" width="125">
 
 - [`Solver` - generating collision free models](./Solver):
   The second module takes as input a configuration of nerve fibers and checks them for spatial collisions.
@@ -24,15 +28,18 @@ The [Fiber Architecture Simulation Toolbox for PLI (fastpli)](https://github.com
   The solver module implements a simple algorithm, which checks for collision and if it finds any, the colliding segments of the fibers are pushed slightly apart.
   This is repeated as long as all collisions are solved for.
 
-  - [Additional information](./Solver)
+  - [Details](./Solver)
   - [Tutorial](./notebooks/solver)
+
+<img align="right" src="images/optic_chiasm_10_0.png" alt="fiber" width="125">
 
 - [`Simulation` - simulation of 3D-Polarized Light Imaging](./Simulation):
   The simulation module allows to simulate 3D-Polarized Light Imaging (3D-PLI).
   It is a microscopic technique to allow to measure the polarisation change of light traveling through a brain section.
   Because of the birefringence property of the myelin sorounding the nerve fibers, the polarization state changes.
   This change allows to calculate the 3d orientation of the nerve fibers inside the brain section.
-  - [Additional information](./Simulation)
+
+  - [Details](./Simulation)
   - [Tutorial](./notebooks/simulation)
 
 ## Example

@@ -1,5 +1,7 @@
 # Nerve fiber models
 
+<img align=right src="images/fiber.png" alt="fiber" width="300">
+
 Nerve fibers connect different nerve cells in the brain.
 They consist of an axon that is normally surrounded by myelin, a lipid insulating layer.
 
@@ -9,8 +11,6 @@ The last component corresponds to the radius at that point.
 This structure is embedded in its own class `fastpli.objects.Fiber`.
 
 - `fiber = fastpli.objects.Fiber([[x0, y0, z0, r0], [x1, y1, z1, r1], ...,]))`
-
-<img src="images/fiber.png" alt="fiber" width="420">
 
 A `fiber bundle` consisting of multiple nerve fibers moving side by side is constructed as a `list` of `fibers` embedded inside the class `fastpli.objects.FiberBundle`:
 

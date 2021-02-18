@@ -1,6 +1,12 @@
 # Simpli
 
-## Tutorial
+## Overview
+
+- [Tissue Generation](./Simulation/#tissue-generation)
+- [Light Simulation](#simulation)
+- [Pipeline](./Simulation/#pipeline)
+
+### Tutorial
 
 - [Solver](./notebooks/simulation)
 - [Jupyter notebook](https://github.com/3d-pli/fastpli/blob/master/examples/simulation.ipynb)
@@ -38,7 +44,7 @@ Tilting views can be defined by an tilting angle theta and phi.
 
 This simulated measurements can finally be analysed for the resulting so called direction, inclination and t_rel values.
 
-## Simpli - pipeline
+## Pipeline
 
 Everything above mentioned is built into a pipeline. Only the parameters has to be handlet.
 One could also use the different methods seperatly allowing for more control.
