@@ -37,11 +37,11 @@ The [Fiber Architecture Simulation Toolbox for PLI (fastpli)](https://github.com
 
 ## Example
 
-As an example a model of the optic chiasm is presented.
-This structure in the brain allows nerve fibers from the eyes to cross each other allowing them to connect to the opposit side of the brain.
-Additionally a certain fraction stays on the same brain hamisphere.
+As an example, a simple model of the optic chiasm is presented.
+This structure in the brain allows nerve fibers from the eyes to cross each other and connect to the opposite side of the brain.
+In addition, a certain portion remains on the same side of the brain.
 
-- [The optic chiasm](./notebooks/optic_chiasm)
+- [Tutorial](./notebooks/optic_chiasm)
 
 ![png](notebooks/optic_chiasm_files/optic_chiasm_17_1.png)
 ![png](notebooks/optic_chiasm_files/optic_chiasm_18_0.png)
