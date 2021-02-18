@@ -134,9 +134,7 @@ The resulting images can now be visualized
 
 ### Note
 
-All datasets containing spacial information (images, tissue, optical axis) are orded in x-y-z. Since Matplotlib and mostly other visualization libraries or image datasets expect a order of y-x, we have to swap the first two axis first.
-
-Also it is recommendet to use the interpolation method `nearest`.
+All datasets containing spacial information (images, tissue, optical axis) are orded in x-y-z. Since Matplotlib and mostly other visualization libraries or image datasets expect a order of y-x, we have to swap the first two axis first. Additionally we also have to set the origin to 'lower'. Also it is recommendet to use the interpolation method 'nearest'.
 
 
 ```python
@@ -170,7 +168,7 @@ axs[3].set_title('fom')
 plt.show()
 
 fig, axs = plt.subplots(1,1, figsize=(1,1))
-plt.imshow(np.swapaxes(fastpli.analysis.images.hsv_black_sphere(), 0, 1))
+plt.imshow(np.swapaxes(fastpli.analysis.images.hsv_black_sphere(), 0, 1), origin='lower')
 plt.axis('off')
 plt.show()
 ```
