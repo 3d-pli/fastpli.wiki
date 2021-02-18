@@ -63,8 +63,9 @@ This is useful for e.g. multiple myelin layers.
 | <img src="images/fiber_layer_0.svg" alt="outer layer" width="150" height="150"> | <img src="images/fiber_layer_1.svg" alt="two layers" width="150" height="150"> | <img src="images/fiber_layer_2.svg" alt="multiple layers" width="150" height="150"> |
 | `[[(1.0, ...)]]`                                                                | `[[(0.6, ...),(1.0, ...)]]`                                                    | `[[(0.6, ...),(0.7, ...),(0.8, ...),(0.85, ...),(0.95, ...),(1.0, ...)]]`           |
 
-<img src="images/fiber_layer_tissue.png" alt="multiple layers" width="300" height="300">
-<!-- ![](images/fiber_layer_tissue.png) -->
+![](images/fiber_layer_tissue.png)
+
+_Left: mean image along z-axis of tissue. Right: middle section of tissue. 4 layers are visible._
 
 ## Class operations
 

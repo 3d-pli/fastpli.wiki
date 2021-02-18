@@ -15,23 +15,25 @@ pool = mp.Pool(2)
 np.random.seed(42)
 
 # two crossing main bundle
+
+fr = 10
 t = np.linspace(0, 2 * np.pi, 42)
 fb = np.array([t * 50, 20 * np.sin(t), 0 * t]).T
 
 # interpolate left and right bundle for smoother
-population = fastpli.model.sandbox.seeds.triangular_circle(150, 5)
-fiber_radii = np.random.uniform(0.5, 5, population.shape[0])
+population = fastpli.model.sandbox.seeds.triangular_circle(5 * fr, 1 * fr)
+fiber_radii = np.random.uniform(0.5 * fr, 2 * fr, population.shape[0])
 ffb = fastpli.model.sandbox.build.bundle(fb, population, fiber_radii)
 
 # Solving
 solver = fastpli.model.solver.Solver()
 solver.fiber_bundles = ffb
-solver.obj_min_radius = 20
-solver.obj_mean_length = 10
+solver.obj_min_radius = 2 * fr
+solver.obj_mean_length = 2 * fr
 solver.omp_num_threads = 2
 
 solver.apply_boundary_conditions()
-ffb = ffb.cut(([0, -150, -10], [300, 150, 10]))
+ffb = ffb.cut(([0, -150, -150], [300, 150, 150]))
 
 fbs = solver.fiber_bundles
 for fb in fbs:
@@ -43,20 +45,23 @@ for i in range(1000):
     solved = solver.step()
     if i % 10 == 0:
         solver.draw_scene()
-        solver.fiber_bundles = solver.fiber_bundles.cut(([0, -150,
-                                                          -10], [300, 150, 10]))
+        solver.fiber_bundles = solver.fiber_bundles.cut(
+            ([0, -150, -150], [300, 150, 150]))
     if solved:
         break
 solver.draw_scene()
 # time.sleep(4.2)
 solver.close_scene()
 
+fbb = solver.fiber_bundles
+ffb = ffb.rotate(fastpli.tools.rotation.y(np.deg2rad(1)), [25 * t[-1], 0, 0])
+
 # Simulation: generate discretised volume
 simpli = fastpli.simulation.Simpli()
 simpli.omp_num_threads = 2
-simpli.voxel_size = 0.1  # in micro meter
-simpli.set_voi([50, -100, -1], [250, 100, 1])  # in micro meter
-simpli.fiber_bundles = solver.fiber_bundles
+simpli.voxel_size = 0.2  # in micro meter
+simpli.set_voi([50, -100, -10], [250, 100, 10])  # in micro meter
+simpli.fiber_bundles = fbb
 simpli.fiber_bundles.layers = [[(0.4, 0, 5, 'b'), (0.6, -0.001, 5, 'p'),
                                 (0.8, -0.001, 5, 'p'), (1.0, -0.001, 5, 'p')]
                               ] * len(simpli.fiber_bundles)
@@ -64,9 +69,14 @@ print('Memory:', str(round(simpli.memory_usage('MB'), 2)) + ' MB')
 
 tissue, optical_axis, tissue_properties = simpli.generate_tissue()
 
-plt.imshow(tissue[:, :, tissue.shape[-1] // 2].T)
-plt.axis("off")
+fig, axs = plt.subplots(1, 2, figsize=(5, 2.5))
+axs[0].imshow(np.mean(np.swapaxes(tissue, 0, 1), -1))
+axs[0].axis("off")
+axs[1].imshow(tissue[:, :, tissue.shape[-1] // 2].T)
+axs[1].axis("off")
+fig.tight_layout()
 plt.savefig("images/fiber_layer_tissue.png")
+# plt.show()
 
 # # Simulation: measurment
 # simpli.filter_rotations = np.deg2rad([0, 30, 60, 90, 120, 150])
