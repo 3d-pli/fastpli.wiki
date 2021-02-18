@@ -64,12 +64,12 @@ Two crossing fiber bundle (x and y) are prepaiered in this manor.
 
 ### Note
 
-> - Take note that matplotlib does not check z-buffering. Therefore each new plotted line is on top of the lines before.
->   That why the second fiber bundle (red) seems to be on top of the first one (blue).
+- Take note that matplotlib does not check z-buffering. Therefore each new plotted line is on top of the lines before.
+  That why the second fiber bundle (red) seems to be on top of the first one (blue).
 
-> - Also not be showing here.
->   The solver class provides an OpenGL visualization tool `solver.draw_scene()` which is not shown in this notebook since.
->   The example file `examples/solver.py` and [wiki](https://github.com/3d-pli/fastpli/wiki/Solver) shows its capabilities.
+- Also not be showing here.
+  The solver class provides an OpenGL visualization tool `solver.draw_scene()` which is not shown in this notebook since.
+  The example file `examples/solver.py` and [wiki](https://github.com/3d-pli/fastpli/wiki/Solver) shows its capabilities.
 
 ```python
 solver = fastpli.model.solver.Solver()
@@ -172,13 +172,7 @@ plt.show()
 
 ```
 
-    (2, 4)
-    (9, 4)
-
 ![png](solver_files/solver_10_1.png)
-
-    solved: 944, 957/0
-
 ![png](solver_files/solver_10_3.png)
 
 ## Orientation histogram
@@ -219,7 +213,3 @@ plt.show()
 ```
 
 ![png](solver_files/solver_12_0.png)
-
-```python
-
-```

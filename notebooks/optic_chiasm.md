@@ -92,8 +92,8 @@ Therefore we use the `Solver` to help us.
 > See `examples/optic_chiasm.py` for this.
 > To have a animated view, we use IPython's display function
 
-Also be carefull with the number of fibers and fiber segments (i. e. obj_mean_length).
-Depending on the configurations, the computational complexity can increase by `O(n_segments^2)`
+> Also be carefull with the number of fibers and fiber segments (i. e. obj_mean_length).
+> Depending on the configurations, the computational complexity can increase by `O(n_segments^2)`
 
 ```python
 from IPython import display
@@ -187,13 +187,6 @@ fom = fastpli.analysis.images.fom_hsv_black(rofl_direction, rofl_incl)
     Tilt: theta=5.5, phi=180.0
     Tilt: theta=5.5, phi=270.0
 
-### Note
-
-> All datasets containing spacial information (images, tissue, optical axis) are orded in x-y-z.
-> Since Matplotlib and mostly other visualization libraries or image datasets expect a order of y-x, we have to swap the first two axis first.
-> Additionally we also have to set the origin to 'lower'.
-> Also it is recommendet to use the interpolation method 'nearest'.
-
 ```python
 fig, axs = plt.subplots(1,3, sharey=True, figsize=(15,5))
 axs[0].imshow(transmittance.T, origin='lower', interpolation='nearest')
@@ -206,7 +199,7 @@ axs[2].set_title('retardation')
 
     Text(0.5, 1.0, 'retardation')
 
-![png](optic_chiasm_files/optic_chiasm_18_1.png)
+![png](optic_chiasm_files/optic_chiasm_17_1.png)
 
 ```python
 fig, axs = plt.subplots(1,4, sharey=True, figsize=(20,5))
@@ -221,12 +214,12 @@ axs[3].set_title('fom')
 plt.show()
 
 fig, axs = plt.subplots(1,1, figsize=(1,1))
-plt.imshow(np.swapaxes(fastpli.analysis.images.hsv_black_sphere(), 0, 1), origin='lower')
+plt.imshow(np.swapaxes(fastpli.analysis.images.hsv_black_sphere(), 0, 1))
 plt.axis('off')
 ```
 
-![png](optic_chiasm_files/optic_chiasm_19_0.png)
+![png](optic_chiasm_files/optic_chiasm_18_0.png)
 
-    (-0.5, 127.5, -0.5, 127.5)
+    (-0.5, 127.5, 127.5, -0.5)
 
-![png](optic_chiasm_files/optic_chiasm_19_2.png)
+![png](optic_chiasm_files/optic_chiasm_18_2.png)

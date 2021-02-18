@@ -119,7 +119,8 @@ The resulting images can now be visualized
 
 ### Note
 
-> All datasets containing spacial information (images, tissue, optical axis) are orded in x-y-z. Since Matplotlib and mostly other visualization libraries or image datasets expect a order of y-x, we have to swap the first two axis first. Additionally we also have to set the origin to 'lower'. Also it is recommendet to use the interpolation method 'nearest'.
+> All datasets containing spacial information (images, tissue, optical axis) are orded in x-y-z. Since Matplotlib and mostly other visualization libraries or image datasets expect a order of y-x, we have to swap the first two axis first.
+> Also it is recommendet to use the interpolation method `nearest`.
 
 ```python
 fig, axs = plt.subplots(1,3, sharey=True, figsize=(15,5))
@@ -155,7 +156,3 @@ plt.show()
 ![png](simulation_files/simulation_19_0.png)
 
 ![png](simulation_files/simulation_19_1.png)
-
-```python
-
-```
