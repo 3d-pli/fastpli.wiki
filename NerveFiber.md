@@ -67,46 +67,53 @@ This is useful for e.g. multiple myelin layers.
 
 _Left: mean image along z-axis of tissue. Right: middle section of tissue. 4 layers are visible._
 
-## Class operations
+## Methods
 
 Different kinds of operations are available to allow for easy manipulations.
 All operations are available for `fiber`, `fiber_bundle` and `fiber_bundles` structures.
 
-All member functions are listed in the [Module documentation](https://3d-pli.github.io/fastpli/).
+`[]`: indexing, `.scale()`, `.rotate()` and `.translate()` are documentet in the [API](https://3d-pli.github.io/fastpli/_autosummary/fastpli.objects.fibers.html#module-fastpli.objects.fibers).
 
-### indexing
+## Dataformat
 
-Each class object allows to be indexed down to the numpy array:
+`fastpli.io.fiber_bundle` provides a `save` and a `load` routine.
+Both routines allow to load/read `.h5` files ([HDF5]()) or `.dat` files (text files).
 
-```python
-fiber_bundles[0][0][:]
-#                   ^fiber array
-#                ^fiber
-#             ^fiber_bundle
-```
+### `.h5`
 
-### scaling
+HDF5 is a container file format which allows to save different types of data inside a folder like structured ...
+`h5py` is used to ... the ...
+The fiber_bundles structure inside the hdf5 container is as follows:
 
 ```python
-scaled_fiber_bundles = fastpli.objects.fiber_bundles.scale(fiber_bundles, scale, mode='all')
+h5f[f'/{fiber_bundle_id}/{fiber_id}'] = (nx4)-np.ndarray
 ```
 
-The `scale` value defines the factor by which the fiber_bundles will be scaled.
-The mode defines which if the `points`, the `radii` or `all` parameters will be scaled.
+The `fiber_bundle_id` corresponds to the list elements inside the `FiberBundles` class.
+The fiber_id as that of the `Fiber` position inside the `FiberBundle` class.
 
-### rotation
+### `.dat`
 
-```python
-rotated_fiber_bundles = fastpli.objects.fiber_bundles.rotate(fiber_bundles, rot, offset)
+The `.dat` file is essential a text file which contains the positions and radii as asci values with spaces in between them.
+Each line corresponts to an additional point and radius.
+An empty line indicates the beginning of a new fiber
+Two empty lines indicates the beginning of a fiber bundle.
+Empty fiber bundles are not supported, therefore the information will be missed when saved and reloaded.
+
+```shell
+x0 y0 z0 r0
+x1 y1 z1 r1
+...
+xi-1 yi-1 zi-1 ri-1
+                        <--- single empty line indicates next fiber
+x0 y0 z0 r0
+x1 y1 z1 r1
+...
+xj-1 yj-1 zj-1 rj-1
+
+                        <--- two empty lines indicate next fiber bundle
+x0 y0 z0 r0
+x1 y1 z1 r1
+...
+xk-1 yk-1 zk-1 rk-1
 ```
-
-The `rot` argument i a `(3,3)np.array` describing the rotation matrix.
-Additionally a `offset` can be passed as an `(3)-np.array` defining the point of rotation.
-
-### translation
-
-```python
-translated_fiber_bundles = fastpli.objects.fiber_bundles.translate(fiber_bundles, offset)
-```
-
-The `(3)-np.array` `offset` parameter describes how much all points should be translated.

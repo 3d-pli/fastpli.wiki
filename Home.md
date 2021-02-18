@@ -14,10 +14,10 @@ The [Fiber Architecture Simulation Toolbox for PLI (fastpli)](https://github.com
 
 <img align="right" src="images/fiber.png" alt="fiber" width="125">
 
-- [`Sandbox` - designing of nerve fiber models](./Sandbox):
+- [`Sandbox` - designing of nerve fiber models](./NerveFiber):
   The first module allow the user two build different type of nerve fiber bundles, and additionally allows them to will them with individual nerve fibers.
 
-  - [Details](./Sandbox)
+  - [Details](./NerveFiber)
   - [Tutorial](./notebooks/sandbox)
 
 <img align="right" src="images/solver_1_cropped.gif" alt="fiber" width="125">
