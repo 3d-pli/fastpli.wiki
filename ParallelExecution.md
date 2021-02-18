@@ -4,9 +4,9 @@ Curently only the simulation class `Simpli` supports MPI.
 
 ### Note
 
-The mpi pipeline is currently only recommended for multi node systems like on the infrustruce on supercomputers.
-it is currently in an experimental stage.
-The parallel algorithms of this toolbox were developed on the Jülich supercomputer [JURECA](https://www.fz-juelich.de/ias/jsc/EN/Expertise/Supercomputers/JURECA/JURECA_node.html).
+> The mpi pipeline is currently only recommended for multi node systems like on the infrustruce on supercomputers.
+> it is currently in an experimental stage.
+> The parallel algorithms of this toolbox were developed on the Jülich supercomputer [JURECA](https://www.fz-juelich.de/ias/jsc/EN/Expertise/Supercomputers/JURECA/JURECA_node.html).
 
 ## Volume generation
 

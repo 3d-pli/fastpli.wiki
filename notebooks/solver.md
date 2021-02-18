@@ -16,7 +16,6 @@ A parallel implementation of an octree is used to run the collision detection al
 
 First, we prepair all necesarry modules and defining a function to euqalice all three axis of an 3d plot.
 
-
 ```python
 import fastpli.model.solver
 import fastpli.model.sandbox
@@ -64,15 +63,13 @@ Additionally each fiber will get a random radius.
 Two crossing fiber bundle (x and y) are prepaiered in this manor.
 
 ### Note
-- Take note that matplotlib does not check z-buffering. Therefore each new plotted line is on top of the lines before.
-That why the second fiber bundle (red) seems to be on top of the first one (blue).
 
-- Also not be showing here.
-The solver class provides an OpenGL visualization tool `solver.draw_scene()` which is not shown in this notebook since.
-The example file `examples/solver.py` and [wiki](https://github.com/3d-pli/fastpli/wiki/Solver) shows its capabilities.
+> - Take note that matplotlib does not check z-buffering. Therefore each new plotted line is on top of the lines before.
+>   That why the second fiber bundle (red) seems to be on top of the first one (blue).
 
-
-
+> - Also not be showing here.
+>   The solver class provides an OpenGL visualization tool `solver.draw_scene()` which is not shown in this notebook since.
+>   The example file `examples/solver.py` and [wiki](https://github.com/3d-pli/fastpli/wiki/Solver) shows its capabilities.
 
 ```python
 solver = fastpli.model.solver.Solver()
@@ -96,11 +93,7 @@ plot_fiber_bundles(fiber_bundles, ['b', 'r'])
 plt.show()
 ```
 
-
-    
 ![png](solver_files/solver_4_0.png)
-    
-
 
 ## Running solver
 
@@ -112,7 +105,6 @@ This means that a "circle" of point `p_i-1, p_i` and `p_i+1` is limited by a low
 Is the value exceeded, the betroffende fiber segments are corrected slightly.
 
 If all conditions are fullfiled, the output is marked as solved and the model can be used for further processing.
-
 
 ```python
 # run solver
@@ -134,17 +126,11 @@ plt.show()
 
     solved: 963, 775/0
 
-
-
-    
 ![png](solver_files/solver_6_1.png)
-    
-
 
 ## Saving
 
 The resulting configuration can be save in a `.dat` file or `.h5` (HDF5) file wich is supported via this toolbox.
-
 
 ```python
 fastpli.io.fiber_bundles.save('output.dat', solver.fiber_bundles, mode='w')
@@ -152,9 +138,8 @@ fastpli.io.fiber_bundles.save('output.dat', solver.fiber_bundles, mode='w')
 
 ## Additiona manipulations
 
-A trick to allow for more randomness is to apply more varrity to the fiber models at the beginning of the solver alrogithm. 
+A trick to allow for more randomness is to apply more varrity to the fiber models at the beginning of the solver alrogithm.
 However since the boundry conditions i. e. curviture and mean fiber segment length is usually not set when initializing the models, one can apply the boundry conditions to the currently set models inside the solver object.And can then be afterward manipulated
-
 
 ```python
 # run solver
@@ -190,24 +175,13 @@ plt.show()
     (2, 4)
     (9, 4)
 
-
-
-    
 ![png](solver_files/solver_10_1.png)
-    
-
 
     solved: 944, 957/0
 
-
-
-    
 ![png](solver_files/solver_10_3.png)
-    
-
 
 ## Orientation histogram
-
 
 ```python
 import fastpli.analysis
@@ -230,7 +204,7 @@ _, _, _, pcs[1] = fastpli.analysis.orientation.histogram(phi,
                                                      ax=axs[1],
                                                      n_phi=60,
                                                      n_theta=30,
-                                                     weight_area=False)                                                     
+                                                     weight_area=False)
 
 for ax, pc in zip(axs, pcs):
     cbar = plt.colorbar(pc, ax=ax)
@@ -244,12 +218,7 @@ for ax, pc in zip(axs, pcs):
 plt.show()
 ```
 
-
-    
 ![png](solver_files/solver_12_0.png)
-    
-
-
 
 ```python
 

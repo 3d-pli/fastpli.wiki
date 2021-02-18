@@ -24,6 +24,11 @@ A parallel CPU implementation of an octree is used to run the collision detectio
 This module provides a method to allow for simplistic 3d rendering.
 It is written in C++ and OpenGL 2.
 
+### Note
+
+> The visualization toolbox is only enebled if the OpenGL library is found at the compilation process.
+> The visualization should not be used in a jupyter notebook, since there are unresolved issues for the reinitialization process with _GLUT_.
+
 As an example we will look at the followiing code, which provides two perpenticular crossing fiber bundle
 
 ```python
@@ -55,14 +60,11 @@ solver.obj_mean_length = 30
 for i in range(1000):
     solved = solver.step()
     if i % 5 == 0:
-        solver.draw_scene()
+        solver.draw_scene()   # <----- render scene each 5 steps
     if solved:
         break
 
-solver.close_scene()
-
-fastpli.io.fiber_bundles.save('crossing.dat',
-                              solver.fiber_bundles)
+solver.close_scene() # <----- close window
 ```
 
 ![solver crossing example](images/solver_1_cropped.gif)

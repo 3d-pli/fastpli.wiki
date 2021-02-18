@@ -4,9 +4,9 @@ The [optic chiasm](https://en.wikipedia.org/wiki/Optic_chiasm) is a structure in
 However not all of the fiber cross the structure.
 Depending on the species, a fraction of the nerve fibers stay on the same hemisphere.
 
-## Note
+### Note
 
-The here choosen fibers radii and their layer parameters are not realistic. They are just for a fast computation.
+> The here choosen fibers radii and their layer parameters are not realistic. They are just for a fast computation.
 
 ## General imports
 
@@ -87,10 +87,10 @@ Therefore we use the `Solver` to help us.
 
 ### Note
 
-The `Solver` class provides a `Solver.draw_scene()` method.
-However you should not use this in a jupyter notebook, since its current design does not allow a second initialization of the underlying _OpenGL_ structure.
-See `examples/optic_chiasm.py` for this.
-To have a animated view, we use IPython's display function
+> The `Solver` class provides a `Solver.draw_scene()` method.
+> However you should not use this in a jupyter notebook, since its current design does not allow a second initialization of the underlying _OpenGL_ structure.
+> See `examples/optic_chiasm.py` for this.
+> To have a animated view, we use IPython's display function
 
 Also be carefull with the number of fibers and fiber segments (i. e. obj_mean_length).
 Depending on the configurations, the computational complexity can increase by `O(n_segments^2)`
@@ -128,8 +128,8 @@ We cut out a brain section of 4000x4000x100 µm^3.
 
 ### Note
 
-The simulation takes quite a lot of memory. It's size increases with `O(n_x*n_y*n_z)`.
-The `Simpli.memory_usage()` method gives you a hint how much memory is needed.
+> The simulation takes quite a lot of memory. It's size increases with `O(n_x*n_y*n_z)`.
+> The `Simpli.memory_usage()` method gives you a hint how much memory is needed.
 
 ```python
 simpli = fastpli.simulation.Simpli()
@@ -189,7 +189,10 @@ fom = fastpli.analysis.images.fom_hsv_black(rofl_direction, rofl_incl)
 
 ### Note
 
-All datasets containing spacial information (images, tissue, optical axis) are orded in x-y-z. Since Matplotlib and mostly other visualization libraries or image datasets expect a order of y-x, we have to swap the first two axis first. Additionally we also have to set the origin to 'lower'. Also it is recommendet to use the interpolation method 'nearest'.
+> All datasets containing spacial information (images, tissue, optical axis) are orded in x-y-z.
+> Since Matplotlib and mostly other visualization libraries or image datasets expect a order of y-x, we have to swap the first two axis first.
+> Additionally we also have to set the origin to 'lower'.
+> Also it is recommendet to use the interpolation method 'nearest'.
 
 ```python
 fig, axs = plt.subplots(1,3, sharey=True, figsize=(15,5))
