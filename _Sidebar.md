@@ -5,7 +5,7 @@
   - [Data structure](./NerveFiber/#dataformat)
 - [Collision free models](./Solver)
   - [Algorithm](./Solver)
-  - [Visualization](./Visualization)
+  - [Visualization](./Solver/#visualization)
 - [Simulation of 3D-PLI](./3D-PLI)
   - [3D-PLI](./3D-PLI)
   - [Simulation](./Simulation)
