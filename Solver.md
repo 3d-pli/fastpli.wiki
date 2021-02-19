@@ -17,6 +17,10 @@ This means that a "circle" of point `p_i-1`, `p_i` and `p_i+1` is limited by a l
 Is the value exceeded, the involved fiber segments are corrected slightly.
 If all conditions are fulfilled, the output is marked as solved and the model can be used for further processing.
 
+![](./images/algorithem.png)
+
+_a) fibers, b) 3d representation , c) calculate minimal distance between segments, d) If collision is detected, move segments apart with respect of the minimal distance vector, e) combine/split fiber segments which are to small/long, f) check curvature of the models._
+
 A parallel CPU implementation of an octree is used to run the collision detection algorithm between these cones.
 
 ## Visualization

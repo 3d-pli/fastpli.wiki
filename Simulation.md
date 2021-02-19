@@ -18,8 +18,8 @@ This toolbox developed the algorithm further to be more efficient, scalable and 
 
 Simpli is split in two consecutive parts. The first part generates a discretised representation of the fiber model inside the to be analysed tissue section. The second parts uses this dataset to calculate the light tissue interaction and therefore the resulting images.
 
-[![Simulation Methods](https://www.fz-juelich.de/SharedDocs/Bilder/INM/INM-1/EN/Faserbahnarchitektur/Fig1.png?__blob=poster)](https://www.fz-juelich.de/inm/inm-1/DE/Forschung/Faserbahnarchitektur/Theorie%20und%20Simulation/Theorie%20&%20Simulation_node.html)
-_Copyright: Adapted from Menzel et al., Lecture Notes in Computer Science 10087, 73-85 (2016).\_left: modelling. center: discreticed 3d grid of tissue model. right: electrodynamic simulation (not included in fastpli, see [here](https://www.fz-juelich.de/inm/inm-1/DE/Forschung/Faserbahnarchitektur/Theorie%20und%20Simulation/Theorie%20&%20Simulation_node.html))_
+![Simulation Methods](./images/3D_PLI_simPLI.png)
+_left: 3D-PLI setup, middle: nerve fiber model, right: discreticied tissue repesentation. The green arrow indicates one light vector, which inteacts with the red birefingend myelin voxel. The interaction is calculated by multiplying the light vector with the Müller-Mattrices M_i wich descibes the tissue at voxel position._
 
 ## Tissue generation
 

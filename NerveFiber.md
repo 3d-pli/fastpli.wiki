@@ -1,9 +1,13 @@
 # Nerve fiber models
 
-<img align=right src="images/fiber.png" alt="fiber" width="300">
-
 Nerve fibers connect different nerve cells in the brain.
 They consist of an axon that is normally surrounded by myelin, a lipid insulating layer.
+
+![](./images/NerveFiberStructure.png)
+
+_a) Nerve cell with myelinated axon, b) cross section of axon with myelin layers, c) lipid structure of myelin_
+
+<img align=right src="images/fiber.png" alt="fiber" width="300">
 
 To model these _tubic_ structures, fastPLI uses a `(n,4)-np.array`.
 The first three components correspond to a point in 3d space.
