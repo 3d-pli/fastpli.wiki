@@ -8,7 +8,7 @@
 
 ### Tutorial
 
-- [Solver](./notebooks/simulation)
+- [Solver](./notebooks/notebook-simulation)
 - [Jupyter notebook](https://github.com/3d-pli/fastpli/blob/master/examples/simulation.ipynb)
 
 ## Introduction
@@ -54,14 +54,14 @@ The second method `.apply_rofl` evaluates the tilted views using the [ROFL algor
 The results are the values `direction`, `tilt` and `t_rel` (effective birefringent thickness).
 
 With these results the fiber orientation map (FOM) can be calculated.
-These can for example be visualized in the hsv-black space (see example below or [tutorial](./notebooks/simulation.md).
+These can for example be visualized in the hsv-black space (see example below or [tutorial](./notebooks/notebook-simulation.md).
 
 ## Pipeline
 
 All of the above is built into a pipeline.
 This automatically takes care of the whole process and returns all the desired analysis and intermediate results.
 You can also use the different methods separately for more control.
-See [tutorial](./notebooks/simulation.md) for more information.
+See [tutorial](./notebooks/notebook-simulation.md) for more information.
 
 ```python
 import numpy as np

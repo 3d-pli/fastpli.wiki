@@ -1,5 +1,9 @@
 # Sandbox - Tutorial
 
+### Note
+
+> Jupyter notebook version: [./examples/./sandbox.ipynb](https://github.com/3d-pli/fastpli/blob/master/examples/./sandbox.ipynb)
+
 ## Building a fiber bundle
 
 A [fiber bundle](https://github.com/3d-pli/fastpli/wiki/FiberModel) consit out of multiple individual nerve fibers.
@@ -17,7 +21,6 @@ First, we prepair all necesarry modules and defining a function to euqalice all 
 You can change the `magic ipython` line from `inline` to `qt`.
 This generate seperate windows allowing us also to rotate the resulting plots and therfore to investigate the 3d models from different views.
 Make sure you have `PyQt5` installed if you use it.
-
 
 ```python
 import numpy as np
@@ -51,11 +54,8 @@ def set_3d_axes_equal(ax):
 
 The idea is to build design first a macroscopic struces, i. e. nerve fiber bundles, which can then at a later step be filled with individual nerve fibers.
 
-
-
 We start by defining a fiber bundle as a trajectory of points (similar to fibers).
 As an example we start with use a helical form.
-
 
 ```python
 t = np.linspace(0, 4 * np.pi, 50, True)
@@ -73,11 +73,7 @@ set_3d_axes_equal(ax)
 plt.show()
 ```
 
-
-    
 ![png](sandbox_files/sandbox_5_0.png)
-    
-
 
 ### seed points
 
@@ -92,7 +88,6 @@ Additionally one can actiavte the `center` option so that the seed points are ce
 
 The second method provides a circular shape instead of a rectangular.
 However it can also be achievd by using an additional function `crop_circle` which returns only seed points along the first two dimensions with the defined `radius` around the center.
-
 
 ```python
 seeds = sandbox.seeds.triangular_grid(width=42,
@@ -115,11 +110,7 @@ plt.plot(x, y)
 plt.show()
 ```
 
-
-    
 ![png](sandbox_files/sandbox_7_0.png)
-    
-
 
 ### Generating a fiber bundle from seed points
 
@@ -133,9 +124,7 @@ The radii `[:,3]` can change along the fiber trajectories `[:,0:3]` allowiing fo
 Now we have everything we need to build a fiber bundle from the desined trajectory and seed points.
 The function `bundle` provides this funcionallity.
 Additionally to the `traj` and `seeds` parameter the `radii` can be a single number if all fibers should have the same radii, or a list of numbers, if each fiber shell have a different radii.
-An additional `scale` parameter allows to scale the seed points along the trajectory e. g. allowing for a fanning. 
-
-
+An additional `scale` parameter allows to scale the seed points along the trajectory e. g. allowing for a fanning.
 
 ```python
 # populating fiber bundle
@@ -155,11 +144,7 @@ set_3d_axes_equal(ax)
 plt.show()
 ```
 
-
-    
 ![png](sandbox_files/sandbox_9_0.png)
-    
-
 
 ## Additional macroscopic structures
 
@@ -172,11 +157,11 @@ Radial shaped patterns can be quickly build with the following `cylinder` method
 A hollow cylinder is defined by a inner and outer radii `r_in` and `r_out`, along two points `p` and `q`.
 Additionally the cylinder can be also only partial along its radius by defining two angles `alpha` and `beta`.
 Again as for the `bundle` method, one needs seed points to defining a pattern.
-Filling this cylindrig shape can be performed by three differet `mode`s: 
+Filling this cylindrig shape can be performed by three differet `mode`s:
+
 - radial
 - circular
 - parallel
-
 
 ```python
 # plotting
@@ -204,21 +189,16 @@ for i, mode in enumerate(['radial', 'circular', 'parallel']):
 plt.show()
 ```
 
-
-    
 ![png](sandbox_files/sandbox_12_0.png)
-    
-
 
 ### Cubic shapes
 
 The next method allows placing fibers inside a cube with a use definde direction.
 The cube is definded by two 3d points `p` and `q`.
 The direction of the fibers inside the cube is defined by spherical angels `phi` and `theta`.
-Seed points again describe the pattern of fibers inside the cube. 
+Seed points again describe the pattern of fibers inside the cube.
 The seed points (rotated its xy-plane according to `phi` and `theta`) are places at point `q` and `q`.
 From the corresponding seed points are the starting and end point for each fiber.
-
 
 ```python
 # define cub corner points
@@ -246,14 +226,10 @@ for fiber in fiber_bundle:
     ax.plot(fiber[:, 0], fiber[:, 1], fiber[:, 2])
 plt.title('cubic shape')
 set_3d_axes_equal(ax)
-plt.show()                              
+plt.show()
 ```
 
-
-    
 ![png](sandbox_files/sandbox_14_0.png)
-    
-
 
 ## next
 

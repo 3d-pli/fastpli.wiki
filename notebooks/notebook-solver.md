@@ -1,5 +1,9 @@
 # Solver - Tutorial
 
+### Note
+
+> Jupyter notebook version: [./examples/./solver.ipynb](https://github.com/3d-pli/fastpli/blob/master/examples/./solver.ipynb)
+
 ## Non colliding fiber models
 
 An important component of nerve fibers is that they are 3d objects.
@@ -172,7 +176,13 @@ plt.show()
 
 ```
 
+    (2, 4)
+    (9, 4)
+
 ![png](solver_files/solver_10_1.png)
+
+    solved: 944, 957/0
+
 ![png](solver_files/solver_10_3.png)
 
 ## Orientation histogram

@@ -18,7 +18,7 @@ The [Fiber Architecture Simulation Toolbox for PLI (fastpli)](https://github.com
   The first module allows the user to create different types of nerve fiber bundles and additionally fill them with individual nerve fibers.
 
   - [Details](./NerveFiber)
-  - [Tutorial](./notebooks/sandbox)
+  - [Tutorial](./notebooks/notebook-sandbox)
 
 <img align="right" src="images/solver_1_cropped.gif" alt="fiber" width="125">
 
@@ -29,7 +29,7 @@ The [Fiber Architecture Simulation Toolbox for PLI (fastpli)](https://github.com
   This is repeated until all collisions are solved.
 
   - [Details](./Solver)
-  - [Tutorial](./notebooks/solver)
+  - [Tutorial](./notebooks/notebook-solver)
 
 <img align="right" src="images/optic_chiasm_10_0.png" alt="fiber" width="125">
 
@@ -40,7 +40,7 @@ The [Fiber Architecture Simulation Toolbox for PLI (fastpli)](https://github.com
   This change enables the calculation of the 3d orientation of the nerve fibers in the brain slice.
 
   - [Details](./Simulation)
-  - [Tutorial](./notebooks/simulation)
+  - [Tutorial](./notebooks/notebook-simulation)
 
 ## Example
 
@@ -48,7 +48,7 @@ As an example, a simplified model of the optic chiasm is presented.
 This structure in the brain allows nerve fibers from the eyes to cross each other and connect to the opposite side of the brain.
 In addition, a certain portion remains on the same side of the brain.
 
-- [Tutorial](./notebooks/optic_chiasm)
+- [Tutorial](./notebooks/notebook-optic_chiasm)
 
 ![png](notebooks/optic_chiasm_files/optic_chiasm_17_1.png)
 ![png](notebooks/optic_chiasm_files/optic_chiasm_18_0.png)
