@@ -2,7 +2,7 @@
 
 ### Note
 
-> Jupyter notebook version: [./examples/./optic_chiasm.ipynb](https://github.com/3d-pli/fastpli/blob/master/examples/./optic_chiasm.ipynb)
+> Jupyter notebook version: [./examples/optic_chiasm.ipynb](https://github.com/3d-pli/fastpli/blob/master/examples/optic_chiasm.ipynb)
 
 The [optic chiasm](https://en.wikipedia.org/wiki/Optic_chiasm) is a structure in the brain, where the two nerve fiber bundles from the eyes cross each other.
 However not all of the fiber cross the structure.
@@ -227,5 +227,7 @@ plt.axis('off')
 ```
 
 ![png](optic_chiasm_files/optic_chiasm_19_0.png)
+
+    (-0.5, 127.5, -0.5, 127.5)
 
 ![png](optic_chiasm_files/optic_chiasm_19_2.png)

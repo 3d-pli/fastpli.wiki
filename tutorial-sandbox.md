@@ -2,7 +2,7 @@
 
 ### Note
 
-> Jupyter notebook version: [./examples/./sandbox.ipynb](https://github.com/3d-pli/fastpli/blob/master/examples/./sandbox.ipynb)
+> Jupyter notebook version: [./examples/sandbox.ipynb](https://github.com/3d-pli/fastpli/blob/master/examples/sandbox.ipynb)
 
 ## Building a fiber bundle
 

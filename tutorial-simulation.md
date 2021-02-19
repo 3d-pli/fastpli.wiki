@@ -2,7 +2,7 @@
 
 ### Note
 
-> Jupyter notebook version: [./examples/./simulation.ipynb](https://github.com/3d-pli/fastpli/blob/master/examples/./simulation.ipynb)
+> Jupyter notebook version: [./examples/simulation.ipynb](https://github.com/3d-pli/fastpli/blob/master/examples/simulation.ipynb)
 
 3D-PLI allows to measure the orientation of nerve fibers in brain section. This document guides you threw the simulated measurementt process and analysis.
 

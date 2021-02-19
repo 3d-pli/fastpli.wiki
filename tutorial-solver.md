@@ -2,7 +2,7 @@
 
 ### Note
 
-> Jupyter notebook version: [./examples/./solver.ipynb](https://github.com/3d-pli/fastpli/blob/master/examples/./solver.ipynb)
+> Jupyter notebook version: [./examples/solver.ipynb](https://github.com/3d-pli/fastpli/blob/master/examples/solver.ipynb)
 
 ## Non colliding fiber models
 
