@@ -13,42 +13,55 @@
 
 ## Introduction
 
-[Simpli](https://doi.org/10.1016/j.neuroimage.2015.02.020) is an algorithm developed by our institute allowing simulations of PLI measurments.
-This toolbox developed the algorithm further to be more efficient, scalable and parallel.
+[Simpli](https://doi.org/10.1016/j.neuroimage.2015.02.020) is an algorithm developed by our institute that allows simulations of 3D PLI measurements.
+This toolbox further developed the algorithm to be more efficient, scalable, and parallel.
 
-Simpli is split in two consecutive parts. The first part generates a discretised representation of the fiber model inside the to be analysed tissue section. The second parts uses this dataset to calculate the light tissue interaction and therefore the resulting images.
+Simpli is divided into two successive parts.
+The first part generates a discretized representation of the fiber model within the tissue section to be analyzed.
+The second part uses this dataset to compute the light-tissue interaction and thus the resulting images.
 
 ![Simulation Methods](./images/3D_PLI_simPLI.png)
-_left: 3D-PLI setup, middle: nerve fiber model, right: discreticied tissue repesentation. The green arrow indicates one light vector, which inteacts with the red birefingend myelin voxel. The interaction is calculated by multiplying the light vector with the Müller-Mattrices M_i wich descibes the tissue at voxel position._
+
+_Left: 3D PLI setup, center: Nerve fiber model, Right: discretized tissue representation. The green arrow indicates a light vector interacting with the red birefringent optical axis from the myelin. The interaction is calculated by multiplying the light vector by the Mueller matrices M_i describing the tissue at the voxel position._
 
 ## Tissue generation
 
-To allow a fiber model to be simulated for 3D-PLI, a virtual discretized volume `tissue` and `optical_axis` has to be generated.
+In order for a fiber model to be simulated for 3D PLI, a virtual discretized volume `tissue` and `optical_axis` must be created.
 
-The `tissue` is a 3d array, which consist of individual labels, pointing to the corresponding `tissue_properties`. Each `fiber_bundle` will be represented along the background (0) with a index (1, 2, ..., n) \* `max_fiber_layer`. A fiber can consist out of multiple [layers](./Simulation/#definition-of-fiber-layers), which gets their own indices.
+The `tissue` is a 3d array consisting of individual labels pointing to the corresponding `tissue_properties`. Each `fiber_bundle` is represented along the background (0) with an index (1, 2, ..., n) \* `max_fiber_layer`. A fiber may consist of multiple [layers](./simulation/#definition-of-fiber-layers), each of which is given its own indices.
 
-The `optical_axis` is a 4d array, representing the 3d optical axis of the birefringence inside each voxel. The optical axis can be generated as a negative parallel (macroscopic model) or positive axial (microscopic) model.
+The `optical_axis` is a 4d array representing the 3d optical axis of birefringence within each voxel. The optical axis can be generated as a negative parallel (macroscopic model) `'p'` or positive axial (microscopic) `'r'` model.
 
 ## Simulation
 
-The simulation is run on the discreticed tissue grid.
-Each voxel at the bottom of the tissue (for a non tilting view) emmits a light ray.
-Each light ray interactes with the tissue with respect to the birefringece model.
-The interaction is calculated after the model of linear optics and the Müller-Matrix-Calculus.
-Finally the image is save inside an image array.
+The simulation is run on the discretized tissue grid.
+Each voxel at the bottom of the tissue (for a non-tilting view) emits a light beam.
+Each light beam interacts with the tissue with respect to the birefringence model.
+The interaction is calculated according to the linear optics model and the Mueller matrix calculus.
+Finally, the image is stored in an image array.
 
-This image array however has as many entries as the voxel size defines.
-To .. to a simulated measurements, the optical resampling process of the CDD-pixel and the noise has to be modeled.
+However, this image array has as many entries as the voxel size dictates.
+To obtain a simulated measurement, the optical resampling process of the CDD pixel and the noise must be modeled.
 
-Tilting views can be defined by an tilting angle theta and phi.
+Additional tilted views can be defined by a tilt angle theta and phi.
 
-This simulated measurements can finally be analysed for the resulting so called direction, inclination and t_rel values.
+## Analysis
+
+These simulated measurements can finally be evaluated with two different methods.
+The first method `.apply_epa` calculates the three modalities `transmittance`, `direction` and `delay`.
+
+The second method `.apply_rofl` evaluates the tilted views using the [ROFL algorithm](https://doi.org/10.3389/fnana.2018.00075).
+The results are the values `direction`, `tilt` and `t_rel` (effective birefringent thickness).
+
+With these results the fiber orientation map (FOM) can be calculated.
+These can for example be visualized in the hsv-black space (see example below or [tutorial](./notebooks/simulation.md).
 
 ## Pipeline
 
-Everything above mentioned is built into a pipeline. Only the parameters has to be handlet.
-One could also use the different methods seperatly allowing for more control.
-See tutorial for further informations.
+All of the above is built into a pipeline.
+This automatically takes care of the whole process and returns all the desired analysis and intermediate results.
+You can also use the different methods separately for more control.
+See [tutorial](./notebooks/simulation.md) for more information.
 
 ```python
 import numpy as np
@@ -87,7 +100,13 @@ with h5py.File('fastpli.example.h5', 'w') as h5f:
 
 ## Parameter
 
-Please read the published literature to the PLI [setup](https://dx.doi.org/10.3389%2Ffninf.2011.00034), [simulation](https://doi.org/10.1016/j.neuroimage.2015.02.020) and [tilting analysis](https://doi.org/10.3389/fnana.2018.00075) first.
+### Note
+
+> It is recommended to read the following literatur:
+>
+> - 3D-PLI <https://dx.doi.org/10.3389%2Ffninf.2011.00034>
+> - simulation <https://doi.org/10.1016/j.neuroimage.2015.02.020>
+> - tilting analysis <https://doi.org/10.3389/fnana.2018.00075>
 
 | parameter        | explanation                                                                                                                    |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -129,11 +148,14 @@ Please read the published literature to the PLI [setup](https://dx.doi.org/10.33
 
 ### Data structure
 
-All data are arrange in `x,y,z` order. This means for the discreticiesed `tissue` `x,y,z`, for it's `optical_axis` `x,y,z,t` with `t` from 0 to 2 for `x,y,z` component of the vector and for the simulation image stack `x,y,rho` with `rho` for the filter rotations.
+All data are arranged in the order `x,y,z`. This means for the discretized `tissue` `x,y,z`, for its `optical_axis` `x,y,z,t` with `t` from 0 to 2 for the `x,y,z` component of the vector and for the simulation image stack `x,y,rho` with `rho` for the filter rotations.
 
-This order means, that most image fewer transpose the data, because they expect image data in `y,x` order. Also most image viewer flip the y-axis because on the computer screen the coordinate system begins in the top left corner.
+### Note
 
-The [hdf5](https://www.h5py.org/) output file contains all simulated generated data as Numpy-Array. This data can be visualized e.g. with [fiji](https://imagej.net/Welcome) and the [hdf5-plugin](https://imagej.net/HDF5_Vibez). The internal data structure looks like:
+> This order means that most image viewers need the data transposed because they expect the image data in the order `y,x`.
+> Also, most image viewers flip the y-axis because on the computer screen the coordinate system starts in the upper left corner.
+
+The output file [hdf5](https://www.h5py.org/) contains all simulated generated data as a numpy array. This data can be visualized with e.g. [fiji](https://imagej.net/Welcome) and the [hdf5-plugin](https://imagej.net/HDF5_Vibez). The internal data structure looks like this:
 
 ```sh
 h5dump -n fastpli.example.simulation_pipeline.py.h5

@@ -1,26 +1,26 @@
 # Nerve fiber models
 
 Nerve fibers connect different nerve cells in the brain.
-They consist of an axon that is normally surrounded by myelin, a lipid insulating layer.
+They consist of an axon, which is typically surrounded by myelin, a lipid insulating layer.
 
-![](./images/NerveFiberStructure.png)
+<img src="images/NerveFiberStructure.png" alt="NerveFiberStructure" width="800">
 
 _a) Nerve cell with myelinated axon, b) cross section of axon with myelin layers, c) lipid structure of myelin_
 
 <img align=right src="images/fiber.png" alt="fiber" width="300">
 
-To model these _tubic_ structures, fastPLI uses a `(n,4)-np.array`.
+To model these _tube structures_, fastPLI uses a `(n,4)-np.array`.
 The first three components correspond to a point in 3d space.
 The last component corresponds to the radius at that point.
 This structure is embedded in its own class `fastpli.objects.Fiber`.
 
 - `fiber = fastpli.objects.Fiber([[x0, y0, z0, r0], [x1, y1, z1, r1], ...,]))`
 
-A `fiber bundle` consisting of multiple nerve fibers moving side by side is constructed as a `list` of `fibers` embedded inside the class `fastpli.objects.FiberBundle`:
+A fiber bundle consisting of multiple nerve fibers moving side by side is constructed as a `list` of `Fiber` embedded in the class `fastpli.objects.FiberBundle`:
 
 - `fiber_bundle = fastpli.objects.FiberBundle([fiber_0, fiber_1, ...])`
 
-The lost structure on top of this is the complete model, i. e. FiberBundles, which is again a list of `FiberBundle`:
+The last structure on top of it is the complete model, i.e. fiber bundles, which in itself is a list of `FiberBundle`:
 
 - `fiber_bundles = fastpli.objects.FiberBundle([fiber_bundle_0, fiber_bundle_1, ...])`
 
@@ -28,17 +28,17 @@ This structure is used for the [Solver](./Solver) and [Simulation](./Simulation)
 
 ## Fiber layers and properties
 
-For the [simulation](./Simulation), each fiber bundle can be assigned different types of physical properties to a layer.
+For the [Simulation](./Simulation), each fiber bundle can be assigned different types of physical properties for a layer.
 
-A layer is defined by its `scale` property.
-It describes the factor, by which the radii is multiplied.
-Therefore the layer changes along the fiber with its radii times the scale factor.
+A layer is defined by its property 'scale'.
+It describes the factor by which the radii are multiplied.
+Thus, the layer changes along the fiber with its radii times the scaling factor.
 
-The second paramerter desribes the birefingence strength.
+The second parameter describes the birefringence strength.
 
 The third parameter describes the absorption coefficient.
 
-The last parameter describes the optical axis model, either '`b`' for background, '`p`' for parallel or '`r`' for radial to the fiber. Background means, there is no birefringence.
+The last parameter describes the optical axis model, either 'b' for background, 'p' for parallel or 'r' for radial to the fiber. Background means there is no birefringence.
 
 ```python
 fiber_bundles.layers =
@@ -60,7 +60,7 @@ fiber_bundles.layers =
 # _3: model: 'p'-parallel, 'r'-radial or 'b'-background
 ```
 
-This is useful for e.g. multiple myelin layers.
+This is useful, for example, in the case of modelling multiple myelin layers.
 
 | single layer $r_0$                                                              | two layers $r_0$ and $r_1$                                                     | multiple layers $r_0$ to $r_5$                                                      |
 | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
@@ -69,53 +69,53 @@ This is useful for e.g. multiple myelin layers.
 
 ![](images/fiber_layer_tissue.png)
 
-_Left: mean image along z-axis of tissue. Right: middle section of tissue. 4 layers are visible._
+_Left: mean image along the z-axis of the tissue. Right: middle section of the tissue. 4 layers are visible._
 
 ## Methods
 
-Different kinds of operations are available to allow for easy manipulations.
-All operations are available for `fiber`, `fiber_bundle` and `fiber_bundles` structures.
+Different types of operations are available to allow easy modifications.
+All operations are available for the `Fiber`, `FiberBundle` and `FiberBundles` classes.
 
-`[]`: indexing, `.scale()`, `.rotate()` and `.translate()` are documentet in the [API](https://3d-pli.github.io/fastpli/_autosummary/fastpli.objects.fibers.html#module-fastpli.objects.fibers).
+`[]`: indexing, `.scale()`, `.rotate()` and `.translate()` are documented in the [API](https://3d-pli.github.io/fastpli/_autosummary/fastpli.objects.fibers.html#module-fastpli.objects.fibers).
 
 ## Dataformat
 
 `fastpli.io.fiber_bundle` provides a `save` and a `load` routine.
-Both routines allow to load/read `.h5` files ([HDF5]()) or `.dat` files (text files).
+Both routines allow loading/reading `.h5` files ([HDF5](https://www.hdfgroup.org/)) or `.dat` files (text files).
 
 ### `.h5`
 
-HDF5 is a container file format which allows to save different types of data inside a folder like structured ...
-`h5py` is used to ... the ...
-The fiber_bundles structure inside the hdf5 container is as follows:
+[HDF5](https://www.hdfgroup.org/) is a container file format that allows to arrange different types of data as inside an order path structure.
+The Python library [`h5py`](https://www.h5py.org/) is used for this purpose.
+The structure of a `FiberBundles` inside the hdf5 container is as following:
 
 ```python
 h5f[f'/{fiber_bundle_id}/{fiber_id}'] = (nx4)-np.ndarray
 ```
 
-The `fiber_bundle_id` corresponds to the list elements inside the `FiberBundles` class.
-The fiber_id as that of the `Fiber` position inside the `FiberBundle` class.
+The `fiber_bundle_id` corresponds to the list items within the `FiberBundles` class.
+The `fiber_id` corresponds to the `fiber` item inside the `FiberBundle` class.
 
 ### `.dat`
 
-The `.dat` file is essential a text file which contains the positions and radii as asci values with spaces in between them.
-Each line corresponts to an additional point and radius.
-An empty line indicates the beginning of a new fiber
-Two empty lines indicates the beginning of a fiber bundle.
-Empty fiber bundles are not supported, therefore the information will be missed when saved and reloaded.
+The file `.dat` is essentially a text file containing the positions and radii as ascii characters with spaces in between.
+Each line corresponds to another point and radius.
+One empty line indicates the beginning of a new fiber
+Two empty lines indicate the beginning of a fiber bundle.
+Empty fiber bundles are not supported, therefore the information is missing when saving and reloading.
 
 ```shell
 x0 y0 z0 r0
 x1 y1 z1 r1
 ...
 xi-1 yi-1 zi-1 ri-1
-                        <--- single empty line indicates next fiber
+                    <--- single blank line indicates next fiber
 x0 y0 z0 r0
 x1 y1 z1 r1
 ...
 xj-1 yj-1 zj-1 rj-1
 
-                        <--- two empty lines indicate next fiber bundle
+                    <--- two blank lines indicate the next fiber bundle
 x0 y0 z0 r0
 x1 y1 z1 r1
 ...

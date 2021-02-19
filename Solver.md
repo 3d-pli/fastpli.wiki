@@ -6,34 +6,35 @@
 
 An important component of nerve fibers is that they are 3d objects.
 Therefore, they should not overlap each other.
-To achieve this, an [algorithm](https://arxiv.org/abs/1901.10284) was developed based on collision checking of conical objects, i.e. two contiguous points of a fiber.
+To achieve this, an [algorithm](https://arxiv.org/abs/1901.10284) was developed based on collision checking of conical objects, i.e. two connected points of a fiber.
 
 The class `fastpli.model.Solver` checks a given fiber model for collisions and resolves these collisions iteratively by small displacements.
 To account for the flexibility of fibers, they are continuously divided into segments. These segments are modeled geometrically as cones.
-The mean length of this segments is controlled via `solver.obj_mean_length`.
-Since the fiber segments will move in each step of the algorithm, the curvature of the fibers can increase quite fast.
-To limit this a maximal curvature radii of the fibers can be set via solver.obj_min_radius.
-This means that a "circle" of point `p_i-1`, `p_i` and `p_i+1` is limited by a lower value.
-Is the value exceeded, the involved fiber segments are corrected slightly.
-If all conditions are fulfilled, the output is marked as solved and the model can be used for further processing.
+The average length of these segments is controlled by `solver.obj_mean_length`.
+As the fiber segments move in each step of the algorithm, the curvature of the fibers can increase quite rapidly.
+To limit this, a maximum radius of curvature of the fibers can be set via solver.obj_min_radius.
+This means that a radius of the circle defined by the points `p_i-1`, `p_i` and `p_i+1` is limited by a lower value.
+If the value is exceeded, the involved fiber segments are slightly corrected.
+If all conditions are met, the output is marked as solved and the model can be used for further processing.
 
-![](./images/algorithem.png)
+<img src="./images/algorithem.png" alt="algorithem" width="800">
 
-_a) fibers, b) 3d representation , c) calculate minimal distance between segments, d) If collision is detected, move segments apart with respect of the minimal distance vector, e) combine/split fiber segments which are to small/long, f) check curvature of the models._
+_a) fibers, b) 3D representation, c) calculate minimum distance between segments, d) in case of collisions, move segments apart considering the minimum distance vector, e) combine/split fiber segments that are too small/long, f) check curvature of models._
 
 A parallel CPU implementation of an octree is used to run the collision detection algorithm between these cones.
 
 ## Visualization
 
-This module provides a method to allow for simplistic 3d rendering.
+The `fastpli.model.Solver` class provides the method `.draw_scene()` that allows simple 3d rendering.
 It is written in C++ and OpenGL 2.
 
 ### Note
 
-> The visualization toolbox is only enebled if the OpenGL library is found at the compilation process.
-> The visualization should not be used in a jupyter notebook, since there are unresolved issues for the reinitialization process with _GLUT_.
+> The visualization toolbox only becomes accessible if the OpenGL library is found during the compile process.
+> The visualization should not be used in a Jupyter notebook because there are unresolved issues for the reinitialization process with _GLUT_.
 
-As an example we will look at the followiing code, which provides two perpenticular crossing fiber bundle
+As an example, let's look at the following code which provides two perpendicular crossing fiber bundles.
+Colliding fiber segments are visualized in red.
 
 ```python
 import fastpli.model.solver
@@ -79,7 +80,7 @@ solver.close_scene() # <----- close window
 | ------------------------ | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `Solver.obj_min_radius`  | minimal bending radius between two segments                           | ~ 8 \* fiber radius                                                                 |
 | `Solver.obj_mean_length` | mean segment length of fibers                                         | ~ 4 \* fiber radius                                                                 |
-| `Solver.omp_num_threads` | Number of maximal threads:                                            | 1, 2, or 8                                                                          |
+| `Solver.omp_num_threads` | number of maximal threads:                                            | 1, 2, or 8                                                                          |
 | `Solver.drag`            | drag value. The speed of each point is multiplied by after each step. | 0                                                                                   |
 | `Solver.col_voi`         | collision volume, in which the collision should be checked            | be careful, not fully optimized and tested yet                                      |
 | `Solver.num_steps`       | number of current steps                                               | you can set the value, if you wish to continue from a previous partial solved state |

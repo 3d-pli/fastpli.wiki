@@ -15,7 +15,7 @@ The [Fiber Architecture Simulation Toolbox for PLI (fastpli)](https://github.com
 <img align="right" src="images/fiber.png" alt="fiber" width="125">
 
 - [`Sandbox` - designing of nerve fiber models](./NerveFiber):
-  The first module allow the user two build different type of nerve fiber bundles, and additionally allows them to will them with individual nerve fibers.
+  The first module allows the user to create different types of nerve fiber bundles and additionally fill them with individual nerve fibers.
 
   - [Details](./NerveFiber)
   - [Tutorial](./notebooks/sandbox)
@@ -24,9 +24,9 @@ The [Fiber Architecture Simulation Toolbox for PLI (fastpli)](https://github.com
 
 - [`Solver` - generating collision free models](./Solver):
   The second module takes as input a configuration of nerve fibers and checks them for spatial collisions.
-  Since nerve fiber cannot overlap in reality, one has to ensure that the models follow the same rules.
-  The solver module implements a simple algorithm, which checks for collision and if it finds any, the colliding segments of the fibers are pushed slightly apart.
-  This is repeated as long as all collisions are solved for.
+  Since nerve fibers cannot overlap in reality, one must ensure that the models follow the same rules.
+  The solver module implements a simple algorithm that checks for collisions and, if it finds any, pushes the colliding segments of the fibers slightly apart.
+  This is repeated until all collisions are solved.
 
   - [Details](./Solver)
   - [Tutorial](./notebooks/solver)
@@ -34,17 +34,17 @@ The [Fiber Architecture Simulation Toolbox for PLI (fastpli)](https://github.com
 <img align="right" src="images/optic_chiasm_10_0.png" alt="fiber" width="125">
 
 - [`Simulation` - simulation of 3D-Polarized Light Imaging](./Simulation):
-  The simulation module allows to simulate 3D-Polarized Light Imaging (3D-PLI).
-  It is a microscopic technique to allow to measure the polarisation change of light traveling through a brain section.
-  Because of the birefringence property of the myelin sorounding the nerve fibers, the polarization state changes.
-  This change allows to calculate the 3d orientation of the nerve fibers inside the brain section.
+  The simulation module enables the simulation of [3D Polarized Light Imaging (3D-PLI)](https://www.fz-juelich.de/inm/inm-1/EN/Forschung/Fibre%20Architecture/Fibre%20Architecture_node.html).
+  This is a microscopic technique that allows the polarization change of light moving through a brain section to be measured.
+  Due to the birefringence property of the myelin surrounding the nerve fibers, the polarization state changes.
+  This change enables the calculation of the 3d orientation of the nerve fibers in the brain slice.
 
   - [Details](./Simulation)
   - [Tutorial](./notebooks/simulation)
 
 ## Example
 
-As an example, a simple model of the optic chiasm is presented.
+As an example, a simplified model of the optic chiasm is presented.
 This structure in the brain allows nerve fibers from the eyes to cross each other and connect to the opposite side of the brain.
 In addition, a certain portion remains on the same side of the brain.
 
@@ -76,6 +76,7 @@ In addition, a certain portion remains on the same side of the brain.
 ## References
 
 [fastPLI](https://github.com/3d-pli/fastpli) is an open source toolbox for modeling nerve fibers, simulating them in a [3D-PLI](https://dx.doi.org/10.3389%2Ffninf.2011.00034) microscope and the signal processing developed by the [fiber architecture group](https://www.fz-juelich.de/inm/inm-1/EN/Forschung/Fibre%20Architecture/Fibre%20Architecture_node.html) at the [Forschungszentrum Jülich](https://www.fz-juelich.de) - [INM1](https://www.fz-juelich.de/inm/inm-1/EN/Home/home_node.html).
+This project has received funding from the European Union’s Horizon 2020 Research and Innovation Programme under Grant Agreement No. 7202070 ([Human Brain Project](https://www.humanbrainproject.eu/en/) SGA2).
 
 |                                                                                                                                                                                  |                                                                                                                                                              |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
