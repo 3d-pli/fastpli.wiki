@@ -83,7 +83,7 @@ simpli.fiber_bundles.layers = [[(1.0, -0.001, 10, 'p')]]
 # define pli setup
 simpli.filter_rotations = np.deg2rad([0, 30, 60, 90, 120, 150])  # in deg
 simpli.light_intensity = 26000  # a.u.
-simpli.interpolate = True
+simpli.interpolate = 'Slerp'
 simpli.wavelength = 525  # in nm
 simpli.pixel_size = 10  # in µm meter
 simpli.tilts = np.deg2rad(
@@ -256,7 +256,7 @@ tissue, optical_axis, tissue_properties = simpli.generate_tissue()
 ```python
 simpli.filter_rotations = np.deg2rad(np.linspace(0, 180, 9)) # in deg
 simpli.light_intensity = 1  # a.u.
-simpli.interpolate = True # between optical axis
+simpli.interpolate = 'Slerp' # between optical axis
 simpli.wavelength = 525  # in nm
 simpli.pixel_size = 10  # in µm meter
 simpli.noise_model = lambda x: np.random.negative_binomial(
