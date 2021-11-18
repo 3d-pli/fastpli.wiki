@@ -2,7 +2,7 @@
 
 ### Note
 
-> Jupyter notebook version: [./examples/simulation.ipynb](https://github.com/3d-pli/fastpli/blob/master/examples/simulation.ipynb)
+> Jupyter notebook version: [./examples/simulation.ipynb](https://github.com/3d-pli/fastpli/blob/main/examples/simulation.ipynb)
 
 3D-PLI allows to measure the orientation of nerve fibers in brain section. This document guides you threw the simulated measurementt process and analysis.
 
@@ -78,15 +78,15 @@ Since we now have our "tissue" we want to measure it in the 3D-PLI microscope.
 Again it startes by defining all necesarry parameters for the mesurement. Pleaase read the 3D-PLI setup section in the Wiki to be able to understand all components in more detail.
 
 ```python
-    simpli.filter_rotations = np.deg2rad([0, 30, 60, 90, 120, 150])
-    simpli.light_intensity = 26000  # a.u.
-    simpli.wavelength = 525  # in nm
-    simpli.pixel_size = 10  # in micro meter
-    simpli.optical_sigma = 0.71  # in pixel size
-    simpli.noise_model = lambda x: np.random.negative_binomial(
-        x / (3 - 1), 1 / 3)
-    simpli.tilts = np.deg2rad([(0, 0), (5.5, 0), (5.5, 90),
-                                (5.5, 180), (5.5, 270)])
+simpli.filter_rotations = np.deg2rad([0, 30, 60, 90, 120, 150])
+simpli.light_intensity = 26000  # a.u.
+simpli.wavelength = 525  # in nm
+simpli.pixel_size = 10  # in micro meter
+simpli.optical_sigma = 0.71  # in pixel size
+simpli.noise_model = lambda x: np.random.negative_binomial(
+    x / (3 - 1), 1 / 3)
+simpli.tilts = np.deg2rad([(0, 0), (5.5, 0), (5.5, 90),
+                            (5.5, 180), (5.5, 270)])
 ```
 
 ```python

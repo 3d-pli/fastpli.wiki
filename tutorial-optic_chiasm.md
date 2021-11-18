@@ -2,7 +2,7 @@
 
 ### Note
 
-> Jupyter notebook version: [./examples/optic_chiasm.ipynb](https://github.com/3d-pli/fastpli/blob/master/examples/optic_chiasm.ipynb)
+> Jupyter notebook version: [./examples/optic_chiasm.ipynb](https://github.com/3d-pli/fastpli/blob/main/examples/optic_chiasm.ipynb)
 
 The [optic chiasm](https://en.wikipedia.org/wiki/Optic_chiasm) is a structure in the brain, where the two nerve fiber bundles from the eyes cross each other.
 However not all of the fiber cross the structure.
@@ -126,6 +126,8 @@ for i in range(1000):
 ```
 
 ![png](optic_chiasm_files/optic_chiasm_8_0.png)
+
+![png](optic_chiasm_files/optic_chiasm_8_1.png)
 
 Now that we have our model we want to simulate it inside a virtual 3D-PLI microscope.
 We cut out a brain section of 4000x4000x100 µm^3.

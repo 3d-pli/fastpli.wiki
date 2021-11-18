@@ -2,13 +2,14 @@
 
 ### Note
 
-> Jupyter notebook version: [./examples/solver.ipynb](https://github.com/3d-pli/fastpli/blob/master/examples/solver.ipynb)
+> Jupyter notebook version: [./examples/solver.ipynb](https://github.com/3d-pli/fastpli/blob/main/examples/solver.ipynb)
 
 ## Non colliding fiber models
 
 An important component of nerve fibers is that they are 3d objects.
 Therefore, they should not overlap each other.
-To achieve this, an [algorithm](https://arxiv.org/abs/1901.10284) was developed based on collision checking of conical objects, i.e. two contiguous points of a fiber.
+To achieve this, an [algorithm](https://arxiv.org/abs/1901.10284) was developed based on collision checking of conical objects.
+A conical object is defined by two neighboring points in the fiber array, i.e. fiber[i] and fiber[i+1].
 
 The class `solver` checks a given fiber model for collisions and resolves these collisions iteratively by small displacements.
 
